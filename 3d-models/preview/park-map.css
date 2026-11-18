@@ -1,0 +1,69 @@
+/* Park map prototype — overlays reuse the mockup classes (Main.dc.html, screen "parcs"). */
+.pm {
+  --sunken: #0C0B11;
+  position: fixed; inset: 0; background: var(--sunken); color: var(--ink);
+  font-family: var(--font-vm-sans); font-size: 13px; overflow: hidden;
+}
+.pm button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.pm-canvas { position: absolute !important; inset: 0; }
+
+.pm .row { display: flex; align-items: center; gap: 10px; }
+.pm .muted { color: var(--muted); }
+.pm .mono { font-family: var(--font-vm-mono); font-size: 12.5px; }
+.pm .num { font-variant-numeric: tabular-nums; }
+.pm .disp { font-family: var(--font-vm-display); font-size: 18px; font-weight: 700; }
+.pm .ovl { font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.pm .dot { width: 8px; height: 8px; border-radius: 999px; flex: none; }
+.pm .ic { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.pm .tag { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 7px; border-radius: 4px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.pm .float { position: absolute; background: var(--raised); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow-pop); }
+.pm .ibtn { width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; color: var(--muted); }
+.pm .ibtn:hover { background: var(--hover); color: var(--ink); }
+.pm .ibtn.sm { width: 28px; height: 28px; border-radius: 6px; }
+.pm .seg { display: inline-flex; padding: 2px; gap: 2px; background: var(--sunken); border: 1px solid var(--border); border-radius: 8px; }
+.pm .seg button { height: 24px; padding: 0 10px; border-radius: 6px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.pm .seg button:hover { color: var(--ink); }
+.pm .seg button.on { background: var(--raised); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.35), inset 0 0 0 1px var(--border); }
+.pm .btn { height: 26px; min-width: 26px; padding: 0 8px; border-radius: 6px; border: 1px solid var(--border-strong) !important; }
+.pm .lrow { width: 100%; min-height: 34px; display: flex; align-items: center; gap: 10px; padding: 0 8px; border-radius: 7px; font-size: 13px; text-align: left; }
+.pm .lrow:hover { background: var(--hover); }
+.pm .lrow.sel { background: var(--primary-soft); }
+
+/* HTML overlay layer (positioned by <Projector>). */
+.pm-overlay { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.pm-anchor { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
+.pm-anchor > * { pointer-events: auto; position: absolute; top: 0; left: 0; transform: translate(-7px, -50%); }
+.pm-anchor.center > * { transform: translate(-50%, -50%); }
+
+/* Hotspots — verbatim from the mockup (.hs / .pin / .hl). */
+.hs { display: flex; align-items: center; gap: 6px; padding: 0; background: none; border: 0; cursor: pointer; font-family: var(--font-vm-sans); color: var(--ink); }
+.hs .pin { width: 14px; height: 14px; border-radius: 999px; border: 2px solid #0C0B11; box-shadow: 0 0 0 1px var(--border); flex: none; }
+.hs.infra .pin { width: 9px; height: 9px; border-width: 1.5px; }
+.hs .hl { font-size: 12px; font-weight: 600; background: var(--raised); border: 1px solid var(--border); border-radius: 6px; padding: 2px 7px; white-space: nowrap; opacity: 0; transition: opacity 120ms; pointer-events: none; }
+.hs:hover .hl, .hs.sel .hl { opacity: 1; }
+.hs.sel .pin { box-shadow: 0 0 0 2px var(--ink), 0 0 0 6px rgba(165,146,255,.25); }
+
+/* Zone labels. */
+.pm .pm-zone {
+  display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 9px; border-radius: 999px;
+  background: color-mix(in srgb, var(--raised) 92%, transparent); border: 1px solid var(--border) !important;
+  font-family: var(--font-vm-sans); font-size: 12px; font-weight: 600; color: var(--ink); white-space: nowrap; cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,.35);
+}
+.pm .pm-zone.sel { background: var(--primary-soft); color: var(--primary-ink); border-color: var(--primary) !important; }
+
+.pm-layer { left: 14px; top: 14px; padding: 4px 4px 4px 10px; gap: 8px; font-size: 12px; }
+.pm-view { right: 14px; top: 14px; padding: 3px; gap: 2px; }
+.pm-legend { left: 14px; bottom: 14px; padding: 8px 12px; display: flex; gap: 14px; font-size: 12px; color: var(--muted); }
+.pm-legend .row { gap: 7px; }
+.pm-detail { right: 14px; bottom: 14px; width: 280px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+
+.pm-panel {
+  position: absolute; top: 60px; right: 14px; width: 280px; max-height: calc(100% - 200px); overflow: auto;
+  display: flex; flex-direction: column; gap: 16px; padding: 14px;
+  background: color-mix(in srgb, var(--surface) 94%, transparent); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow-pop);
+}
+.pm-panel section { display: flex; flex-direction: column; gap: 6px; }
+.pm-panel select { height: 30px; background: var(--sunken); color: var(--ink); border: 1px solid var(--border-strong); border-radius: 6px; padding: 0 6px; font: inherit; }
+.pm-panel label { gap: 8px; cursor: pointer; }
+.pm-stats { font-size: 12px; gap: 2px !important; }

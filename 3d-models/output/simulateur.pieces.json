@@ -1,0 +1,322 @@
+{
+  "code": "TYP-13",
+  "typeEquipement": "Simulateur",
+  "modele": "simulateur.glb",
+  "pieces": [
+    {
+      "nomMesh": "P_VERIN_P1_A",
+      "famille": "hydraulic_cylinder",
+      "libelle": "Vérins – plateforme 1, paire A",
+      "explode": [
+        0,
+        0.2,
+        2.2
+      ],
+      "focus": [
+        -4.09,
+        1.496,
+        2.104
+      ]
+    },
+    {
+      "nomMesh": "P_VERIN_P1_B",
+      "famille": "hydraulic_cylinder",
+      "libelle": "Vérins – plateforme 1, paire B",
+      "explode": [
+        -1.91,
+        0.2,
+        -1.1
+      ],
+      "focus": [
+        -5.269,
+        1.432,
+        0.069
+      ]
+    },
+    {
+      "nomMesh": "P_VERIN_P1_C",
+      "famille": "hydraulic_cylinder",
+      "libelle": "Vérins – plateforme 1, paire C",
+      "explode": [
+        1.91,
+        0.2,
+        -1.1
+      ],
+      "focus": [
+        -2.921,
+        1.478,
+        0.065
+      ]
+    },
+    {
+      "nomMesh": "P_JOINTS_P1",
+      "famille": "seals",
+      "libelle": "Joints des vérins – plateforme 1",
+      "explode": [
+        -2.4,
+        0.9,
+        1.6
+      ],
+      "focus": [
+        -4.098,
+        1.199,
+        0.855
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_P1_BASE",
+      "famille": "bearings",
+      "libelle": "Cardans inférieurs des vérins – plateforme 1",
+      "explode": [
+        0,
+        0.5,
+        3.2
+      ],
+      "focus": [
+        -4.1,
+        0.65,
+        0.6
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_P1_TETE",
+      "famille": "bearings",
+      "libelle": "Cardans supérieurs des vérins – plateforme 1",
+      "explode": [
+        0,
+        1.1,
+        0
+      ],
+      "focus": [
+        -4.089,
+        2.342,
+        0.428
+      ]
+    },
+    {
+      "nomMesh": "P_HARNAIS_P1",
+      "famille": "harness",
+      "libelle": "Harnais d'épaules – cabine 1",
+      "explode": [
+        0,
+        4.6,
+        0
+      ],
+      "focus": [
+        -4.159,
+        4.009,
+        0.503
+      ]
+    },
+    {
+      "nomMesh": "P_BARRE_P1",
+      "famille": "lap_bar",
+      "libelle": "Barres ventrales – cabine 1",
+      "explode": [
+        0,
+        3.4,
+        -1.6
+      ],
+      "focus": [
+        -4.135,
+        3.519,
+        0.166
+      ]
+    },
+    {
+      "nomMesh": "P_CAPTEUR_P1",
+      "famille": "sensors",
+      "libelle": "Capteurs de position – plateforme 1",
+      "explode": [
+        -1.2,
+        0.8,
+        2.4
+      ],
+      "focus": [
+        -4.1,
+        0.538,
+        1.245
+      ]
+    },
+    {
+      "nomMesh": "P_VERIN_P2_A",
+      "famille": "hydraulic_cylinder",
+      "libelle": "Vérins – plateforme 2, paire A",
+      "explode": [
+        0,
+        0.2,
+        2.2
+      ],
+      "focus": [
+        4.079,
+        1.455,
+        2.087
+      ]
+    },
+    {
+      "nomMesh": "P_VERIN_P2_B",
+      "famille": "hydraulic_cylinder",
+      "libelle": "Vérins – plateforme 2, paire B",
+      "explode": [
+        -1.91,
+        0.2,
+        -1.1
+      ],
+      "focus": [
+        2.916,
+        1.483,
+        0.052
+      ]
+    },
+    {
+      "nomMesh": "P_VERIN_P2_C",
+      "famille": "hydraulic_cylinder",
+      "libelle": "Vérins – plateforme 2, paire C",
+      "explode": [
+        1.91,
+        0.2,
+        -1.1
+      ],
+      "focus": [
+        5.263,
+        1.457,
+        0.047
+      ]
+    },
+    {
+      "nomMesh": "P_JOINTS_P2",
+      "famille": "seals",
+      "libelle": "Joints des vérins – plateforme 2",
+      "explode": [
+        2.4,
+        0.9,
+        1.6
+      ],
+      "focus": [
+        4.095,
+        1.192,
+        0.85
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_P2_BASE",
+      "famille": "bearings",
+      "libelle": "Cardans inférieurs des vérins – plateforme 2",
+      "explode": [
+        0,
+        0.5,
+        3.2
+      ],
+      "focus": [
+        4.1,
+        0.65,
+        0.6
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_P2_TETE",
+      "famille": "bearings",
+      "libelle": "Cardans supérieurs des vérins – plateforme 2",
+      "explode": [
+        0,
+        1.1,
+        0
+      ],
+      "focus": [
+        4.077,
+        2.335,
+        0.391
+      ]
+    },
+    {
+      "nomMesh": "P_HARNAIS_P2",
+      "famille": "harness",
+      "libelle": "Harnais d'épaules – cabine 2",
+      "explode": [
+        0,
+        4.6,
+        0
+      ],
+      "focus": [
+        4.217,
+        4.012,
+        0.683
+      ]
+    },
+    {
+      "nomMesh": "P_BARRE_P2",
+      "famille": "lap_bar",
+      "libelle": "Barres ventrales – cabine 2",
+      "explode": [
+        0,
+        3.4,
+        -1.6
+      ],
+      "focus": [
+        4.174,
+        3.566,
+        0.289
+      ]
+    },
+    {
+      "nomMesh": "P_CAPTEUR_P2",
+      "famille": "sensors",
+      "libelle": "Capteurs de position – plateforme 2",
+      "explode": [
+        1.2,
+        0.8,
+        2.4
+      ],
+      "focus": [
+        4.1,
+        0.538,
+        1.245
+      ]
+    },
+    {
+      "nomMesh": "P_MOTEUR_CENTRALE_1",
+      "famille": "motor",
+      "libelle": "Moto-pompe 1 – centrale hydraulique",
+      "explode": [
+        0,
+        2.2,
+        -1.2
+      ],
+      "focus": [
+        8.2,
+        1.748,
+        4.013
+      ]
+    },
+    {
+      "nomMesh": "P_MOTEUR_CENTRALE_2",
+      "famille": "motor",
+      "libelle": "Moto-pompe 2 – centrale hydraulique",
+      "explode": [
+        0,
+        2.2,
+        1.6
+      ],
+      "focus": [
+        8.2,
+        1.748,
+        5.713
+      ]
+    },
+    {
+      "nomMesh": "P_CAPTEUR_CENTRALE",
+      "famille": "sensors",
+      "libelle": "Capteurs de pression et de niveau – centrale",
+      "explode": [
+        -1.8,
+        0.6,
+        0
+      ],
+      "focus": [
+        7.25,
+        0.861,
+        4.3
+      ]
+    }
+  ]
+}

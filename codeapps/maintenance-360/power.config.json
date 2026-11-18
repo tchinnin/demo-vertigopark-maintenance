@@ -1,0 +1,53 @@
+{
+  "version": "1.0",
+  "appId": "6d6b4a08-7ba6-4df8-aa04-0c26192c224f",
+  "appDisplayName": "Vertigo Maintenance 360",
+  "region": "prod",
+  "appType": "CodeApp",
+  "environmentId": "d6b0b2cd-588d-4cb1-b657-6a8ad7951d40",
+  "description": " ",
+  "buildPath": "./dist",
+  "buildEntryPoint": "index.html",
+  "localAppUrl": "http://localhost:3000",
+  "logoPath": "Default",
+  "connectionReferences": {
+    "367b94df-574e-48de-80d7-e8e63507a99f": {
+      "id": "/providers/Microsoft.PowerApps/apis/shared_office365users",
+      "displayName": "Office 365 Users",
+      "dataSources": [
+        "office365users"
+      ],
+      "dataSets": {}
+    }
+  },
+  "databaseReferences": {
+    "default.cds": {
+      "dataSources": {
+        "parks": {
+          "entitySetName": "tchinnin_vtgmnt_parks",
+          "logicalName": "tchinnin_vtgmnt_park",
+          "isHidden": false
+        },
+        "assettypes": {
+          "entitySetName": "tchinnin_vtgmnt_assettypes",
+          "logicalName": "tchinnin_vtgmnt_assettype",
+          "isHidden": false
+        },
+        "themedzones": {
+          "entitySetName": "tchinnin_vtgmnt_themedzones",
+          "logicalName": "tchinnin_vtgmnt_themedzone",
+          "isHidden": false
+        },
+        "assets": {
+          "entitySetName": "tchinnin_vtgmnt_assets",
+          "logicalName": "tchinnin_vtgmnt_asset",
+          "isHidden": false
+        }
+      },
+      "environmentVariableName": ""
+    }
+  },
+  "appSettings": {
+    "showHeader": false
+  }
+}

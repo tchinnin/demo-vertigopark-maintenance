@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=/Users/tchinnin/.claude/plugins/cache/dataverse-as-code/dataverse-metadata-as-code/2.1.0/skills/dvac-metadata/references/schemas/table.schema.json
+key: tchinnin_vtgmnt_Incident
+label:
+  1033: Incident
+  1036: Incident
+label_plural:
+  1033: Incidents
+  1036: Incidents
+description:
+  1033: Failure or malfunction observed on an asset.
+  1036: Panne ou dysfonctionnement constaté sur un équipement.
+ownership: user
+table_type: standard
+auditing: false
+columns:
+  tchinnin_Name:
+    label:
+      1033: Number
+      1036: Numéro
+    type: autonumber
+    primary: true
+    format: INC-{SEQNUM:6}
+  tchinnin_AssetId:
+    label:
+      1033: Asset
+      1036: Équipement
+    type: lookup
+    required: true
+    target: tchinnin_vtgmnt_Asset
+    cascade: restrict
+  tchinnin_SuspectedInstalledPartId:
+    label:
+      1033: Suspected Part
+      1036: Pièce suspectée
+    type: lookup
+    target: tchinnin_vtgmnt_InstalledPart
+    cascade: referential
+  tchinnin_StartDateTime:
+    label:
+      1033: Start
+      1036: Début
+    type: datetime
+    required: true
+    behavior: timezoneindependent
+  tchinnin_EndDateTime:
+    label:
+      1033: End
+      1036: Fin
+    type: datetime
+    behavior: timezoneindependent
+  tchinnin_DowntimeMinutes:
+    label:
+      1033: Downtime (min)
+      1036: Durée d'arrêt (min)
+    type: formula
+    result_type: integer
+    formula: DateDiff(tchinnin_startdatetime, tchinnin_enddatetime, TimeUnit.Minutes)
+  tchinnin_ImpactedVisitors:
+    label:
+      1033: Impacted Visitors
+      1036: Visiteurs impactés
+    type: integer
+  tchinnin_SymptomCode:
+    label:
+      1033: Symptom
+      1036: Symptôme
+    type: choice
+    choice: tchinnin_vtgmnt_choice_IncidentSymptom
+  tchinnin_SeverityCode:
+    label:
+      1033: Severity
+      1036: Gravité
+    type: choice
+    required: true
+    choice: tchinnin_vtgmnt_choice_IncidentSeverity
+  tchinnin_StatusCode:
+    label:
+      1033: Status
+      1036: Statut
+    type: choice
+    required: true
+    choice: tchinnin_vtgmnt_choice_IncidentStatus
+    default: 999610000
+  tchinnin_Cause:
+    label:
+      1033: Cause
+      1036: Cause
+    type: multiline
+    max_length: 4000

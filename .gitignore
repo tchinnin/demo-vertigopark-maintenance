@@ -1,0 +1,19 @@
+# Local secrets and tool caches (e.g. the .env written by dataverse:dv-connect)
+.env
+.venv/
+
+# Node / Vite build output (Code App, Managed App)
+node_modules/
+dist/
+
+# OS / editor
+.DS_Store
+
+# dataverse-as-code local plan files
+.dv-metadata/
+
+# Playwright MCP screenshots / logs (visual checks)
+.playwright-mcp/
+
+# dvac-data plan files
+.dv-data/

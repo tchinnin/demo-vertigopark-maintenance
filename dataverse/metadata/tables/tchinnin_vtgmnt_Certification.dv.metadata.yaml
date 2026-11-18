@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=/Users/tchinnin/.claude/plugins/cache/dataverse-as-code/dataverse-metadata-as-code/2.1.0/skills/dvac-metadata/references/schemas/table.schema.json
+key: tchinnin_vtgmnt_Certification
+label:
+  1033: Certification
+  1036: Habilitation
+label_plural:
+  1033: Certifications
+  1036: Habilitations
+description:
+  1033: Technical or regulatory certification required to intervene.
+  1036: Habilitation technique ou réglementaire nécessaire pour intervenir.
+ownership: user
+table_type: standard
+auditing: false
+columns:
+  tchinnin_Name:
+    label:
+      1033: Name
+      1036: Nom
+    type: text
+    required: true
+    max_length: 100
+    primary: true
+  tchinnin_Code:
+    label:
+      1033: Code
+      1036: Code
+    type: text
+    required: true
+    max_length: 20
+  tchinnin_DomainCode:
+    label:
+      1033: Domain
+      1036: Domaine
+    type: choice
+    required: true
+    choice: tchinnin_vtgmnt_choice_CertificationDomain
+  tchinnin_ValidityMonths:
+    label:
+      1033: Validity (months)
+      1036: Validité (mois)
+    type: integer
+keys:
+- schema_name: tchinnin_vtgmnt_certification_code_key
+  columns:
+  - tchinnin_code
+  label:
+    1033: Certification Code Key
+    1036: Clé code habilitation

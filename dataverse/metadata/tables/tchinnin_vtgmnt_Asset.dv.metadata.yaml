@@ -1,0 +1,116 @@
+# yaml-language-server: $schema=/Users/tchinnin/.claude/plugins/cache/dataverse-as-code/dataverse-metadata-as-code/2.1.0/skills/dvac-metadata/references/schemas/table.schema.json
+key: tchinnin_vtgmnt_Asset
+label:
+  1033: Asset
+  1036: Équipement
+label_plural:
+  1033: Assets
+  1036: Équipements
+description:
+  1033: Ride or technical equipment installed in a park.
+  1036: Attraction ou équipement technique installé dans un parc.
+ownership: user
+table_type: standard
+auditing: false
+columns:
+  tchinnin_Name:
+    label:
+      1033: Name
+      1036: Nom
+    type: text
+    required: true
+    max_length: 100
+    primary: true
+  tchinnin_Code:
+    label:
+      1033: Code
+      1036: Code
+    type: text
+    required: true
+    max_length: 20
+  tchinnin_ParkId:
+    label:
+      1033: Park
+      1036: Parc
+    type: lookup
+    required: true
+    target: tchinnin_vtgmnt_Park
+    cascade: restrict
+  tchinnin_ThemedZoneId:
+    label:
+      1033: Zone
+      1036: Zone
+    type: lookup
+    target: tchinnin_vtgmnt_ThemedZone
+    cascade: restrict
+  tchinnin_AssetTypeId:
+    label:
+      1033: Asset Type
+      1036: Type d'équipement
+    type: lookup
+    required: true
+    target: tchinnin_vtgmnt_AssetType
+    cascade: restrict
+  tchinnin_ManufacturerId:
+    label:
+      1033: Manufacturer
+      1036: Fabricant
+    type: lookup
+    target: tchinnin_vtgmnt_Manufacturer
+    cascade: referential
+  tchinnin_StatusCode:
+    label:
+      1033: Status
+      1036: Statut
+    type: choice
+    required: true
+    choice: tchinnin_vtgmnt_choice_AssetStatus
+    default: 999610000
+  tchinnin_CommissioningDate:
+    label:
+      1033: Commissioning Date
+      1036: Date de mise en service
+    type: date
+  tchinnin_PositionX:
+    label:
+      1033: Position X
+      1036: Position X
+    type: decimal
+    precision: 2
+  tchinnin_PositionZ:
+    label:
+      1033: Position Z
+      1036: Position Z
+    type: decimal
+    precision: 2
+  tchinnin_RotationDegrees:
+    label:
+      1033: Rotation
+      1036: Rotation
+    type: decimal
+    precision: 1
+    min: 0
+    max: 360
+  tchinnin_DailyCycles:
+    label:
+      1033: Daily Cycles
+      1036: Cycles par jour
+    type: integer
+  tchinnin_MaxWearPercent:
+    label:
+      1033: Max Wear
+      1036: Usure max
+    type: decimal
+    precision: 1
+  tchinnin_CriticalPartCount:
+    label:
+      1033: Critical Part Count
+      1036: Nombre de pièces critiques
+    type: integer
+keys:
+- schema_name: tchinnin_vtgmnt_asset_code_key
+  columns:
+  - tchinnin_code
+  label:
+    1033: Asset Code Key
+    1036: Clé code équipement

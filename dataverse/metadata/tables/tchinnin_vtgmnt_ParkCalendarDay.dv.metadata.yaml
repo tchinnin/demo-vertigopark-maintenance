@@ -1,0 +1,75 @@
+# yaml-language-server: $schema=/Users/tchinnin/.claude/plugins/cache/dataverse-as-code/dataverse-metadata-as-code/2.1.0/skills/dvac-metadata/references/schemas/table.schema.json
+key: tchinnin_vtgmnt_ParkCalendarDay
+label:
+  1033: Calendar Day
+  1036: Jour de calendrier
+label_plural:
+  1033: Opening Calendar
+  1036: Calendrier d'ouverture
+description:
+  1033: 'Opening day of a park: opening hours and season.'
+  1036: 'Jour du calendrier d''un parc : ouverture, horaires et saison.'
+ownership: user
+table_type: standard
+auditing: false
+columns:
+  tchinnin_Name:
+    label:
+      1033: Name
+      1036: Nom
+    type: text
+    required: true
+    max_length: 50
+    primary: true
+  tchinnin_ParkId:
+    label:
+      1033: Park
+      1036: Parc
+    type: lookup
+    required: true
+    target: tchinnin_vtgmnt_Park
+    cascade: restrict
+  tchinnin_CalendarDate:
+    label:
+      1033: Date
+      1036: Date
+    type: date
+    required: true
+  tchinnin_IsOpen:
+    label:
+      1033: Open
+      1036: Ouvert
+    type: boolean
+  tchinnin_OpeningMinute:
+    label:
+      1033: Opening Minute
+      1036: Heure d'ouverture (minutes)
+    type: integer
+    min: 0
+    max: 1440
+  tchinnin_ClosingMinute:
+    label:
+      1033: Closing Minute
+      1036: Heure de fermeture (minutes)
+    type: integer
+    min: 0
+    max: 1440
+  tchinnin_SeasonCode:
+    label:
+      1033: Season
+      1036: Saison
+    type: choice
+    choice: tchinnin_vtgmnt_choice_Season
+  tchinnin_ExpectedAttendance:
+    label:
+      1033: Expected Attendance
+      1036: Fréquentation prévue
+    type: integer
+keys:
+- schema_name: tchinnin_vtgmnt_parkcalendarday_park_date_key
+  columns:
+  - tchinnin_parkid
+  - tchinnin_calendardate
+  label:
+    1033: Park and Date Key
+    1036: Clé parc et date

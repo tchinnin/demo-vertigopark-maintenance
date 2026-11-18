@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=/Users/tchinnin/.claude/plugins/cache/dataverse-as-code/dataverse-metadata-as-code/2.1.0/skills/dvac-metadata/references/schemas/table.schema.json
+key: tchinnin_vtgmnt_Technician
+label:
+  1033: Technician
+  1036: Technicien
+label_plural:
+  1033: Technicians
+  1036: Techniciens
+description:
+  1033: Maintenance technician attached to a park.
+  1036: Technicien de maintenance rattaché à un parc.
+ownership: user
+table_type: standard
+auditing: false
+columns:
+  tchinnin_Name:
+    label:
+      1033: Name
+      1036: Nom
+    type: text
+    required: true
+    max_length: 100
+    primary: true
+  tchinnin_EmployeeNumber:
+    label:
+      1033: Employee Number
+      1036: Matricule
+    type: text
+    required: true
+    max_length: 20
+  tchinnin_ParkId:
+    label:
+      1033: Park
+      1036: Parc
+    type: lookup
+    required: true
+    target: tchinnin_vtgmnt_Park
+    cascade: restrict
+  tchinnin_Email:
+    label:
+      1033: Email
+      1036: E-mail
+    type: email
+    max_length: 100
+  tchinnin_LevelCode:
+    label:
+      1033: Level
+      1036: Niveau
+    type: choice
+    choice: tchinnin_vtgmnt_choice_TechnicianLevel
+  tchinnin_HourlyRate:
+    label:
+      1033: Hourly Rate
+      1036: Taux horaire
+    type: decimal
+    precision: 2
+  tchinnin_StatusCode:
+    label:
+      1033: Status
+      1036: Statut
+    type: choice
+    required: true
+    choice: tchinnin_vtgmnt_choice_TechnicianStatus
+    default: 999610000
+  tchinnin_AbsenceStartDate:
+    label:
+      1033: Absence Start
+      1036: Début d'absence
+    type: date
+  tchinnin_AbsenceEndDate:
+    label:
+      1033: Absence End
+      1036: Fin d'absence
+    type: date
+  tchinnin_AbsenceReasonCode:
+    label:
+      1033: Absence Reason
+      1036: Motif d'absence
+    type: choice
+    choice: tchinnin_vtgmnt_choice_AbsenceReason
+  tchinnin_PhotoUrl:
+    label:
+      1033: Photo URL
+      1036: Photo
+    type: url
+    max_length: 500
+keys:
+- schema_name: tchinnin_vtgmnt_technician_employeenumber_key
+  columns:
+  - tchinnin_employeenumber
+  label:
+    1033: Employee Number Key
+    1036: Clé matricule

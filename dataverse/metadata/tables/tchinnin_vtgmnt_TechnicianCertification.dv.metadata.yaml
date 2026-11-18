@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=/Users/tchinnin/.claude/plugins/cache/dataverse-as-code/dataverse-metadata-as-code/2.1.0/skills/dvac-metadata/references/schemas/table.schema.json
+key: tchinnin_vtgmnt_TechnicianCertification
+label:
+  1033: Technician Certification
+  1036: Habilitation de technicien
+label_plural:
+  1033: Technician Certifications
+  1036: Habilitations de technicien
+description:
+  1033: Certification held by a technician, with its validity period.
+  1036: Habilitation détenue par un technicien, avec sa période de validité.
+ownership: user
+table_type: standard
+auditing: false
+columns:
+  tchinnin_Name:
+    label:
+      1033: Name
+      1036: Nom
+    type: text
+    required: true
+    max_length: 150
+    primary: true
+  tchinnin_TechnicianId:
+    label:
+      1033: Technician
+      1036: Technicien
+    type: lookup
+    required: true
+    target: tchinnin_vtgmnt_Technician
+    cascade: parental
+  tchinnin_CertificationId:
+    label:
+      1033: Certification
+      1036: Habilitation
+    type: lookup
+    required: true
+    target: tchinnin_vtgmnt_Certification
+    cascade: restrict
+  tchinnin_ObtainedDate:
+    label:
+      1033: Obtained Date
+      1036: Date d'obtention
+    type: date
+  tchinnin_ExpirationDate:
+    label:
+      1033: Expiration Date
+      1036: Date d'expiration
+    type: date
+keys:
+- schema_name: tchinnin_vtgmnt_techniciancertification_tech_cert_key
+  columns:
+  - tchinnin_technicianid
+  - tchinnin_certificationid
+  label:
+    1033: Technician and Certification Key
+    1036: Clé technicien et habilitation

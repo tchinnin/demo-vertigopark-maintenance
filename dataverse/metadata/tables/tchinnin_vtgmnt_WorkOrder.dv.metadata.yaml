@@ -1,0 +1,128 @@
+# yaml-language-server: $schema=/Users/tchinnin/.claude/plugins/cache/dataverse-as-code/dataverse-metadata-as-code/2.1.0/skills/dvac-metadata/references/schemas/table.schema.json
+key: tchinnin_vtgmnt_WorkOrder
+label:
+  1033: Work Order
+  1036: Ordre de travail
+label_plural:
+  1033: Work Orders
+  1036: Ordres de travail
+description:
+  1033: Planned or performed maintenance intervention on an asset.
+  1036: Intervention de maintenance planifiée ou réalisée sur un équipement.
+ownership: user
+table_type: standard
+auditing: false
+columns:
+  tchinnin_Name:
+    label:
+      1033: Number
+      1036: Numéro
+    type: autonumber
+    primary: true
+    format: OT-{SEQNUM:6}
+  tchinnin_Title:
+    label:
+      1033: Title
+      1036: Titre
+    type: text
+    required: true
+    max_length: 200
+  tchinnin_AssetId:
+    label:
+      1033: Asset
+      1036: Équipement
+    type: lookup
+    required: true
+    target: tchinnin_vtgmnt_Asset
+    cascade: restrict
+  tchinnin_TypeCode:
+    label:
+      1033: Type
+      1036: Type
+    type: choice
+    required: true
+    choice: tchinnin_vtgmnt_choice_WorkOrderType
+  tchinnin_StatusCode:
+    label:
+      1033: Status
+      1036: Statut
+    type: choice
+    required: true
+    choice: tchinnin_vtgmnt_choice_WorkOrderStatus
+    default: 999610000
+  tchinnin_PriorityCode:
+    label:
+      1033: Priority
+      1036: Priorité
+    type: choice
+    required: true
+    choice: tchinnin_vtgmnt_choice_WorkOrderPriority
+    default: 999610001
+  tchinnin_TechnicianId:
+    label:
+      1033: Technician
+      1036: Technicien
+    type: lookup
+    target: tchinnin_vtgmnt_Technician
+    cascade: referential
+  tchinnin_PlannedStartDateTime:
+    label:
+      1033: Planned Start
+      1036: Début planifié
+    type: datetime
+    behavior: timezoneindependent
+  tchinnin_PlannedEndDateTime:
+    label:
+      1033: Planned End
+      1036: Fin planifiée
+    type: datetime
+    behavior: timezoneindependent
+  tchinnin_ActualStartDateTime:
+    label:
+      1033: Actual Start
+      1036: Début réel
+    type: datetime
+    behavior: timezoneindependent
+  tchinnin_ActualEndDateTime:
+    label:
+      1033: Actual End
+      1036: Fin réelle
+    type: datetime
+    behavior: timezoneindependent
+  tchinnin_EstimatedHours:
+    label:
+      1033: Estimated Hours
+      1036: Durée estimée (heures)
+    type: decimal
+    precision: 2
+  tchinnin_MaintenancePlanId:
+    label:
+      1033: Maintenance Plan
+      1036: Plan préventif
+    type: lookup
+    target: tchinnin_vtgmnt_MaintenancePlan
+    cascade: referential
+  tchinnin_IncidentId:
+    label:
+      1033: Incident
+      1036: Incident
+    type: lookup
+    target: tchinnin_vtgmnt_Incident
+    cascade: referential
+  tchinnin_VisitorImpact:
+    label:
+      1033: Visitor Impact
+      1036: Impact visiteurs
+    type: integer
+  tchinnin_Description:
+    label:
+      1033: Description
+      1036: Description
+    type: multiline
+    max_length: 4000
+  tchinnin_ClosingComment:
+    label:
+      1033: Closing Comment
+      1036: Commentaire de clôture
+    type: multiline
+    max_length: 4000

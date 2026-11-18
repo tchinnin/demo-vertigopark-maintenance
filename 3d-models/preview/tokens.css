@@ -1,0 +1,14 @@
+/* Sous-ensemble des tokens Vertigo (thème sombre) — source : uxui/guidelines.md / codeapps/maintenance-360/src/styles/vertigo-tokens.css */
+:root {
+  --bg: #0F0E14; --surface: #17151F; --raised: #211E2C; --hover: #24212F;
+  --border: #2E2A3B; --border-strong: #6F6985; --ink: #EEEBF5; --muted: #A8A2B8; --disabled: #5C5770;
+  --primary: #A592FF; --primary-hover: #B9AAFF; --on-primary: #17141F; --primary-soft: #2A2245; --primary-ink: #C9BEFF;
+  --danger: #FF7A66;
+  --shadow-pop: 0 8px 24px rgba(0, 0, 0, .55);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --font-vm-display: "Bricolage Grotesque", "Instrument Sans", system-ui, sans-serif;
+  --font-vm-sans: "Instrument Sans", system-ui, sans-serif;
+  --font-vm-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+}
+html, body { margin: 0; background: var(--bg); }

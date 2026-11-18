@@ -1,0 +1,65 @@
+/*
+ * Parcs (3D) — mockup `project/Main.dc.html`, screen "parcs": left panel "Explorer le parc"
+ * (`.side`, `.strip`, `.pb`, `.sec`, `.ovl`, `.chip`, `.fld`, `.lrow`) and the 3D scene panel
+ * (`.scene`, `.float`, `.hs`, projection bar). Values copied verbatim; classes prefixed `vm-`.
+ * The scene content (low-poly park) replaces the mockup placeholder: see 3d-models/README.md.
+ */
+
+/* ---- Left panel ---- */
+/* `.vm-side`, `.vm-strip`, `.vm-pb`, `.vm-sec` moved to components/shell/panels.css (shared). */
+
+/* ---- Scene panel ---- */
+/* mockup: .float style="left:14px;top:14px;padding:10px 12px;display:flex;flex-direction:column;gap:6px" */
+.vm .vm-scene-legend { left: 14px; top: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px }
+.vm .vm-scene-legend > .vm-row { gap: 7px; font-size: 12px; color: var(--muted) }
+.vm .vm-view { right: 14px; top: 14px; padding: 3px; gap: 2px }
+.vm-proj { left: 14px; right: 14px; bottom: 14px; padding: 10px 16px 8px; display: flex; flex-direction: column; gap: 4px }
+.vm .vm-proj-row { gap: 14px }
+.vm .vm-proj-tag { background: var(--primary-soft); color: var(--primary-ink) }
+.vm .vm-proj-date { font-size: 12px }
+.vm-proj-range { flex: 1; display: flex; flex-direction: column; gap: 2px }
+.vm .vm-proj input[type=range] { accent-color: var(--primary); width: 100%; margin: 0 }
+.vm-proj-ticks { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); padding: 0 200px 0 300px }
+
+/* HTML overlay (pins and zone labels), positioned every frame by <OverlayProjector>. */
+.vm-ovl-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden }
+.vm-anchor { position: absolute; left: 0; top: 0; width: 0; height: 0 }
+.vm-anchor > * { pointer-events: auto; position: absolute; top: 0; left: 0 }
+
+/* Hotspots — mockup `.hs` / `.pin` / `.hl` (centred on the pin). */
+.vm .vm-hs { transform: translate(-7px, -50%); display: flex; align-items: center; gap: 6px }
+.vm-hs .vm-pin { width: 14px; height: 14px; border-radius: 999px; border: 2px solid var(--sunken); box-shadow: 0 0 0 1px var(--border); flex: none }
+.vm-hs .vm-hl { font-size: 12px; font-weight: 600; background: var(--raised); border: 1px solid var(--border); border-radius: 6px; padding: 2px 7px; white-space: nowrap; opacity: 0; transition: opacity 120ms; pointer-events: none }
+.vm-hs:hover .vm-hl, .vm-hs.sel .vm-hl { opacity: 1 }
+.vm-hs.sel .vm-pin { box-shadow: 0 0 0 2px var(--ink), 0 0 0 6px rgba(165, 146, 255, .25) }
+
+/* Zone labels — mockup `.zl` (glyph + zone name) drawn as a pill in the `.float` colours above the 3D ground. */
+.vm .vm-zlabel {
+  transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 9px; border-radius: 999px;
+  background: color-mix(in srgb, var(--raised) 92%, transparent); border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0, 0, 0, .35);
+  font-size: 12px; font-weight: 600; color: var(--ink); white-space: nowrap
+}
+.vm .vm-zlabel .vm-glyph { margin-right: 1px }
+.vm .vm-zlabel.sel { background: var(--primary-soft); color: var(--primary-ink); border-color: var(--primary) }
+
+/* ---- Explorer (mockup screen `parcs`, left panel: inline styles ported) ---- */
+.vm .vm-xp-fld { margin-bottom: 10px }
+.vm .vm-xp-chips { gap: 6px; margin-bottom: 10px; flex-wrap: wrap }
+.vm .vm-xp-fold { color: var(--muted) }
+.vm .vm-xp-park { min-height: 36px; margin-bottom: 8px }
+.vm .vm-xp-park-name { font-weight: 600 }
+.vm .vm-xp-park-meta { margin-left: auto; font-size: 12px }
+.vm-xp-zones { display: flex; flex-direction: column; gap: 8px }
+.vm-xp-zone { border: 1px solid var(--border); border-radius: 9px; background: var(--bg); overflow: hidden }
+.vm .vm-xp-zone-h { gap: 2px; padding: 6px 8px 6px 4px; align-items: flex-start }
+.vm-zsel { background: var(--primary-soft) }
+.vm .vm-xp-zone-pick { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; padding: 4px 2px }
+.vm .vm-xp-zone-title { gap: 8px; width: 100% }
+.vm .vm-xp-zone-name { font-weight: 600 }
+.vm .vm-xp-zone-n { font-size: 12px; margin-left: auto }
+.vm-xp-items { border-top: 1px solid var(--border); padding: 4px }
+.vm .vm-xp-item { flex-direction: column; align-items: stretch; gap: 6px; padding: 8px 8px 8px 32px }
+.vm .vm-xp-item-h { gap: 8px }
+.vm .vm-xp-item-name { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.vm .vm-xp-item-st { gap: 5px; margin-left: auto; font-size: 11.5px; color: var(--muted); white-space: nowrap }
+.vm .vm-xp-item-st .vm-dot { width: 6px; height: 6px }

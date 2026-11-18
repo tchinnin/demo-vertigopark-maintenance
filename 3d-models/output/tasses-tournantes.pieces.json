@@ -1,0 +1,382 @@
+{
+  "code": "TYP-11",
+  "typeEquipement": "Tasses tournantes",
+  "modele": "tasses-tournantes.glb",
+  "pieces": [
+    {
+      "nomMesh": "P_REDUCTEUR_PRINCIPAL",
+      "famille": "gearbox",
+      "libelle": "Réducteur d'entraînement principal",
+      "explode": [
+        -0.55,
+        1.2,
+        1.5
+      ],
+      "focus": [
+        0.142,
+        1.059,
+        0.829
+      ]
+    },
+    {
+      "nomMesh": "P_MOTEUR_PRINCIPAL",
+      "famille": "motor",
+      "libelle": "Moteur d'entraînement principal",
+      "explode": [
+        -0.57,
+        1.8,
+        1.28
+      ],
+      "focus": [
+        0.187,
+        1.74,
+        0.808
+      ]
+    },
+    {
+      "nomMesh": "P_JOINTS_PRINCIPAL",
+      "famille": "seals",
+      "libelle": "Joints du réducteur principal",
+      "explode": [
+        1.07,
+        1.4,
+        0.9
+      ],
+      "focus": [
+        0.253,
+        1.056,
+        1.078
+      ]
+    },
+    {
+      "nomMesh": "P_FREIN_FRIC_PRINCIPAL",
+      "famille": "friction_brakes",
+      "libelle": "Frein à friction du plateau principal",
+      "explode": [
+        0.06,
+        2,
+        0.63
+      ],
+      "focus": [
+        -1.737,
+        1.168,
+        0.465
+      ]
+    },
+    {
+      "nomMesh": "P_CAPTEUR_PRINCIPAL",
+      "famille": "sensors",
+      "libelle": "Capteur de vitesse du plateau principal",
+      "explode": [
+        -0.57,
+        1.6,
+        1.28
+      ],
+      "focus": [
+        -0.911,
+        1.05,
+        1.254
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_COURONNE",
+      "famille": "bearings",
+      "libelle": "Couronne d'orientation du plateau principal",
+      "explode": [
+        0,
+        1.7,
+        0
+      ],
+      "focus": [
+        0,
+        1.3,
+        0
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_GALETS",
+      "famille": "bearings",
+      "libelle": "Galets porteurs du plateau principal",
+      "explode": [
+        -0.89,
+        -0.15,
+        2.01
+      ],
+      "focus": [
+        0,
+        0.671,
+        0
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_TASSES_P1",
+      "famille": "bearings",
+      "libelle": "Roulements de pivot des tasses – plateau 1",
+      "explode": [
+        0.94,
+        0.9,
+        1.29
+      ],
+      "focus": [
+        2.429,
+        1.83,
+        3.651
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_PLATEAU_P1",
+      "famille": "bearings",
+      "libelle": "Couronne de pivot – plateau 1",
+      "explode": [
+        0,
+        3.4,
+        0
+      ],
+      "focus": [
+        2.704,
+        1.8,
+        3.721
+      ]
+    },
+    {
+      "nomMesh": "P_REDUCTEUR_PLATEAU_P1",
+      "famille": "gearbox",
+      "libelle": "Réducteur du plateau 1",
+      "explode": [
+        -0.38,
+        1.3,
+        1.01
+      ],
+      "focus": [
+        0.426,
+        1.45,
+        5.379
+      ]
+    },
+    {
+      "nomMesh": "P_MOTEUR_PLATEAU_P1",
+      "famille": "motor",
+      "libelle": "Moteur du plateau 1",
+      "explode": [
+        -0.82,
+        0.6,
+        1.59
+      ],
+      "focus": [
+        -0.039,
+        1.498,
+        5.696
+      ]
+    },
+    {
+      "nomMesh": "P_FREIN_FRIC_PLATEAU_P1",
+      "famille": "friction_brakes",
+      "libelle": "Frein à friction du plateau 1",
+      "explode": [
+        1.51,
+        0.9,
+        -0.48
+      ],
+      "focus": [
+        4.809,
+        1.727,
+        2.191
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_TASSES_P2",
+      "famille": "bearings",
+      "libelle": "Roulements de pivot des tasses – plateau 2",
+      "explode": [
+        -1.59,
+        0.9,
+        0.17
+      ],
+      "focus": [
+        -4.849,
+        1.83,
+        0.41
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_PLATEAU_P2",
+      "famille": "bearings",
+      "libelle": "Couronne de pivot – plateau 2",
+      "explode": [
+        0,
+        3.4,
+        0
+      ],
+      "focus": [
+        -4.575,
+        1.8,
+        0.481
+      ]
+    },
+    {
+      "nomMesh": "P_REDUCTEUR_PLATEAU_P2",
+      "famille": "gearbox",
+      "libelle": "Réducteur du plateau 2",
+      "explode": [
+        -0.69,
+        1.3,
+        -0.83
+      ],
+      "focus": [
+        -4.87,
+        1.45,
+        -2.34
+      ]
+    },
+    {
+      "nomMesh": "P_MOTEUR_PLATEAU_P2",
+      "famille": "motor",
+      "libelle": "Moteur du plateau 2",
+      "explode": [
+        -0.96,
+        0.6,
+        -1.51
+      ],
+      "focus": [
+        -4.926,
+        1.498,
+        -2.941
+      ]
+    },
+    {
+      "nomMesh": "P_FREIN_FRIC_PLATEAU_P2",
+      "famille": "friction_brakes",
+      "libelle": "Frein à friction du plateau 2",
+      "explode": [
+        -0.34,
+        0.9,
+        1.54
+      ],
+      "focus": [
+        -4.303,
+        1.727,
+        3.067
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_TASSES_P3",
+      "famille": "bearings",
+      "libelle": "Roulements de pivot des tasses – plateau 3",
+      "explode": [
+        0.65,
+        0.9,
+        -1.46
+      ],
+      "focus": [
+        1.596,
+        1.83,
+        -4.273
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_PLATEAU_P3",
+      "famille": "bearings",
+      "libelle": "Couronne de pivot – plateau 3",
+      "explode": [
+        0,
+        3.4,
+        0
+      ],
+      "focus": [
+        1.871,
+        1.8,
+        -4.202
+      ]
+    },
+    {
+      "nomMesh": "P_REDUCTEUR_PLATEAU_P3",
+      "famille": "gearbox",
+      "libelle": "Réducteur du plateau 3",
+      "explode": [
+        1.07,
+        1.3,
+        -0.18
+      ],
+      "focus": [
+        4.478,
+        1.45,
+        -3.055
+      ]
+    },
+    {
+      "nomMesh": "P_MOTEUR_PLATEAU_P3",
+      "famille": "motor",
+      "libelle": "Moteur du plateau 3",
+      "explode": [
+        1.79,
+        0.6,
+        -0.08
+      ],
+      "focus": [
+        4.989,
+        1.498,
+        -2.836
+      ]
+    },
+    {
+      "nomMesh": "P_FREIN_FRIC_PLATEAU_P3",
+      "famille": "friction_brakes",
+      "libelle": "Frein à friction du plateau 3",
+      "explode": [
+        -1.17,
+        0.9,
+        -1.07
+      ],
+      "focus": [
+        -0.506,
+        1.727,
+        -5.262
+      ]
+    },
+    {
+      "nomMesh": "P_CAPTEUR_PLATEAUX",
+      "famille": "sensors",
+      "libelle": "Capteurs de vitesse des plateaux",
+      "explode": [
+        0,
+        1.4,
+        0
+      ],
+      "focus": [
+        -0.43,
+        1.39,
+        1.053
+      ]
+    },
+    {
+      "nomMesh": "P_JOINTS_PLATEAUX",
+      "famille": "seals",
+      "libelle": "Joints des réducteurs de plateaux",
+      "explode": [
+        0,
+        1.6,
+        0
+      ],
+      "focus": [
+        -0.129,
+        1.49,
+        1.292
+      ]
+    },
+    {
+      "nomMesh": "P_CAPTEUR_PORTILLON",
+      "famille": "sensors",
+      "libelle": "Contact de sécurité du portillon",
+      "explode": [
+        -0.49,
+        1.2,
+        1.1
+      ],
+      "focus": [
+        -4.911,
+        0.967,
+        8.015
+      ]
+    }
+  ]
+}

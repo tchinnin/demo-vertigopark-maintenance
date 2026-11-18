@@ -1,0 +1,457 @@
+{
+  "code": "TYP-09",
+  "typeEquipement": "Rapides en bouées",
+  "modele": "rapides-bouees.glb",
+  "pieces": [
+    {
+      "nomMesh": "P_CHAINE_LIFT_G",
+      "famille": "lift_chain",
+      "libelle": "Chaîne du convoyeur – côté gare",
+      "explode": [
+        0,
+        2.2,
+        -2.2
+      ],
+      "focus": [
+        10.476,
+        4.363,
+        11.9
+      ]
+    },
+    {
+      "nomMesh": "P_CHAINE_LIFT_D",
+      "famille": "lift_chain",
+      "libelle": "Chaîne du convoyeur – côté extérieur",
+      "explode": [
+        0,
+        2.2,
+        2.4
+      ],
+      "focus": [
+        10.476,
+        4.363,
+        15.3
+      ]
+    },
+    {
+      "nomMesh": "P_ANTIRECUL_LIFT",
+      "famille": "anti_rollback",
+      "libelle": "Cliquets anti-recul du convoyeur",
+      "explode": [
+        0,
+        3.6,
+        0
+      ],
+      "focus": [
+        10.559,
+        4.787,
+        13.6
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_LIFT",
+      "famille": "bearings",
+      "libelle": "Paliers du tambour de tête du convoyeur",
+      "explode": [
+        0,
+        2.2,
+        0
+      ],
+      "focus": [
+        18.911,
+        7.81,
+        13.6
+      ]
+    },
+    {
+      "nomMesh": "P_REDUCTEUR_LIFT",
+      "famille": "gearbox",
+      "libelle": "Réducteur du convoyeur",
+      "explode": [
+        0.6,
+        1.6,
+        2.6
+      ],
+      "focus": [
+        18.502,
+        7.858,
+        16.839
+      ]
+    },
+    {
+      "nomMesh": "P_MOTEUR_LIFT",
+      "famille": "motor",
+      "libelle": "Moteur du convoyeur",
+      "explode": [
+        1.2,
+        1.4,
+        4.2
+      ],
+      "focus": [
+        19.651,
+        7.908,
+        17.248
+      ]
+    },
+    {
+      "nomMesh": "P_CAPTEUR_LIFT",
+      "famille": "sensors",
+      "libelle": "Capteurs de présence du convoyeur",
+      "explode": [
+        0,
+        2,
+        1.8
+      ],
+      "focus": [
+        10.139,
+        5.242,
+        15.725
+      ]
+    },
+    {
+      "nomMesh": "P_ROUES_GUIDAGE_GARE",
+      "famille": "guide_wheels",
+      "libelle": "Galets de guidage – gare (mur extérieur)",
+      "explode": [
+        -1.4,
+        2.4,
+        2.4
+      ],
+      "focus": [
+        -19.74,
+        0.977,
+        9.672
+      ]
+    },
+    {
+      "nomMesh": "P_ROUES_GUIDAGE_LIFT",
+      "famille": "guide_wheels",
+      "libelle": "Galets de guidage – entrée du convoyeur",
+      "explode": [
+        0,
+        2.4,
+        1.2
+      ],
+      "focus": [
+        -0.567,
+        0.984,
+        13.6
+      ]
+    },
+    {
+      "nomMesh": "P_ROUES_GUIDAGE_BASSIN",
+      "famille": "guide_wheels",
+      "libelle": "Galets de guidage – bassin haut",
+      "explode": [
+        2.6,
+        2.4,
+        0
+      ],
+      "focus": [
+        23.83,
+        8.825,
+        9.177
+      ]
+    },
+    {
+      "nomMesh": "P_ROUES_GUIDAGE_MEANDRE1",
+      "famille": "guide_wheels",
+      "libelle": "Galets de guidage – méandre 1",
+      "explode": [
+        2.4,
+        2.4,
+        0
+      ],
+      "focus": [
+        7.636,
+        6.491,
+        -4.87
+      ]
+    },
+    {
+      "nomMesh": "P_ROUES_GUIDAGE_MEANDRE2",
+      "famille": "guide_wheels",
+      "libelle": "Galets de guidage – méandre 2",
+      "explode": [
+        0,
+        2.4,
+        -2.4
+      ],
+      "focus": [
+        -4.285,
+        3.979,
+        -9.021
+      ]
+    },
+    {
+      "nomMesh": "P_ROUES_GUIDAGE_RETOUR",
+      "famille": "guide_wheels",
+      "libelle": "Galets de guidage – retour en gare",
+      "explode": [
+        -2.6,
+        2.4,
+        0
+      ],
+      "focus": [
+        -22.007,
+        1.557,
+        -5.231
+      ]
+    },
+    {
+      "nomMesh": "P_HARNAIS_B01",
+      "famille": "harness",
+      "libelle": "Ceintures – bouée 1",
+      "explode": [
+        0,
+        2,
+        0
+      ],
+      "focus": [
+        -21.553,
+        1.502,
+        9.842
+      ]
+    },
+    {
+      "nomMesh": "P_HARNAIS_B02",
+      "famille": "harness",
+      "libelle": "Ceintures – bouée 2",
+      "explode": [
+        0,
+        2,
+        0
+      ],
+      "focus": [
+        -17.599,
+        1.502,
+        13.139
+      ]
+    },
+    {
+      "nomMesh": "P_HARNAIS_B03",
+      "famille": "harness",
+      "libelle": "Ceintures – bouée 3",
+      "explode": [
+        0,
+        2,
+        0
+      ],
+      "focus": [
+        10.134,
+        5.371,
+        13.6
+      ]
+    },
+    {
+      "nomMesh": "P_HARNAIS_B04",
+      "famille": "harness",
+      "libelle": "Ceintures – bouée 4",
+      "explode": [
+        0,
+        2,
+        0
+      ],
+      "focus": [
+        12.468,
+        8.593,
+        3.445
+      ]
+    },
+    {
+      "nomMesh": "P_HARNAIS_B05",
+      "famille": "harness",
+      "libelle": "Ceintures – bouée 5",
+      "explode": [
+        0,
+        2,
+        0
+      ],
+      "focus": [
+        7.497,
+        6.785,
+        -7.439
+      ]
+    },
+    {
+      "nomMesh": "P_HARNAIS_B06",
+      "famille": "harness",
+      "libelle": "Ceintures – bouée 6",
+      "explode": [
+        0,
+        2,
+        0
+      ],
+      "focus": [
+        -5.467,
+        4.291,
+        -6.968
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_BOUEES_1_3",
+      "famille": "bearings",
+      "libelle": "Roulements centraux – bouées 1 à 3",
+      "explode": [
+        0,
+        3.2,
+        0
+      ],
+      "focus": [
+        -17.6,
+        0.6,
+        13.14
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_BOUEES_4_6",
+      "famille": "bearings",
+      "libelle": "Roulements centraux – bouées 4 à 6",
+      "explode": [
+        0,
+        3.2,
+        0
+      ],
+      "focus": [
+        7.5,
+        5.88,
+        -7.44
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_PLATEAU",
+      "famille": "bearings",
+      "libelle": "Couronne d'orientation du plateau tournant",
+      "explode": [
+        0,
+        3,
+        0
+      ],
+      "focus": [
+        -15,
+        1.19,
+        6
+      ]
+    },
+    {
+      "nomMesh": "P_REDUCTEUR_PLATEAU",
+      "famille": "gearbox",
+      "libelle": "Réducteur du plateau tournant",
+      "explode": [
+        1.6,
+        2.2,
+        1.6
+      ],
+      "focus": [
+        -13.644,
+        1.67,
+        7.044
+      ]
+    },
+    {
+      "nomMesh": "P_MOTEUR_PLATEAU",
+      "famille": "motor",
+      "libelle": "Moteur du plateau tournant",
+      "explode": [
+        0.4,
+        2,
+        3.2
+      ],
+      "focus": [
+        -14.243,
+        1.708,
+        6.445
+      ]
+    },
+    {
+      "nomMesh": "P_CAPTEUR_GARE",
+      "famille": "sensors",
+      "libelle": "Capteurs de position des bouées en gare",
+      "explode": [
+        -1.5,
+        2,
+        1.5
+      ],
+      "focus": [
+        -22.001,
+        1.251,
+        11.277
+      ]
+    },
+    {
+      "nomMesh": "P_MOTEUR_POMPE1",
+      "famille": "motor",
+      "libelle": "Moteur de la pompe 1",
+      "explode": [
+        -1.9800000000000002,
+        1.6,
+        -2.2
+      ],
+      "focus": [
+        -4.3,
+        0.785,
+        6.78
+      ]
+    },
+    {
+      "nomMesh": "P_JOINTS_POMPE1",
+      "famille": "seals",
+      "libelle": "Garnitures d'étanchéité de la pompe 1",
+      "explode": [
+        -1.9800000000000002,
+        2.4,
+        0.4
+      ],
+      "focus": [
+        -4.3,
+        0.95,
+        7.525
+      ]
+    },
+    {
+      "nomMesh": "P_MOTEUR_POMPE2",
+      "famille": "motor",
+      "libelle": "Moteur de la pompe 2",
+      "explode": [
+        1.9800000000000002,
+        1.6,
+        -2.2
+      ],
+      "focus": [
+        -2.1,
+        0.785,
+        6.78
+      ]
+    },
+    {
+      "nomMesh": "P_JOINTS_POMPE2",
+      "famille": "seals",
+      "libelle": "Garnitures d'étanchéité de la pompe 2",
+      "explode": [
+        1.9800000000000002,
+        2.4,
+        0.4
+      ],
+      "focus": [
+        -2.1,
+        0.95,
+        7.525
+      ]
+    },
+    {
+      "nomMesh": "P_CAPTEUR_NIVEAU",
+      "famille": "sensors",
+      "libelle": "Sondes de niveau d'eau (refoulement des pompes)",
+      "explode": [
+        0,
+        2,
+        -1.2
+      ],
+      "focus": [
+        -2.65,
+        1.251,
+        11.475
+      ]
+    }
+  ]
+}

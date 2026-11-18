@@ -1,0 +1,397 @@
+{
+  "code": "TYP-15",
+  "typeEquipement": "Kamikaze",
+  "modele": "kamikaze.glb",
+  "pieces": [
+    {
+      "nomMesh": "P_HARNAIS_N1",
+      "famille": "harness",
+      "libelle": "Harnais d'épaules – nacelle 1 (avant)",
+      "explode": [
+        0,
+        1.2,
+        3.4
+      ],
+      "focus": [
+        -10.87,
+        9.392,
+        4.382
+      ]
+    },
+    {
+      "nomMesh": "P_BARRE_N1",
+      "famille": "lap_bar",
+      "libelle": "Barres ventrales – nacelle 1 (avant)",
+      "explode": [
+        0,
+        -0.6,
+        5.2
+      ],
+      "focus": [
+        -11.26,
+        9.113,
+        4.756
+      ]
+    },
+    {
+      "nomMesh": "P_VERIN_VERROU_N1",
+      "famille": "hydraulic_cylinder",
+      "libelle": "Vérins de verrouillage des retenues – nacelle 1 (avant)",
+      "explode": [
+        -1.8,
+        -1.26,
+        1.2
+      ],
+      "focus": [
+        -11.126,
+        9.207,
+        4.06
+      ]
+    },
+    {
+      "nomMesh": "P_JOINTS_VERROU_N1",
+      "famille": "seals",
+      "libelle": "Joints des vérins de verrouillage – nacelle 1 (avant)",
+      "explode": [
+        -2.95,
+        -2.06,
+        2.4
+      ],
+      "focus": [
+        -11.189,
+        9.166,
+        4.08
+      ]
+    },
+    {
+      "nomMesh": "P_CAPTEUR_N1",
+      "famille": "sensors",
+      "libelle": "Capteurs de verrouillage – nacelle 1 (avant)",
+      "explode": [
+        1.8,
+        1.26,
+        1.6
+      ],
+      "focus": [
+        -10.061,
+        9.967,
+        5.12
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_PIVOT_N1",
+      "famille": "bearings",
+      "libelle": "Roulement de pivot – nacelle 1 (avant)",
+      "explode": [
+        0.98,
+        2.29,
+        1.2
+      ],
+      "focus": [
+        -10.649,
+        9.544,
+        3.05
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_MOYEU_N1",
+      "famille": "bearings",
+      "libelle": "Roulement principal du moyeu – bras 1",
+      "explode": [
+        -0.6,
+        3.2,
+        0.4
+      ],
+      "focus": [
+        0,
+        17,
+        1.3
+      ]
+    },
+    {
+      "nomMesh": "P_FREIN_FRIC_N1",
+      "famille": "friction_brakes",
+      "libelle": "Frein à disque du moyeu – bras 1",
+      "explode": [
+        -2.6,
+        0.8,
+        1.4
+      ],
+      "focus": [
+        0,
+        17,
+        1.98
+      ]
+    },
+    {
+      "nomMesh": "P_MOTEUR_BRAS_1",
+      "famille": "motor",
+      "libelle": "Moteur d'entraînement – bras 1",
+      "explode": [
+        -2.4,
+        -0.4,
+        1.6
+      ],
+      "focus": [
+        -2.45,
+        15.215,
+        1.98
+      ]
+    },
+    {
+      "nomMesh": "P_REDUCTEUR_BRAS_1",
+      "famille": "gearbox",
+      "libelle": "Réducteur d'entraînement – bras 1",
+      "explode": [
+        -1.2,
+        -1.8,
+        2.2
+      ],
+      "focus": [
+        -1.5,
+        15.174,
+        1.886
+      ]
+    },
+    {
+      "nomMesh": "P_VERIN_QUAI_N1",
+      "famille": "hydraulic_cylinder",
+      "libelle": "Vérins de levage – quai avant",
+      "explode": [
+        0,
+        -0.2,
+        4.6
+      ],
+      "focus": [
+        0,
+        1.275,
+        4.825
+      ]
+    },
+    {
+      "nomMesh": "P_JOINTS_QUAI_N1",
+      "famille": "seals",
+      "libelle": "Joints des vérins de levage – quai avant",
+      "explode": [
+        1.2,
+        0.6,
+        6.4
+      ],
+      "focus": [
+        0,
+        0.927,
+        4.825
+      ]
+    },
+    {
+      "nomMesh": "P_HARNAIS_N2",
+      "famille": "harness",
+      "libelle": "Harnais d'épaules – nacelle 2 (arrière)",
+      "explode": [
+        0,
+        1.2,
+        -3.4
+      ],
+      "focus": [
+        8.527,
+        27.164,
+        -4.382
+      ]
+    },
+    {
+      "nomMesh": "P_BARRE_N2",
+      "famille": "lap_bar",
+      "libelle": "Barres ventrales – nacelle 2 (arrière)",
+      "explode": [
+        0,
+        -0.6,
+        -5.2
+      ],
+      "focus": [
+        8.838,
+        27.532,
+        -4.756
+      ]
+    },
+    {
+      "nomMesh": "P_VERIN_VERROU_N2",
+      "famille": "hydraulic_cylinder",
+      "libelle": "Vérins de verrouillage des retenues – nacelle 2 (arrière)",
+      "explode": [
+        1.41,
+        1.69,
+        -1.2
+      ],
+      "focus": [
+        8.732,
+        27.405,
+        -4.06
+      ]
+    },
+    {
+      "nomMesh": "P_JOINTS_VERROU_N2",
+      "famille": "seals",
+      "libelle": "Joints des vérins de verrouillage – nacelle 2 (arrière)",
+      "explode": [
+        2.31,
+        2.76,
+        -2.4
+      ],
+      "focus": [
+        8.78,
+        27.463,
+        -4.08
+      ]
+    },
+    {
+      "nomMesh": "P_CAPTEUR_N2",
+      "famille": "sensors",
+      "libelle": "Capteurs de verrouillage – nacelle 2 (arrière)",
+      "explode": [
+        -1.41,
+        -1.69,
+        -1.6
+      ],
+      "focus": [
+        7.886,
+        26.406,
+        -5.12
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_PIVOT_N2",
+      "famille": "bearings",
+      "libelle": "Roulement de pivot – nacelle 2 (arrière)",
+      "explode": [
+        -0.77,
+        0.68,
+        -1.2
+      ],
+      "focus": [
+        8.356,
+        26.959,
+        -3.05
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_MOYEU_N2",
+      "famille": "bearings",
+      "libelle": "Roulement principal du moyeu – bras 2",
+      "explode": [
+        0.6,
+        3.2,
+        -0.4
+      ],
+      "focus": [
+        0,
+        17,
+        -1.3
+      ]
+    },
+    {
+      "nomMesh": "P_FREIN_FRIC_N2",
+      "famille": "friction_brakes",
+      "libelle": "Frein à disque du moyeu – bras 2",
+      "explode": [
+        2.6,
+        0.8,
+        -1.4
+      ],
+      "focus": [
+        0,
+        17,
+        -1.98
+      ]
+    },
+    {
+      "nomMesh": "P_MOTEUR_BRAS_2",
+      "famille": "motor",
+      "libelle": "Moteur d'entraînement – bras 2",
+      "explode": [
+        -2.4,
+        -0.4,
+        -1.6
+      ],
+      "focus": [
+        -2.45,
+        15.215,
+        -1.72
+      ]
+    },
+    {
+      "nomMesh": "P_REDUCTEUR_BRAS_2",
+      "famille": "gearbox",
+      "libelle": "Réducteur d'entraînement – bras 2",
+      "explode": [
+        -1.2,
+        -1.8,
+        -2.2
+      ],
+      "focus": [
+        -1.5,
+        15.174,
+        -1.814
+      ]
+    },
+    {
+      "nomMesh": "P_VERIN_QUAI_N2",
+      "famille": "hydraulic_cylinder",
+      "libelle": "Vérins de levage – quai arrière",
+      "explode": [
+        0,
+        -0.2,
+        -4.6
+      ],
+      "focus": [
+        0,
+        1.275,
+        -4.825
+      ]
+    },
+    {
+      "nomMesh": "P_JOINTS_QUAI_N2",
+      "famille": "seals",
+      "libelle": "Joints des vérins de levage – quai arrière",
+      "explode": [
+        -1.2,
+        0.6,
+        -6.4
+      ],
+      "focus": [
+        0,
+        0.927,
+        -4.825
+      ]
+    },
+    {
+      "nomMesh": "P_CAPTEUR_MOYEU",
+      "famille": "sensors",
+      "libelle": "Codeurs de position du moyeu",
+      "explode": [
+        1.4,
+        2.8,
+        0
+      ],
+      "focus": [
+        0.95,
+        17.533,
+        0
+      ]
+    },
+    {
+      "nomMesh": "P_JOINTS_MOYEU",
+      "famille": "seals",
+      "libelle": "Joints de l'axe du moyeu",
+      "explode": [
+        0,
+        4.6,
+        0
+      ],
+      "focus": [
+        0,
+        17,
+        0
+      ]
+    }
+  ]
+}

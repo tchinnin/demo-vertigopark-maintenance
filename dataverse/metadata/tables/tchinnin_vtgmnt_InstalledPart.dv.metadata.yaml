@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=/Users/tchinnin/.claude/plugins/cache/dataverse-as-code/dataverse-metadata-as-code/2.1.0/skills/dvac-metadata/references/schemas/table.schema.json
+key: tchinnin_vtgmnt_InstalledPart
+label:
+  1033: Installed Part
+  1036: Pièce installée
+label_plural:
+  1033: Installed Parts
+  1036: Pièces installées
+description:
+  1033: Part physically mounted on an asset, with its wear.
+  1036: Pièce physiquement montée sur un équipement, avec son usure.
+ownership: user
+table_type: standard
+auditing: false
+columns:
+  tchinnin_Name:
+    label:
+      1033: Name
+      1036: Nom
+    type: text
+    required: true
+    max_length: 150
+    primary: true
+  tchinnin_AssetId:
+    label:
+      1033: Asset
+      1036: Équipement
+    type: lookup
+    required: true
+    target: tchinnin_vtgmnt_Asset
+    cascade: parental
+  tchinnin_PartReferenceId:
+    label:
+      1033: Part Reference
+      1036: Référence pièce
+    type: lookup
+    required: true
+    target: tchinnin_vtgmnt_PartReference
+    cascade: restrict
+  tchinnin_MeshName:
+    label:
+      1033: Mesh Name
+      1036: Nom du mesh
+    type: text
+    max_length: 100
+  tchinnin_TreePath:
+    label:
+      1033: Tree Path
+      1036: Chemin dans l'arbre
+    type: text
+    max_length: 300
+  tchinnin_InstallationDate:
+    label:
+      1033: Installation Date
+      1036: Date d'installation
+    type: date
+  tchinnin_Counter:
+    label:
+      1033: Counter
+      1036: Compteur
+    type: integer
+  tchinnin_DailyWearPercent:
+    label:
+      1033: Daily Wear
+      1036: Usure journalière
+    type: decimal
+    precision: 4
+  tchinnin_EstimatedEndOfLifeDate:
+    label:
+      1033: Estimated End of Life
+      1036: Date de fin de vie estimée
+    type: date
+keys:
+- schema_name: tchinnin_vtgmnt_installedpart_asset_mesh_key
+  columns:
+  - tchinnin_assetid
+  - tchinnin_meshname
+  label:
+    1033: Asset and Mesh Key
+    1036: Clé équipement et mesh

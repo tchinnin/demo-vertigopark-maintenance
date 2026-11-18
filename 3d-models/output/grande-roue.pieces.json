@@ -1,0 +1,442 @@
+{
+  "code": "TYP-05",
+  "typeEquipement": "Grande roue",
+  "modele": "grande-roue.glb",
+  "pieces": [
+    {
+      "nomMesh": "P_ROULEMENTS_PIVOTS_S1",
+      "famille": "bearings",
+      "libelle": "Roulements de pivot – nacelles 1 à 3",
+      "explode": [
+        0.75,
+        -2.07,
+        3.2
+      ],
+      "focus": [
+        6.428,
+        6.84,
+        0
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_PIVOTS_S2",
+      "famille": "bearings",
+      "libelle": "Roulements de pivot – nacelles 4 à 6",
+      "explode": [
+        2.17,
+        -0.38,
+        3.2
+      ],
+      "focus": [
+        18.508,
+        21.236,
+        0
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_PIVOTS_S3",
+      "famille": "bearings",
+      "libelle": "Roulements de pivot – nacelles 7 à 9",
+      "explode": [
+        1.41,
+        1.69,
+        3.2
+      ],
+      "focus": [
+        12.08,
+        38.897,
+        0
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_PIVOTS_S4",
+      "famille": "bearings",
+      "libelle": "Roulements de pivot – nacelles 10 à 12",
+      "explode": [
+        -0.75,
+        2.07,
+        3.2
+      ],
+      "focus": [
+        -6.428,
+        42.16,
+        0
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_PIVOTS_S5",
+      "famille": "bearings",
+      "libelle": "Roulements de pivot – nacelles 13 à 15",
+      "explode": [
+        -2.17,
+        0.38,
+        3.2
+      ],
+      "focus": [
+        -18.508,
+        27.764,
+        0
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_PIVOTS_S6",
+      "famille": "bearings",
+      "libelle": "Roulements de pivot – nacelles 16 à 18",
+      "explode": [
+        -1.41,
+        -1.69,
+        3.2
+      ],
+      "focus": [
+        -12.08,
+        10.103,
+        0
+      ]
+    },
+    {
+      "nomMesh": "P_CABLE_RAYONS_S1",
+      "famille": "cables",
+      "libelle": "Câbles de rayon – secteur 1",
+      "explode": [
+        1.5,
+        -2.6,
+        1.2
+      ],
+      "focus": [
+        7.547,
+        14.874,
+        0
+      ]
+    },
+    {
+      "nomMesh": "P_CABLE_RAYONS_S2",
+      "famille": "cables",
+      "libelle": "Câbles de rayon – secteur 2",
+      "explode": [
+        3,
+        0,
+        1.2
+      ],
+      "focus": [
+        9.963,
+        24.5,
+        0
+      ]
+    },
+    {
+      "nomMesh": "P_CABLE_RAYONS_S3",
+      "famille": "cables",
+      "libelle": "Câbles de rayon – secteur 3",
+      "explode": [
+        1.5,
+        2.6,
+        1.2
+      ],
+      "focus": [
+        7.546,
+        34.126,
+        0
+      ]
+    },
+    {
+      "nomMesh": "P_CABLE_RAYONS_S4",
+      "famille": "cables",
+      "libelle": "Câbles de rayon – secteur 4",
+      "explode": [
+        -1.5,
+        2.6,
+        1.2
+      ],
+      "focus": [
+        -7.546,
+        34.126,
+        0
+      ]
+    },
+    {
+      "nomMesh": "P_CABLE_RAYONS_S5",
+      "famille": "cables",
+      "libelle": "Câbles de rayon – secteur 5",
+      "explode": [
+        -3,
+        0,
+        1.2
+      ],
+      "focus": [
+        -9.963,
+        24.5,
+        0
+      ]
+    },
+    {
+      "nomMesh": "P_CABLE_RAYONS_S6",
+      "famille": "cables",
+      "libelle": "Câbles de rayon – secteur 6",
+      "explode": [
+        -1.5,
+        -2.6,
+        1.2
+      ],
+      "focus": [
+        -7.547,
+        14.874,
+        0
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_MOYEU_AV",
+      "famille": "bearings",
+      "libelle": "Palier principal du moyeu – avant",
+      "explode": [
+        0,
+        1.6,
+        3
+      ],
+      "focus": [
+        0,
+        24.33,
+        4.2
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_MOYEU_AR",
+      "famille": "bearings",
+      "libelle": "Palier principal du moyeu – arrière",
+      "explode": [
+        0,
+        1.6,
+        -3
+      ],
+      "focus": [
+        0,
+        24.33,
+        -4.2
+      ]
+    },
+    {
+      "nomMesh": "P_JOINTS_MOYEU",
+      "famille": "seals",
+      "libelle": "Joints des paliers principaux",
+      "explode": [
+        0,
+        3.2,
+        0
+      ],
+      "focus": [
+        0,
+        24.5,
+        0
+      ]
+    },
+    {
+      "nomMesh": "P_CAPTEUR_MOYEU",
+      "famille": "sensors",
+      "libelle": "Codeur de rotation du moyeu",
+      "explode": [
+        -1.2,
+        1.4,
+        2.4
+      ],
+      "focus": [
+        0,
+        24.45,
+        5.01
+      ]
+    },
+    {
+      "nomMesh": "P_ROUES_ENTR_G",
+      "famille": "wheels",
+      "libelle": "Pneus d'entraînement de jante – station gauche",
+      "explode": [
+        -1.6,
+        -0.6,
+        2.2
+      ],
+      "focus": [
+        -7.261,
+        5.584,
+        2.6
+      ]
+    },
+    {
+      "nomMesh": "P_REDUCTEUR_ENTR_G",
+      "famille": "gearbox",
+      "libelle": "Réducteurs d'entraînement – station gauche",
+      "explode": [
+        -0.8,
+        1.6,
+        3.2
+      ],
+      "focus": [
+        -7.261,
+        5.522,
+        3.381
+      ]
+    },
+    {
+      "nomMesh": "P_MOTEUR_ENTR_G",
+      "famille": "motor",
+      "libelle": "Moteurs d'entraînement – station gauche",
+      "explode": [
+        -1.2,
+        0.4,
+        4.6
+      ],
+      "focus": [
+        -7.261,
+        5.628,
+        4.204
+      ]
+    },
+    {
+      "nomMesh": "P_FREIN_FRIC_JANTE_G",
+      "famille": "friction_brakes",
+      "libelle": "Frein à friction de jante – côté gauche",
+      "explode": [
+        -2.4,
+        0.6,
+        2.4
+      ],
+      "focus": [
+        -10.128,
+        7.644,
+        2.6
+      ]
+    },
+    {
+      "nomMesh": "P_CAPTEUR_ENTR_G",
+      "famille": "sensors",
+      "libelle": "Capteur de vitesse de jante – station gauche",
+      "explode": [
+        -1.4,
+        -0.4,
+        2
+      ],
+      "focus": [
+        -7.203,
+        5.767,
+        2.65
+      ]
+    },
+    {
+      "nomMesh": "P_JOINTS_REDUCTEURS_G",
+      "famille": "seals",
+      "libelle": "Joints de sortie des réducteurs – station gauche",
+      "explode": [
+        -0.6,
+        1,
+        2
+      ],
+      "focus": [
+        -7.261,
+        5.584,
+        3.054
+      ]
+    },
+    {
+      "nomMesh": "P_ROUES_ENTR_D",
+      "famille": "wheels",
+      "libelle": "Pneus d'entraînement de jante – station droite",
+      "explode": [
+        1.6,
+        -0.6,
+        2.2
+      ],
+      "focus": [
+        7.261,
+        5.584,
+        2.6
+      ]
+    },
+    {
+      "nomMesh": "P_REDUCTEUR_ENTR_D",
+      "famille": "gearbox",
+      "libelle": "Réducteurs d'entraînement – station droite",
+      "explode": [
+        0.8,
+        1.6,
+        3.2
+      ],
+      "focus": [
+        7.261,
+        5.522,
+        3.381
+      ]
+    },
+    {
+      "nomMesh": "P_MOTEUR_ENTR_D",
+      "famille": "motor",
+      "libelle": "Moteurs d'entraînement – station droite",
+      "explode": [
+        1.2,
+        0.4,
+        4.6
+      ],
+      "focus": [
+        7.261,
+        5.628,
+        4.204
+      ]
+    },
+    {
+      "nomMesh": "P_FREIN_FRIC_JANTE_D",
+      "famille": "friction_brakes",
+      "libelle": "Frein à friction de jante – côté droit",
+      "explode": [
+        2.4,
+        0.6,
+        2.4
+      ],
+      "focus": [
+        10.128,
+        7.644,
+        2.6
+      ]
+    },
+    {
+      "nomMesh": "P_CAPTEUR_ENTR_D",
+      "famille": "sensors",
+      "libelle": "Capteur de vitesse de jante – station droite",
+      "explode": [
+        1.4,
+        -0.4,
+        2
+      ],
+      "focus": [
+        7.203,
+        5.767,
+        2.65
+      ]
+    },
+    {
+      "nomMesh": "P_JOINTS_REDUCTEURS_D",
+      "famille": "seals",
+      "libelle": "Joints de sortie des réducteurs – station droite",
+      "explode": [
+        0.6,
+        1,
+        2
+      ],
+      "focus": [
+        7.261,
+        5.584,
+        3.054
+      ]
+    },
+    {
+      "nomMesh": "P_CAPTEUR_QUAI",
+      "famille": "sensors",
+      "libelle": "Capteurs de présence nacelle au quai",
+      "explode": [
+        0,
+        1.2,
+        -2.4
+      ],
+      "focus": [
+        0,
+        2.215,
+        -1.633
+      ]
+    }
+  ]
+}

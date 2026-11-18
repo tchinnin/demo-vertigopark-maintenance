@@ -1,0 +1,95 @@
+# yaml-language-server: $schema=/Users/tchinnin/.claude/plugins/cache/dataverse-as-code/dataverse-metadata-as-code/2.1.0/skills/dvac-metadata/references/schemas/table.schema.json
+key: tchinnin_vtgmnt_Park
+label:
+  1033: Park
+  1036: Parc
+label_plural:
+  1033: Parks
+  1036: Parcs
+description:
+  1033: Amusement park of the Vertigo group.
+  1036: Parc d'attractions du groupe Vertigo.
+ownership: user
+table_type: standard
+auditing: false
+columns:
+  tchinnin_Name:
+    label:
+      1033: Name
+      1036: Nom
+    type: text
+    required: true
+    max_length: 100
+    primary: true
+  tchinnin_Code:
+    label:
+      1033: Code
+      1036: Code
+    type: text
+    required: true
+    max_length: 10
+  tchinnin_Country:
+    label:
+      1033: Country
+      1036: Pays
+    type: text
+    max_length: 100
+  tchinnin_City:
+    label:
+      1033: City
+      1036: Ville
+    type: text
+    max_length: 100
+  tchinnin_Latitude:
+    label:
+      1033: Latitude
+      1036: Latitude
+    type: decimal
+    precision: 6
+    min: -90
+    max: 90
+  tchinnin_Longitude:
+    label:
+      1033: Longitude
+      1036: Longitude
+    type: decimal
+    precision: 6
+    min: -180
+    max: 180
+  tchinnin_AnnualAttendance:
+    label:
+      1033: Annual Attendance
+      1036: Fréquentation annuelle
+    type: integer
+  tchinnin_SeasonStartDate:
+    label:
+      1033: Season Start
+      1036: Début de saison
+    type: date
+  tchinnin_SeasonEndDate:
+    label:
+      1033: Season End
+      1036: Fin de saison
+    type: date
+  tchinnin_IsShowcase:
+    label:
+      1033: Showcase Park
+      1036: Parc vitrine
+    type: boolean
+    default: false
+  tchinnin_SiteLayout:
+    label:
+      1033: Site Layout
+      1036: Plan du site
+    description:
+      1033: "JSON plan of the park site for the 3D park map: boundary, entrance, car park, road, lake, walking paths and the theme kit of each zone. Coordinates in metres on the park plane (same plane as zone and asset positions)."
+      1036: "Plan JSON du site du parc pour la carte 3D : limite, entrée, parking, route, plan d'eau, allées et kit de thème de chaque zone. Coordonnées en mètres sur le plan du parc (même plan que les positions des zones et des équipements)."
+    type: multiline
+    max_length: 20000
+keys:
+- schema_name: tchinnin_vtgmnt_park_code_key
+  columns:
+  - tchinnin_code
+  label:
+    1033: Park Code Key
+    1036: Clé code parc

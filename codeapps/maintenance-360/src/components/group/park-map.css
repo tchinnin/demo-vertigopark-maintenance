@@ -1,0 +1,92 @@
+/*
+ * Group map — styles of the Claude artifact "vertigo-carte-europe.svg" (dark = values copied
+ * verbatim), class names prefixed `vm-map-`. The artifact is dark only: the light palette below is
+ * derived for this app (same structure, light sea and land, darker level colours for contrast).
+ */
+
+.vm-map-pnl {
+  --map-sea-0: #121A28;
+  --map-sea-1: #090D15;
+  --map-graticule: #1B2536;
+  --map-land: #141D2C;
+  --map-dots: #3A4A66;
+  --map-coast: #33425B;
+  --map-borders: #2A3549;
+  --map-name: #E6EBF3;
+  --map-halo-text: #0B111B;
+  --map-ring-fill: #0E1520;
+  --map-legend-bg: rgba(14, 21, 32, .85);
+  --map-legend-border: #243045;
+  --map-legend-title: #C9D2E0;
+  --map-legend-text: #8C99AF;
+  --map-neutral: #8A97AD;
+  --map-faible: #3DBE7A;
+  --map-moyen: #E9C547;
+  --map-eleve: #F28C3B;
+  --map-critique: #F0504A;
+}
+.light .vm-map-pnl {
+  --map-sea-0: #F3F5F9;
+  --map-sea-1: #E2E7EF;
+  --map-graticule: #D2D9E4;
+  --map-land: #FFFFFF;
+  --map-dots: #BAC4D4;
+  --map-coast: #A9B5C8;
+  --map-borders: #C8D0DC;
+  --map-name: #17141F;
+  --map-halo-text: #FFFFFF;
+  --map-ring-fill: #FFFFFF;
+  --map-legend-bg: rgba(255, 255, 255, .92);
+  --map-legend-border: #D2D9E4;
+  --map-legend-title: #17141F;
+  --map-legend-text: #5E586E;
+  --map-neutral: #6B778C;
+  --map-faible: #1E8A54;
+  --map-moyen: #A68A00;
+  --map-eleve: #C25E00;
+  --map-critique: #C4321D;
+}
+
+/* mockup inline: section.pnl style="flex:1" */
+.vm .vm-map-pnl { flex: 1 }
+/* mockup inline: position:relative;flex:1;min-height:0 — background = the SVG sea edge colour */
+.vm-map-stage { position: relative; flex: 1; min-height: 0; background: var(--map-sea-1); overflow: hidden }
+.vm-map-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; user-select: none }
+.vm-map-svg:active { cursor: grabbing }
+
+/* Basemap */
+.vm-map-sea { fill: url(#vm-map-vignette) }
+.vm-map-sea-0 { stop-color: var(--map-sea-0) }
+.vm-map-sea-1 { stop-color: var(--map-sea-1) }
+.vm-map-graticule { fill: none; stroke: var(--map-graticule); stroke-width: .6; stroke-dasharray: 1 4 }
+.vm-map-land { fill: var(--map-land) }
+.vm-map-dots { fill: none; stroke: var(--map-dots); stroke-width: 2.3; stroke-linecap: round }
+.vm-map-coast { fill: none; stroke: var(--map-coast); stroke-width: .8 }
+.vm-map-borders { fill: none; stroke: var(--map-borders); stroke-width: .7 }
+
+/*
+ * Park markers — mockup `.mk` / `.pin` / `.lab` / `.tt` (HTML overlay above the SVG basemap).
+ * Deviation: the mockup centres the whole marker on its point (`translate(-50%,-50%)`); on a real
+ * basemap the pin itself must sit on the city, so the marker is anchored on the pin centre.
+ */
+.vm-map-marks { position: absolute; inset: 0; pointer-events: none }
+.vm .vm-mk { position: absolute; transform: translate(-7px, -50%); display: flex; align-items: center; gap: 7px; z-index: 2; pointer-events: auto }
+.vm-mk:hover, .vm-mk:focus-visible { z-index: 50 }
+/* Label on the left of the pin, for parks close to each other (Anvers / Rotterdam / Cologne). */
+.vm .vm-mk.left { flex-direction: row-reverse; transform: translate(calc(-100% + 7px), -50%) }
+.vm-mk .vm-mk-pin { width: 14px; height: 14px; border-radius: 999px; border: 2px solid var(--sunken); flex: none }
+.vm-mk .vm-mk-lab { display: inline-flex; align-items: center; gap: 7px; height: 24px; padding: 0 8px; border-radius: 6px; background: var(--raised); border: 1px solid var(--border); font-size: 12px; font-weight: 600; white-space: nowrap }
+.vm-mk .vm-mk-tt { position: absolute; width: 300px; padding: 14px; background: var(--raised); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow-pop); display: flex; flex-direction: column; gap: 10px; opacity: 0; pointer-events: none; transition: opacity 120ms var(--ease); text-align: left; cursor: default }
+.vm-mk:hover .vm-mk-tt, .vm-mk:focus-visible .vm-mk-tt { opacity: 1 }
+.vm .vm-mk-tt-name { font-weight: 700; font-size: 13.5px }
+.vm .vm-mk-tt-meta { font-size: 12px; margin-left: auto }
+.vm .vm-mk-tt-sep { display: block; height: 1px; background: var(--border) }
+.vm .vm-mk-tt-foot { font-size: 11.5px }
+
+/* Legend — mockup `.float` "Indicateur global" (bottom-left, 14px) */
+.vm .vm-map-legend { z-index: 40; left: 14px; bottom: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px }
+.vm .vm-map-legend-row { gap: 10px; font-size: 12px; color: var(--muted) }
+.vm .vm-map-legend-note { font-size: 12px; line-height: 16px; max-width: 300px }
+
+/* mockup: .float row style="right:14px;bottom:14px;padding:3px;gap:2px" */
+.vm .vm-map-zoom { z-index: 40; right: 14px; bottom: 14px; padding: 3px; gap: 2px; display: flex; align-items: center }

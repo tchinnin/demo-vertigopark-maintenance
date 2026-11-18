@@ -1,0 +1,337 @@
+{
+  "code": "TYP-06",
+  "typeEquipement": "Carrousel",
+  "modele": "carrousel.glb",
+  "pieces": [
+    {
+      "nomMesh": "P_ROULEMENTS_MANIV_S1",
+      "famille": "bearings",
+      "libelle": "Paliers des vilebrequins – secteur 1",
+      "explode": [
+        -1.13,
+        1.4,
+        0.4
+      ],
+      "focus": [
+        -4.085,
+        4.939,
+        1.819
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_MANIV_S2",
+      "famille": "bearings",
+      "libelle": "Paliers des vilebrequins – secteur 2",
+      "explode": [
+        -1.02,
+        1.4,
+        -0.64
+      ],
+      "focus": [
+        -4.119,
+        4.939,
+        -2.736
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_MANIV_S3",
+      "famille": "bearings",
+      "libelle": "Paliers des vilebrequins – secteur 3",
+      "explode": [
+        -0.13,
+        1.4,
+        -1.19
+      ],
+      "focus": [
+        -0.666,
+        4.939,
+        -4.697
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_MANIV_S4",
+      "famille": "bearings",
+      "libelle": "Paliers des vilebrequins – secteur 4",
+      "explode": [
+        0.85,
+        1.4,
+        -0.85
+      ],
+      "focus": [
+        3.514,
+        4.939,
+        -3.514
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_MANIV_S5",
+      "famille": "bearings",
+      "libelle": "Paliers des vilebrequins – secteur 5",
+      "explode": [
+        1.19,
+        1.4,
+        0.13
+      ],
+      "focus": [
+        4.554,
+        4.939,
+        0.769
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_MANIV_S6",
+      "famille": "bearings",
+      "libelle": "Paliers des vilebrequins – secteur 6",
+      "explode": [
+        0.64,
+        1.4,
+        1.02
+      ],
+      "focus": [
+        2.736,
+        4.939,
+        4.119
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_MANIV_S7",
+      "famille": "bearings",
+      "libelle": "Paliers des vilebrequins – secteur 7",
+      "explode": [
+        -0.4,
+        1.4,
+        1.13
+      ],
+      "focus": [
+        -1.819,
+        4.939,
+        4.518
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_TETE",
+      "famille": "bearings",
+      "libelle": "Roulement supérieur de la colonne",
+      "explode": [
+        0,
+        1.2,
+        0
+      ],
+      "focus": [
+        0,
+        4.85,
+        0
+      ]
+    },
+    {
+      "nomMesh": "P_JOINTS_TETE",
+      "famille": "seals",
+      "libelle": "Joint du roulement supérieur",
+      "explode": [
+        -0.28,
+        0.5,
+        0.28
+      ],
+      "focus": [
+        0,
+        4.72,
+        0
+      ]
+    },
+    {
+      "nomMesh": "P_REDUCTEUR_MANIVELLES",
+      "famille": "gearbox",
+      "libelle": "Renvoi d'angle des vilebrequins",
+      "explode": [
+        -1.13,
+        0.4,
+        1.13
+      ],
+      "focus": [
+        -0.792,
+        4.638,
+        0.792
+      ]
+    },
+    {
+      "nomMesh": "P_CAPTEUR_MANIVELLES",
+      "famille": "sensors",
+      "libelle": "Capteur de position des vilebrequins",
+      "explode": [
+        -1.47,
+        0.6,
+        0.28
+      ],
+      "focus": [
+        -1.081,
+        4.584,
+        0.203
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_PIVOT",
+      "famille": "bearings",
+      "libelle": "Pivot central (roulement de base)",
+      "explode": [
+        -2.3,
+        0.2,
+        1.21
+      ],
+      "focus": [
+        0,
+        0.8,
+        0
+      ]
+    },
+    {
+      "nomMesh": "P_JOINTS_PIVOT",
+      "famille": "seals",
+      "libelle": "Joint du pivot central",
+      "explode": [
+        -1.03,
+        0.6,
+        1.95
+      ],
+      "focus": [
+        0,
+        0.98,
+        0
+      ]
+    },
+    {
+      "nomMesh": "P_REDUCTEUR_ENTR1",
+      "famille": "gearbox",
+      "libelle": "Réducteur d'entraînement 1",
+      "explode": [
+        -0.56,
+        0.4,
+        1.92
+      ],
+      "focus": [
+        -0.462,
+        1.325,
+        1.393
+      ]
+    },
+    {
+      "nomMesh": "P_MOTEUR_ENTR1",
+      "famille": "motor",
+      "libelle": "Moteur d'entraînement 1",
+      "explode": [
+        0.72,
+        0.6,
+        2.51
+      ],
+      "focus": [
+        0.052,
+        0.848,
+        1.67
+      ]
+    },
+    {
+      "nomMesh": "P_REDUCTEUR_ENTR2",
+      "famille": "gearbox",
+      "libelle": "Réducteur d'entraînement 2",
+      "explode": [
+        -1.92,
+        0.4,
+        0.56
+      ],
+      "focus": [
+        -1.393,
+        1.325,
+        0.418
+      ]
+    },
+    {
+      "nomMesh": "P_MOTEUR_ENTR2",
+      "famille": "motor",
+      "libelle": "Moteur d'entraînement 2",
+      "explode": [
+        -2.51,
+        0.6,
+        -0.72
+      ],
+      "focus": [
+        -1.67,
+        0.848,
+        -0.177
+      ]
+    },
+    {
+      "nomMesh": "P_JOINTS_REDUCTEURS",
+      "famille": "seals",
+      "libelle": "Joints des arbres de sortie des réducteurs",
+      "explode": [
+        -1.41,
+        1.4,
+        1.41
+      ],
+      "focus": [
+        -0.807,
+        1.06,
+        0.807
+      ]
+    },
+    {
+      "nomMesh": "P_FREIN_FRIC_E1",
+      "famille": "friction_brakes",
+      "libelle": "Étrier de frein de rotation 1",
+      "explode": [
+        0.9,
+        0.5,
+        1.79
+      ],
+      "focus": [
+        0.443,
+        1.5,
+        0.832
+      ]
+    },
+    {
+      "nomMesh": "P_FREIN_FRIC_E2",
+      "famille": "friction_brakes",
+      "libelle": "Étrier de frein de rotation 2",
+      "explode": [
+        -1.79,
+        0.5,
+        -0.9
+      ],
+      "focus": [
+        -0.832,
+        1.5,
+        -0.443
+      ]
+    },
+    {
+      "nomMesh": "P_CAPTEUR_VITESSE",
+      "famille": "sensors",
+      "libelle": "Capteur de vitesse de rotation",
+      "explode": [
+        -1.7,
+        0.9,
+        1.7
+      ],
+      "focus": [
+        -0.919,
+        1.92,
+        0.919
+      ]
+    },
+    {
+      "nomMesh": "P_CAPTEUR_ACCES",
+      "famille": "sensors",
+      "libelle": "Cellules de contrôle d'accès",
+      "explode": [
+        -1.41,
+        1.2,
+        1.41
+      ],
+      "focus": [
+        -6.712,
+        1.411,
+        6.712
+      ]
+    }
+  ]
+}

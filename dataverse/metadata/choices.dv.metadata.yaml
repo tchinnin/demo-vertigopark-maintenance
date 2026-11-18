@@ -1,0 +1,438 @@
+# yaml-language-server: $schema=/Users/tchinnin/.claude/plugins/cache/dataverse-as-code/dataverse-metadata-as-code/2.1.0/skills/dvac-metadata/references/schemas/choices.schema.json
+choices:
+  tchinnin_vtgmnt_choice_AssetCategory:
+    label:
+      1033: Asset Category Choice
+      1036: Catégorie d'équipement Choice
+    description:
+      1033: 'Values of: asset category.'
+      1036: 'Valeurs : catégorie d''équipement.'
+    options:
+    - value: 999610000
+      label:
+        1033: Ride
+        1036: Attraction
+    - value: 999610001
+      label:
+        1033: Infrastructure
+        1036: Infrastructure
+  tchinnin_vtgmnt_choice_AssetStatus:
+    label:
+      1033: Asset Status Choice
+      1036: Statut d'équipement Choice
+    description:
+      1033: 'Values of: asset status.'
+      1036: 'Valeurs : statut d''équipement.'
+    options:
+    - value: 999610000
+      label:
+        1033: Open
+        1036: Ouvert
+    - value: 999610001
+      label:
+        1033: Closed for maintenance
+        1036: Fermé pour maintenance
+    - value: 999610002
+      label:
+        1033: Broken down
+        1036: En panne
+  tchinnin_vtgmnt_choice_PartFamily:
+    label:
+      1033: Part Family Choice
+      1036: Famille de pièce Choice
+    description:
+      1033: 'Values of: part family.'
+      1036: 'Valeurs : famille de pièce.'
+    options:
+    - value: 999610000
+      label:
+        1033: Wheels
+        1036: Roues
+    - value: 999610001
+      label:
+        1033: Braking
+        1036: Freinage
+    - value: 999610002
+      label:
+        1033: Lift and drive
+        1036: Lift et entraînement
+    - value: 999610003
+      label:
+        1033: Passenger safety
+        1036: Sécurité passagers
+    - value: 999610004
+      label:
+        1033: Bearings
+        1036: Roulements
+    - value: 999610005
+      label:
+        1033: Cables
+        1036: Câbles
+    - value: 999610006
+      label:
+        1033: Motors
+        1036: Moteurs
+    - value: 999610007
+      label:
+        1033: Seals
+        1036: Joints
+    - value: 999610008
+      label:
+        1033: Electrical
+        1036: Électrique
+    - value: 999610009
+      label:
+        1033: Hydraulic
+        1036: Hydraulique
+  tchinnin_vtgmnt_choice_PartCriticality:
+    label:
+      1033: Part Criticality Choice
+      1036: Criticité de pièce Choice
+    description:
+      1033: 'Values of: part criticality.'
+      1036: 'Valeurs : criticité de pièce.'
+    options:
+    - value: 999610000
+      label:
+        1033: Safety
+        1036: Sécurité
+    - value: 999610001
+      label:
+        1033: Availability
+        1036: Disponibilité
+    - value: 999610002
+      label:
+        1033: Comfort
+        1036: Confort
+  tchinnin_vtgmnt_choice_LifespanUnit:
+    label:
+      1033: Lifespan Unit Choice
+      1036: Unité de durée de vie Choice
+    description:
+      1033: 'Values of: lifespan unit.'
+      1036: 'Valeurs : unité de durée de vie.'
+    options:
+    - value: 999610000
+      label:
+        1033: Hours
+        1036: Heures
+    - value: 999610001
+      label:
+        1033: Cycles
+        1036: Cycles
+    - value: 999610002
+      label:
+        1033: Days
+        1036: Jours
+  tchinnin_vtgmnt_choice_TechnicianLevel:
+    label:
+      1033: Technician Level Choice
+      1036: Niveau de technicien Choice
+    description:
+      1033: 'Values of: technician level.'
+      1036: 'Valeurs : niveau de technicien.'
+    options:
+    - value: 999610000
+      label:
+        1033: Junior
+        1036: Junior
+    - value: 999610001
+      label:
+        1033: Intermediate
+        1036: Confirmé
+    - value: 999610002
+      label:
+        1033: Expert
+        1036: Expert
+  tchinnin_vtgmnt_choice_TechnicianStatus:
+    label:
+      1033: Technician Status Choice
+      1036: Statut de technicien Choice
+    description:
+      1033: 'Values of: technician status.'
+      1036: 'Valeurs : statut de technicien.'
+    options:
+    - value: 999610000
+      label:
+        1033: Active
+        1036: Actif
+    - value: 999610001
+      label:
+        1033: Absent
+        1036: Absent
+    - value: 999610002
+      label:
+        1033: Inactive
+        1036: Inactif
+  tchinnin_vtgmnt_choice_AbsenceReason:
+    label:
+      1033: Absence Reason Choice
+      1036: Motif d'absence Choice
+    description:
+      1033: 'Values of: absence reason.'
+      1036: 'Valeurs : motif d''absence.'
+    options:
+    - value: 999610000
+      label:
+        1033: Sickness
+        1036: Maladie
+    - value: 999610001
+      label:
+        1033: Leave
+        1036: Congés
+    - value: 999610002
+      label:
+        1033: Training
+        1036: Formation
+  tchinnin_vtgmnt_choice_CertificationDomain:
+    label:
+      1033: Certification Domain Choice
+      1036: Domaine d'habilitation Choice
+    description:
+      1033: 'Values of: certification domain.'
+      1036: 'Valeurs : domaine d''habilitation.'
+    options:
+    - value: 999610000
+      label:
+        1033: Electrical
+        1036: Électrique
+    - value: 999610001
+      label:
+        1033: Mechanical
+        1036: Mécanique
+    - value: 999610002
+      label:
+        1033: Height
+        1036: Hauteur
+    - value: 999610003
+      label:
+        1033: Hydraulic
+        1036: Hydraulique
+    - value: 999610004
+      label:
+        1033: Regulatory
+        1036: Réglementaire
+  tchinnin_vtgmnt_choice_Season:
+    label:
+      1033: Season Choice
+      1036: Saison Choice
+    description:
+      1033: 'Values of: season.'
+      1036: 'Valeurs : saison.'
+    options:
+    - value: 999610000
+      label:
+        1033: Low
+        1036: Basse
+    - value: 999610001
+      label:
+        1033: Medium
+        1036: Moyenne
+    - value: 999610002
+      label:
+        1033: High
+        1036: Haute
+  tchinnin_vtgmnt_choice_MaintenancePlanType:
+    label:
+      1033: Maintenance Plan Type Choice
+      1036: Type de plan préventif Choice
+    description:
+      1033: 'Values of: maintenance plan type.'
+      1036: 'Valeurs : type de plan préventif.'
+    options:
+    - value: 999610000
+      label:
+        1033: Regulatory
+        1036: Réglementaire
+    - value: 999610001
+      label:
+        1033: Manufacturer
+        1036: Constructeur
+    - value: 999610002
+      label:
+        1033: Internal
+        1036: Interne
+  tchinnin_vtgmnt_choice_IncidentSymptom:
+    label:
+      1033: Incident Symptom Choice
+      1036: Symptôme d'incident Choice
+    description:
+      1033: 'Values of: incident symptom.'
+      1036: 'Valeurs : symptôme d''incident.'
+    options:
+    - value: 999610000
+      label:
+        1033: Abnormal noise
+        1036: Bruit anormal
+    - value: 999610001
+      label:
+        1033: Vibrations
+        1036: Vibrations
+    - value: 999610002
+      label:
+        1033: Emergency stop
+        1036: Arrêt d'urgence
+    - value: 999610003
+      label:
+        1033: Electrical fault
+        1036: Défaut électrique
+    - value: 999610004
+      label:
+        1033: Leak
+        1036: Fuite
+    - value: 999610005
+      label:
+        1033: Other
+        1036: Autre
+  tchinnin_vtgmnt_choice_IncidentSeverity:
+    label:
+      1033: Incident Severity Choice
+      1036: Gravité d'incident Choice
+    description:
+      1033: 'Values of: incident severity.'
+      1036: 'Valeurs : gravité d''incident.'
+    options:
+    - value: 999610000
+      label:
+        1033: Minor
+        1036: Mineure
+    - value: 999610001
+      label:
+        1033: Major
+        1036: Majeure
+    - value: 999610002
+      label:
+        1033: Critical
+        1036: Critique
+  tchinnin_vtgmnt_choice_IncidentStatus:
+    label:
+      1033: Incident Status Choice
+      1036: Statut d'incident Choice
+    description:
+      1033: 'Values of: incident status.'
+      1036: 'Valeurs : statut d''incident.'
+    options:
+    - value: 999610000
+      label:
+        1033: Open
+        1036: Ouvert
+    - value: 999610001
+      label:
+        1033: Resolved
+        1036: Résolu
+  tchinnin_vtgmnt_choice_WorkOrderType:
+    label:
+      1033: Work Order Type Choice
+      1036: Type d'ordre de travail Choice
+    description:
+      1033: 'Values of: work order type.'
+      1036: 'Valeurs : type d''ordre de travail.'
+    options:
+    - value: 999610000
+      label:
+        1033: Preventive
+        1036: Préventif
+    - value: 999610001
+      label:
+        1033: Corrective
+        1036: Correctif
+    - value: 999610002
+      label:
+        1033: Regulatory
+        1036: Réglementaire
+  tchinnin_vtgmnt_choice_WorkOrderStatus:
+    label:
+      1033: Work Order Status Choice
+      1036: Statut d'ordre de travail Choice
+    description:
+      1033: 'Values of: work order status.'
+      1036: 'Valeurs : statut d''ordre de travail.'
+    options:
+    - value: 999610000
+      label:
+        1033: Created
+        1036: Créé
+    - value: 999610001
+      label:
+        1033: Planned
+        1036: Planifié
+    - value: 999610002
+      label:
+        1033: In progress
+        1036: En cours
+    - value: 999610003
+      label:
+        1033: Closed
+        1036: Clôturé
+    - value: 999610004
+      label:
+        1033: Cancelled
+        1036: Annulé
+  tchinnin_vtgmnt_choice_WorkOrderPriority:
+    label:
+      1033: Work Order Priority Choice
+      1036: Priorité d'ordre de travail Choice
+    description:
+      1033: 'Values of: work order priority.'
+      1036: 'Valeurs : priorité d''ordre de travail.'
+    options:
+    - value: 999610000
+      label:
+        1033: Low
+        1036: Basse
+    - value: 999610001
+      label:
+        1033: Normal
+        1036: Normale
+    - value: 999610002
+      label:
+        1033: High
+        1036: Haute
+    - value: 999610003
+      label:
+        1033: Urgent
+        1036: Urgente
+  tchinnin_vtgmnt_choice_WorkOrderLineAction:
+    label:
+      1033: Work Order Line Action Choice
+      1036: Action de ligne d'OT Choice
+    description:
+      1033: 'Values of: work order line action.'
+      1036: 'Valeurs : action de ligne d''OT.'
+    options:
+    - value: 999610000
+      label:
+        1033: Replacement
+        1036: Remplacement
+    - value: 999610001
+      label:
+        1033: Inspection
+        1036: Contrôle
+    - value: 999610002
+      label:
+        1033: Adjustment
+        1036: Réglage
+    - value: 999610003
+      label:
+        1033: Lubrication
+        1036: Lubrification
+  tchinnin_vtgmnt_choice_WorkOrderLineStatus:
+    label:
+      1033: Work Order Line Status Choice
+      1036: Statut de ligne d'OT Choice
+    description:
+      1033: 'Values of: work order line status.'
+      1036: 'Valeurs : statut de ligne d''OT.'
+    options:
+    - value: 999610000
+      label:
+        1033: To do
+        1036: À faire
+    - value: 999610001
+      label:
+        1033: Done
+        1036: Fait
+    - value: 999610002
+      label:
+        1033: Not applicable
+        1036: Non applicable

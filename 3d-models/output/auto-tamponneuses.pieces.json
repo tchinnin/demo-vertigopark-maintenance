@@ -1,0 +1,367 @@
+{
+  "code": "TYP-12",
+  "typeEquipement": "Auto-tamponneuses",
+  "modele": "auto-tamponneuses.glb",
+  "pieces": [
+    {
+      "nomMesh": "P_ROUES_G1",
+      "famille": "wheels",
+      "libelle": "Galets de roulement – voitures 1 à 3",
+      "explode": [
+        0,
+        0.6,
+        0
+      ],
+      "focus": [
+        -4.518,
+        0.58,
+        -4.587
+      ]
+    },
+    {
+      "nomMesh": "P_MOTEUR_G1",
+      "famille": "motor",
+      "libelle": "Moteurs de traction – voitures 1 à 3",
+      "explode": [
+        0,
+        0.9,
+        0
+      ],
+      "focus": [
+        -5.436,
+        1.041,
+        -4.546
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_G1",
+      "famille": "bearings",
+      "libelle": "Roulements de direction et de mât – voitures 1 à 3",
+      "explode": [
+        0,
+        3,
+        0
+      ],
+      "focus": [
+        -4.631,
+        1.21,
+        -4.496
+      ]
+    },
+    {
+      "nomMesh": "P_JOINTS_G1",
+      "famille": "seals",
+      "libelle": "Joints de passage de mât – voitures 1 à 3",
+      "explode": [
+        0,
+        1.2,
+        0
+      ],
+      "focus": [
+        -5.312,
+        1.11,
+        -4.496
+      ]
+    },
+    {
+      "nomMesh": "P_CABLE_FROTTEURS_G1",
+      "famille": "cables",
+      "libelle": "Frotteurs et tresses de prise de courant – voitures 1 à 3",
+      "explode": [
+        0,
+        -1,
+        0
+      ],
+      "focus": [
+        -5.311,
+        4.032,
+        -4.486
+      ]
+    },
+    {
+      "nomMesh": "P_ROUES_G2",
+      "famille": "wheels",
+      "libelle": "Galets de roulement – voitures 4 à 6",
+      "explode": [
+        0,
+        0.6,
+        0
+      ],
+      "focus": [
+        1.214,
+        0.58,
+        -2.672
+      ]
+    },
+    {
+      "nomMesh": "P_MOTEUR_G2",
+      "famille": "motor",
+      "libelle": "Moteurs de traction – voitures 4 à 6",
+      "explode": [
+        0,
+        0.9,
+        0
+      ],
+      "focus": [
+        1.472,
+        1.041,
+        -3.39
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_G2",
+      "famille": "bearings",
+      "libelle": "Roulements de direction et de mât – voitures 4 à 6",
+      "explode": [
+        0,
+        3,
+        0
+      ],
+      "focus": [
+        1.193,
+        1.21,
+        -2.805
+      ]
+    },
+    {
+      "nomMesh": "P_JOINTS_G2",
+      "famille": "seals",
+      "libelle": "Joints de passage de mât – voitures 4 à 6",
+      "explode": [
+        0,
+        1.2,
+        0
+      ],
+      "focus": [
+        1.193,
+        1.11,
+        -3.379
+      ]
+    },
+    {
+      "nomMesh": "P_CABLE_FROTTEURS_G2",
+      "famille": "cables",
+      "libelle": "Frotteurs et tresses de prise de courant – voitures 4 à 6",
+      "explode": [
+        0,
+        -1,
+        0
+      ],
+      "focus": [
+        1.242,
+        4.032,
+        -3.337
+      ]
+    },
+    {
+      "nomMesh": "P_ROUES_G3",
+      "famille": "wheels",
+      "libelle": "Galets de roulement – voitures 7 à 9",
+      "explode": [
+        0,
+        0.6,
+        0
+      ],
+      "focus": [
+        2.813,
+        0.58,
+        -0.398
+      ]
+    },
+    {
+      "nomMesh": "P_MOTEUR_G3",
+      "famille": "motor",
+      "libelle": "Moteurs de traction – voitures 7 à 9",
+      "explode": [
+        0,
+        0.9,
+        0
+      ],
+      "focus": [
+        2.843,
+        1.041,
+        -0.306
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_G3",
+      "famille": "bearings",
+      "libelle": "Roulements de direction et de mât – voitures 7 à 9",
+      "explode": [
+        0,
+        3,
+        0
+      ],
+      "focus": [
+        2.866,
+        1.21,
+        -0.319
+      ]
+    },
+    {
+      "nomMesh": "P_JOINTS_G3",
+      "famille": "seals",
+      "libelle": "Joints de passage de mât – voitures 7 à 9",
+      "explode": [
+        0,
+        1.2,
+        0
+      ],
+      "focus": [
+        2.867,
+        1.11,
+        -0.318
+      ]
+    },
+    {
+      "nomMesh": "P_CABLE_FROTTEURS_G3",
+      "famille": "cables",
+      "libelle": "Frotteurs et tresses de prise de courant – voitures 7 à 9",
+      "explode": [
+        0,
+        -1,
+        0
+      ],
+      "focus": [
+        2.877,
+        4.032,
+        -0.309
+      ]
+    },
+    {
+      "nomMesh": "P_ROUES_G4",
+      "famille": "wheels",
+      "libelle": "Galets de roulement – voitures 10 à 12",
+      "explode": [
+        0,
+        0.6,
+        0
+      ],
+      "focus": [
+        -2.352,
+        0.58,
+        3.33
+      ]
+    },
+    {
+      "nomMesh": "P_MOTEUR_G4",
+      "famille": "motor",
+      "libelle": "Moteurs de traction – voitures 10 à 12",
+      "explode": [
+        0,
+        0.9,
+        0
+      ],
+      "focus": [
+        -2.145,
+        1.041,
+        2.902
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_G4",
+      "famille": "bearings",
+      "libelle": "Roulements de direction et de mât – voitures 10 à 12",
+      "explode": [
+        0,
+        3,
+        0
+      ],
+      "focus": [
+        -2.462,
+        1.21,
+        3.276
+      ]
+    },
+    {
+      "nomMesh": "P_JOINTS_G4",
+      "famille": "seals",
+      "libelle": "Joints de passage de mât – voitures 10 à 12",
+      "explode": [
+        0,
+        1.2,
+        0
+      ],
+      "focus": [
+        -2.413,
+        1.11,
+        3.134
+      ]
+    },
+    {
+      "nomMesh": "P_CABLE_FROTTEURS_G4",
+      "famille": "cables",
+      "libelle": "Frotteurs et tresses de prise de courant – voitures 10 à 12",
+      "explode": [
+        0,
+        -1,
+        0
+      ],
+      "focus": [
+        -2.433,
+        4.032,
+        3.129
+      ]
+    },
+    {
+      "nomMesh": "P_CABLE_ALIMENTATION",
+      "famille": "cables",
+      "libelle": "Câble d'alimentation de la grille",
+      "explode": [
+        -2,
+        0.8,
+        2
+      ],
+      "focus": [
+        -11.816,
+        3.4,
+        6.103
+      ]
+    },
+    {
+      "nomMesh": "P_CABLE_MASSE",
+      "famille": "cables",
+      "libelle": "Tresse de retour de masse du plancher",
+      "explode": [
+        -1.5,
+        0.6,
+        2.4
+      ],
+      "focus": [
+        -8.408,
+        0.498,
+        5.969
+      ]
+    },
+    {
+      "nomMesh": "P_CAPTEUR_ACCES",
+      "famille": "sensors",
+      "libelle": "Cellules photoélectriques des accès",
+      "explode": [
+        0,
+        1.4,
+        2
+      ],
+      "focus": [
+        0,
+        1.005,
+        5.85
+      ]
+    },
+    {
+      "nomMesh": "P_CAPTEUR_GRILLE",
+      "famille": "sensors",
+      "libelle": "Capteur de tension de la grille",
+      "explode": [
+        -1.6,
+        1.4,
+        1.6
+      ],
+      "focus": [
+        -12.2,
+        4.152,
+        5.9
+      ]
+    }
+  ]
+}

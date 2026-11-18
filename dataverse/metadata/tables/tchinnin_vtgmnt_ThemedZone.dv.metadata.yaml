@@ -1,0 +1,75 @@
+# yaml-language-server: $schema=/Users/tchinnin/.claude/plugins/cache/dataverse-as-code/dataverse-metadata-as-code/2.1.0/skills/dvac-metadata/references/schemas/table.schema.json
+key: tchinnin_vtgmnt_ThemedZone
+label:
+  1033: Themed Zone
+  1036: Zone thématique
+label_plural:
+  1033: Themed Zones
+  1036: Zones thématiques
+description:
+  1033: Themed zone of a park, with its footprint in the 3D scene.
+  1036: Zone thématique d'un parc, avec son emprise au sol dans la scène 3D.
+ownership: user
+table_type: standard
+auditing: false
+columns:
+  tchinnin_Name:
+    label:
+      1033: Name
+      1036: Nom
+    type: text
+    required: true
+    max_length: 100
+    primary: true
+  tchinnin_Code:
+    label:
+      1033: Code
+      1036: Code
+    type: text
+    required: true
+    max_length: 20
+  tchinnin_ParkId:
+    label:
+      1033: Park
+      1036: Parc
+    type: lookup
+    required: true
+    target: tchinnin_vtgmnt_Park
+    cascade: restrict
+  tchinnin_Theme:
+    label:
+      1033: Theme
+      1036: Thème
+    type: text
+    max_length: 100
+  tchinnin_PositionX:
+    label:
+      1033: Position X
+      1036: Position X
+    type: decimal
+    precision: 2
+  tchinnin_PositionZ:
+    label:
+      1033: Position Z
+      1036: Position Z
+    type: decimal
+    precision: 2
+  tchinnin_Outline:
+    label:
+      1033: Outline
+      1036: Contour
+    type: multiline
+    max_length: 20000
+  tchinnin_Color:
+    label:
+      1033: Color
+      1036: Couleur
+    type: text
+    max_length: 7
+keys:
+- schema_name: tchinnin_vtgmnt_themedzone_code_key
+  columns:
+  - tchinnin_code
+  label:
+    1033: Themed Zone Code Key
+    1036: Clé code zone thématique

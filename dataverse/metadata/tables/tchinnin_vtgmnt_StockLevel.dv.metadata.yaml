@@ -1,0 +1,64 @@
+# yaml-language-server: $schema=/Users/tchinnin/.claude/plugins/cache/dataverse-as-code/dataverse-metadata-as-code/2.1.0/skills/dvac-metadata/references/schemas/table.schema.json
+key: tchinnin_vtgmnt_StockLevel
+label:
+  1033: Stock Level
+  1036: Stock
+label_plural:
+  1033: Stock Levels
+  1036: Stocks
+description:
+  1033: Stock of a part reference in a park store.
+  1036: Stock d'une référence de pièce dans le magasin d'un parc.
+ownership: user
+table_type: standard
+auditing: false
+columns:
+  tchinnin_Name:
+    label:
+      1033: Name
+      1036: Nom
+    type: text
+    required: true
+    max_length: 100
+    primary: true
+  tchinnin_ParkId:
+    label:
+      1033: Park
+      1036: Parc
+    type: lookup
+    required: true
+    target: tchinnin_vtgmnt_Park
+    cascade: restrict
+  tchinnin_PartReferenceId:
+    label:
+      1033: Part Reference
+      1036: Référence pièce
+    type: lookup
+    required: true
+    target: tchinnin_vtgmnt_PartReference
+    cascade: restrict
+  tchinnin_Quantity:
+    label:
+      1033: Quantity
+      1036: Quantité
+    type: integer
+    min: 0
+  tchinnin_AlertThreshold:
+    label:
+      1033: Alert Threshold
+      1036: Seuil d'alerte
+    type: integer
+  tchinnin_Location:
+    label:
+      1033: Location
+      1036: Emplacement
+    type: text
+    max_length: 100
+keys:
+- schema_name: tchinnin_vtgmnt_stocklevel_park_part_key
+  columns:
+  - tchinnin_parkid
+  - tchinnin_partreferenceid
+  label:
+    1033: Park and Part Key
+    1036: Clé parc et pièce

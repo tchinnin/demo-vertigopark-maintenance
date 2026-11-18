@@ -1,0 +1,179 @@
+/*
+ * App shell styles — ported verbatim from the mockup (`project/Main.dc.html` <style>),
+ * "Vertigo Maintenance 360" Claude artifact.
+ *
+ * FIDELITY RULES (the rendered mockup is the reference, not the intent of each rule):
+ * - Same values and the SAME SELECTOR SPECIFICITY as the mockup, classes prefixed `vm-`.
+ *   In the mockup `.vm button { font: inherit; padding: 0; background: none; border: 0; color: inherit }`
+ *   (0,1,1) beats single-class rules (0,1,0) such as `.search`, `.ri`, `.mi`, `.crumb-l`, `.ibtn`:
+ *   e.g. the search button renders without border/background, rail labels at 14px/400.
+ *   Keep that cascade — do not "fix" it here.
+ * - Mockup inline styles (which beat the reset) are ported as `.vm .vm-x` (0,2,0).
+ * - Elements rendered as <a> (react-router links) instead of the mockup's <button> get the
+ *   same reset through `.vm a:where(...)` (0,1,1), placed after `.vm a`.
+ * - Top bar and rail use `color: var(--nav-ink)` where the mockup inherits its hard-coded
+ *   root colour #EEEBF5: identical in dark (nav-ink = ink = #EEEBF5), correct in light.
+ * - Unlayered on purpose, so it wins over Tailwind's layered preflight.
+ */
+
+.vm {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-vm-sans);
+  font-size: 14px;
+  line-height: 20px;
+}
+.vm * { box-sizing: border-box }
+.vm:focus { outline: none }
+.vm button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left }
+.vm input { font: inherit; color: inherit }
+.vm :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px }
+.vm a { color: var(--primary-ink) }
+.vm a:not(:where(.vm-ri, .vm-crumb-l, .vm-brand)):hover { color: var(--primary-hover) }
+/* Links standing in for the mockup's buttons: same reset as `.vm button`, same specificity. */
+.vm a:where(.vm-ri, .vm-crumb-l, .vm-brand) { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; text-decoration: none }
+
+.vm-ic { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; display: block }
+.vm-ic18 { width: 18px; height: 18px }
+.vm-mono { font-family: var(--font-vm-mono); font-size: 12.5px }
+.vm-num { font-variant-numeric: tabular-nums }
+.vm-muted { color: var(--muted) }
+.vm-disp { font-family: var(--font-vm-display) }
+.vm-ovl { font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted) }
+.vm-row { display: flex; align-items: center; gap: 10px }
+.vm-chip { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px; border-radius: 5px; font-size: 12px; font-weight: 500; background: var(--hover); color: var(--ink); white-space: nowrap; flex: none }
+.vm-tag { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 7px; border-radius: 4px; font-size: 12px; font-weight: 600; white-space: nowrap }
+.vm-dot { width: 8px; height: 8px; border-radius: 999px; flex: none }
+
+/* ---- Top bar ---- */
+.vm-tb { height: 56px; display: flex; align-items: center; gap: 8px; padding: 0 12px 0 14px; background: var(--nav); border-bottom: 1px solid var(--border); position: relative; z-index: 95; flex: none; color: var(--nav-ink) }
+/* mockup inline: gap:10px;height:32px;padding-right:16px;margin-right:6px;border-right:1px solid var(--border);border-radius:0 */
+.vm .vm-brand { display: flex; align-items: center; gap: 10px; height: 32px; padding-right: 16px; margin-right: 6px; border-right: 1px solid var(--border); border-radius: 0; flex: none }
+/* Official wordmark (uxui/assets/vertigo-wordmark-reversed.svg, 239×48) at the mockup mark height: 30px. */
+.vm-brand-logo { display: block; height: 30px; width: auto; flex: none }
+.vm-brand-sub { font-size: 13px; font-weight: 500; color: var(--muted); white-space: nowrap }
+.vm-spacer { flex: 1 }
+.vm-spacer-search { flex: 0 1 240px }
+
+/* ---- Breadcrumb ---- */
+.vm .vm-crumbs { gap: 0 }
+.vm-crumb { display: flex; align-items: center; position: relative }
+.vm-crumb-l { height: 28px; padding: 0 6px; border-radius: 6px; font-size: 13px; font-weight: 500; color: var(--muted); display: flex; align-items: center; white-space: nowrap }
+.vm-crumb-l:hover { background: var(--nav-hover); color: var(--ink) }
+.vm-crumb-l.cur { color: var(--ink); font-weight: 600 }
+.vm-crumb-t { width: 18px; height: 28px; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: var(--nav-muted) }
+.vm-crumb-t:hover, .vm-crumb-t.open { background: var(--nav-hover); color: var(--ink) }
+/* mockup inline: width:14px;height:14px;color:var(--disabled);margin:0 3px */
+.vm .vm-crumb-sep { width: 14px; height: 14px; color: var(--disabled); margin: 0 3px }
+.vm .vm-crumb-t-ic { width: 13px; height: 13px }
+
+/* ---- Menus (breadcrumb switchers, account) ----
+ * Rendered inside .vm (no portal) so the mockup cascade applies to their <button> items.
+ * Positioning is done by Radix (popper); `.vm-menu` keeps the mockup box styles only. */
+.vm-menu { min-width: 260px; max-height: 400px; overflow: auto; background: var(--raised); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow-pop); padding: 6px; z-index: 100; animation: vm-pop 140ms var(--ease); color: var(--ink); outline: none }
+.vm .vm-menu-account { width: 280px }
+.vm-mi { width: 100%; height: 32px; display: flex; align-items: center; gap: 10px; padding: 0 10px; border-radius: 6px; font-size: 13px; color: var(--ink); white-space: nowrap }
+.vm-mi:hover, .vm-mi[data-highlighted] { background: var(--hover) }
+.vm-mi .meta { margin-left: auto; font-size: 12px; color: var(--muted) }
+.vm-mi .chk { color: var(--primary); margin-left: 6px }
+.vm-msep { height: 1px; background: var(--border); margin: 6px 4px }
+.vm-mh { padding: 6px 10px 4px }
+/* mockup inline (account header): padding:10px 10px 12px;gap:12px */
+.vm .vm-acc-head { padding: 10px 10px 12px; gap: 12px }
+.vm .vm-acc-name { font-weight: 600 }
+.vm .vm-acc-role { font-size: 12px; line-height: 16px }
+.vm .vm-avatar-lg { width: 40px; height: 40px; font-size: 14px }
+.vm .vm-chevron { width: 14px; height: 14px; color: var(--muted) }
+.vm .vm-account-wrap { position: relative; margin-left: 4px }
+/* Menu placement = mockup `.menu{position:absolute;top:38px;left:0}` / `.menu.right{left:auto;right:0}`.
+ * Radix positions its popper wrapper with an integer-rounded transform; the mockup's absolute
+ * placement lands on fractional pixels, so we override the wrapper (rendered inside the crumb /
+ * account wrapper, no portal). !important is required to beat Radix's inline style. */
+.vm-crumb > [data-radix-popper-content-wrapper],
+.vm-account-wrap > [data-radix-popper-content-wrapper] { position: absolute !important; top: 38px !important; left: 0 !important; transform: none !important; min-width: 0 !important }
+.vm-account-wrap > [data-radix-popper-content-wrapper] { left: auto !important; right: 0 !important }
+@keyframes vm-pop { from { opacity: 0; transform: translateY(-4px) scale(.98) } to { opacity: 1; transform: none } }
+
+/* ---- Search, icon buttons, avatar ---- */
+.vm-search { height: 34px; width: 380px; display: flex; align-items: center; gap: 8px; padding: 0 6px 0 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--sunken); color: var(--muted); font-size: 13px; flex: none }
+.vm-search:hover { border-color: var(--border-strong); color: var(--ink) }
+.vm .vm-search-label { flex: 1 }
+.vm-kbd { font-family: var(--font-vm-mono); font-size: 11px; line-height: 16px; height: 20px; min-width: 20px; padding: 0 5px; border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 5px; color: var(--muted); background: var(--surface); display: inline-flex; align-items: center; justify-content: center }
+.vm-ibtn { width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; color: var(--muted); position: relative; flex: none }
+.vm-ibtn:hover, .vm-ibtn.on { background: var(--hover); color: var(--ink) }
+.vm-badge-n { position: absolute; top: 2px; right: 0; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 10px; font-weight: 700; line-height: 17px; text-align: center; box-shadow: 0 0 0 2px var(--nav) }
+.vm-avatar { width: 32px; height: 32px; border-radius: 999px; background: #5B3CC4; color: #fff; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none }
+/* mockup inline: gap:6px;padding:2px 6px 2px 2px;border-radius:999px */
+.vm .vm-account { display: flex; align-items: center; gap: 6px; padding: 2px 6px 2px 2px; border-radius: 999px }
+
+/* ---- Navigation rail ---- */
+.vm-rail { background: var(--nav); border-right: 1px solid var(--border); display: flex; flex-direction: column; padding: 10px; gap: 2px; transition: width 220ms var(--ease); flex: none; position: relative; z-index: 60; color: var(--nav-ink) }
+.vm-sl { height: 28px; padding: 10px 12px 0; white-space: nowrap; transition: opacity 160ms var(--ease); color: var(--nav-muted) }
+/* mockup inline on the first section title: padding-top:2px;height:24px */
+.vm .vm-sl-first { padding-top: 2px; height: 24px }
+.vm-rail.col .vm-sl { opacity: 0 }
+.vm-ri { position: relative; height: 36px; display: flex; align-items: center; gap: 12px; padding: 0 13px; border-radius: 8px; color: var(--nav-muted); font-size: 13.5px; font-weight: 500; white-space: nowrap; width: 100% }
+.vm-ri:hover { background: var(--nav-hover); color: var(--nav-ink) }
+.vm-ri.on { background: var(--primary-soft); color: var(--nav-ink) }
+.vm-ri.on .vm-ic { color: var(--primary) }
+.vm-ri.on::before { content: ""; position: absolute; left: -10px; top: 9px; bottom: 9px; width: 3px; border-radius: 0 3px 3px 0; background: var(--accent) }
+.vm-ri .lbl { transition: opacity 160ms var(--ease) }
+.vm-rail.col .vm-ri .lbl, .vm-rail.col .vm-ri .cnt { opacity: 0; pointer-events: none }
+.vm-ri .cnt { margin-left: auto; font-size: 11px; font-weight: 700; line-height: 18px; padding: 0 6px; border-radius: 999px; background: var(--accent); color: var(--on-accent); transition: opacity 160ms }
+.vm-ri .tip { position: absolute; left: 54px; top: 50%; transform: translateY(-50%); background: var(--raised); color: var(--ink); border: 1px solid var(--border); box-shadow: var(--shadow-pop); font-size: 12px; font-weight: 600; padding: 5px 9px; border-radius: 6px; opacity: 0; pointer-events: none; transition: opacity 120ms; white-space: nowrap }
+.vm-rail.col .vm-ri:hover .tip, .vm-rail.col .vm-ri:focus-visible .tip { opacity: 1 }
+/* DELIBERATE DEVIATION from the rendered mockup (validated by the project owner, 2026-11-02):
+ * in the mockup `.vm button{padding:0}` overrides `.ri{padding:0 13px}`, so collapsed icons sit
+ * at x=10 instead of being centred in the 64px rail. Restore the designed padding (0,2,0 beats
+ * the reset): icons at x=23, centred when collapsed, and they no longer jump when toggling. */
+.vm .vm-ri { padding: 0 13px }
+/* mockup inline: margin-left:auto on the "[" kbd */
+.vm .vm-ri-kbd { margin-left: auto }
+
+/* ---- Content area & screen header ---- */
+.vm-body { flex: 1; min-height: 0; display: flex; position: relative }
+.vm-main { flex: 1; min-width: 0; display: flex; flex-direction: column; position: relative }
+/* mockup inline on every screen h1: margin:0;font-size:22px;line-height:28px;font-weight:700;letter-spacing:-.01em */
+.vm .vm-h1 { margin: 0; font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -.01em }
+.vm .vm-sub { font-size: 13px; margin-top: 2px }
+.vm .vm-sub-4 { font-size: 13px; margin-top: 4px }
+
+/* Screen header paddings (mockup inline styles per screen, see page-header.tsx) */
+.vm .vm-ph { flex: none }
+.vm .vm-ph-groupe { padding: 18px 14px 14px 14px }
+.vm .vm-ph-default { padding: 16px 14px 14px }
+.vm .vm-ph-toolbar { padding: 16px 14px 12px }
+.vm .vm-ph-tabs { padding: 16px 14px 0 }
+.vm .vm-ph-row { gap: 12px }
+.vm .vm-ph-main { flex: 1; min-width: 0 }
+/* Parcs subtitle: row of status dots (mockup inline: font-size:13px;margin-top:4px;gap:14px; dots gap:6px) */
+.vm .vm-ph-facts { font-size: 13px; margin-top: 4px; gap: 14px }
+.vm .vm-ph-fact { gap: 6px }
+.vm .vm-chip-strong { font-weight: 600 }
+
+/* ---- Panels (mockup `.pnl`, `.ph`, `.seg`, `.float`, `.ibtn.sm`) ---- */
+.vm-grow { flex: 1 }
+.vm-ibtn.vm-ibtn-sm { width: 28px; height: 28px; border-radius: 6px }
+.vm-ibtn:disabled { color: var(--disabled); background: none; cursor: default }
+.vm-pnl { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; display: flex; flex-direction: column; min-height: 0; overflow: hidden }
+.vm-pnl-h { height: 44px; flex: none; display: flex; align-items: center; gap: 8px; padding: 0 8px 0 14px; border-bottom: 1px solid var(--border) }
+.vm-pnl-h h2 { margin: 0; font-size: 13px; font-weight: 600; line-height: 18px; white-space: nowrap }
+.vm .vm-pnl-h-meta { font-size: 12px }
+.vm-seg { display: inline-flex; padding: 2px; gap: 2px; background: var(--sunken); border: 1px solid var(--border); border-radius: 8px; flex: none }
+.vm-seg button { height: 26px; padding: 0 10px; border-radius: 6px; font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 6px }
+.vm-seg button:hover { color: var(--ink) }
+.vm-seg button.on { background: var(--raised); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.35), inset 0 0 0 1px var(--border) }
+.vm-float { position: absolute; background: var(--raised); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow-pop) }
+
+/* ---- Row of panels under a screen header (mockup "Rangée de panneaux" + "Zone centrale") ---- */
+.vm-panels { flex: 1; min-height: 0; display: flex; gap: 12px; padding: 0 12px 12px }
+.vm-center { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px }
+/* Avatar photo (Office 365 Users) fills the round avatar. */
+.vm-avatar { overflow: hidden }
+.vm-avatar-img { width: 100%; height: 100%; object-fit: cover; display: block }

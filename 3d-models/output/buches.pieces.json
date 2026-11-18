@@ -1,0 +1,352 @@
+{
+  "code": "TYP-08",
+  "typeEquipement": "Bûches",
+  "modele": "buches.glb",
+  "pieces": [
+    {
+      "nomMesh": "P_ROUES_GARE1",
+      "famille": "wheels",
+      "libelle": "Pneus d'entraînement – gare, section d'arrivée",
+      "explode": [
+        0,
+        1.4,
+        1.6
+      ],
+      "focus": [
+        -16.437,
+        1.12,
+        10.665
+      ]
+    },
+    {
+      "nomMesh": "P_ROUES_GARE2",
+      "famille": "wheels",
+      "libelle": "Pneus d'entraînement – gare, section de départ",
+      "explode": [
+        0,
+        1.4,
+        1.6
+      ],
+      "focus": [
+        -9.42,
+        1.12,
+        10.681
+      ]
+    },
+    {
+      "nomMesh": "P_ROUES_TRANSFERT",
+      "famille": "wheels",
+      "libelle": "Pneus de transfert – pied du lift",
+      "explode": [
+        0,
+        1.6,
+        1.8
+      ],
+      "focus": [
+        -13.937,
+        1.182,
+        -10.339
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_GARE",
+      "famille": "bearings",
+      "libelle": "Paliers de la ligne d'arbre – gare",
+      "explode": [
+        0,
+        2,
+        0.6
+      ],
+      "focus": [
+        -13.7,
+        1.397,
+        10.88
+      ]
+    },
+    {
+      "nomMesh": "P_MOTEUR_GARE",
+      "famille": "motor",
+      "libelle": "Moteur du convoyeur de gare",
+      "explode": [
+        1.2,
+        1.6,
+        2
+      ],
+      "focus": [
+        -4.822,
+        1.519,
+        12.13
+      ]
+    },
+    {
+      "nomMesh": "P_REDUCTEUR_GARE",
+      "famille": "gearbox",
+      "libelle": "Réducteur du convoyeur de gare",
+      "explode": [
+        0.2,
+        1.8,
+        2.6
+      ],
+      "focus": [
+        -5.678,
+        1.448,
+        12.13
+      ]
+    },
+    {
+      "nomMesh": "P_CHAINE_BAS",
+      "famille": "lift_chain",
+      "libelle": "Chaîne du lift – moitié basse",
+      "explode": [
+        -1.01,
+        1.49,
+        0
+      ],
+      "focus": [
+        -6.905,
+        3.688,
+        -11
+      ]
+    },
+    {
+      "nomMesh": "P_CHAINE_HAUT",
+      "famille": "lift_chain",
+      "libelle": "Chaîne du lift – moitié haute",
+      "explode": [
+        -1.01,
+        1.49,
+        0
+      ],
+      "focus": [
+        2.495,
+        9.493,
+        -10.992
+      ]
+    },
+    {
+      "nomMesh": "P_ANTIRECUL_BAS",
+      "famille": "anti_rollback",
+      "libelle": "Crémaillère anti-recul – moitié basse",
+      "explode": [
+        -0.68,
+        0.99,
+        -1.6
+      ],
+      "focus": [
+        -6.654,
+        4.042,
+        -11.69
+      ]
+    },
+    {
+      "nomMesh": "P_ANTIRECUL_HAUT",
+      "famille": "anti_rollback",
+      "libelle": "Crémaillère anti-recul – moitié haute",
+      "explode": [
+        -0.68,
+        0.99,
+        -1.6
+      ],
+      "focus": [
+        2.446,
+        9.75,
+        -11.685
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_LIFT_PIED",
+      "famille": "bearings",
+      "libelle": "Roulements de l'arbre de pied du lift",
+      "explode": [
+        -0.6,
+        -0.2,
+        2.2
+      ],
+      "focus": [
+        -11.052,
+        0.646,
+        -11
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_LIFT_TETE",
+      "famille": "bearings",
+      "libelle": "Roulements de l'arbre de tête du lift",
+      "explode": [
+        0.02,
+        1.4,
+        -2
+      ],
+      "focus": [
+        7.023,
+        11.943,
+        -10.986
+      ]
+    },
+    {
+      "nomMesh": "P_MOTEUR_LIFT",
+      "famille": "motor",
+      "libelle": "Moteur du lift",
+      "explode": [
+        0,
+        2.2,
+        2.4
+      ],
+      "focus": [
+        7.616,
+        12.127,
+        -8.076
+      ]
+    },
+    {
+      "nomMesh": "P_REDUCTEUR_LIFT",
+      "famille": "gearbox",
+      "libelle": "Réducteur du lift",
+      "explode": [
+        0,
+        2.6,
+        1
+      ],
+      "focus": [
+        6.423,
+        12.053,
+        -8.901
+      ]
+    },
+    {
+      "nomMesh": "P_CAPTEUR_GARE",
+      "famille": "sensors",
+      "libelle": "Capteurs de présence – gare",
+      "explode": [
+        0,
+        1.6,
+        1.2
+      ],
+      "focus": [
+        -13.193,
+        1.378,
+        10.865
+      ]
+    },
+    {
+      "nomMesh": "P_CAPTEUR_LIFT",
+      "famille": "sensors",
+      "libelle": "Capteurs de passage – lift",
+      "explode": [
+        -0.9,
+        1.32,
+        1.2
+      ],
+      "focus": [
+        -2.468,
+        7.002,
+        -10.09
+      ]
+    },
+    {
+      "nomMesh": "P_CAPTEUR_CHUTE",
+      "famille": "sensors",
+      "libelle": "Capteurs de sommet de chute",
+      "explode": [
+        -1.6,
+        1.6,
+        0
+      ],
+      "focus": [
+        19.501,
+        13.461,
+        -3.939
+      ]
+    },
+    {
+      "nomMesh": "P_CAPTEUR_BASSIN",
+      "famille": "sensors",
+      "libelle": "Capteur de niveau – bassin de réception",
+      "explode": [
+        -0.6,
+        1.8,
+        1.4
+      ],
+      "focus": [
+        17.5,
+        1.175,
+        12.905
+      ]
+    },
+    {
+      "nomMesh": "P_MOTEUR_POMPE1",
+      "famille": "motor",
+      "libelle": "Moteur de pompe 1",
+      "explode": [
+        0,
+        1.4,
+        -2
+      ],
+      "focus": [
+        11.4,
+        0.938,
+        5.538
+      ]
+    },
+    {
+      "nomMesh": "P_JOINTS_POMPE1",
+      "famille": "seals",
+      "libelle": "Garniture et joints de pompe 1",
+      "explode": [
+        0,
+        2.2,
+        0.6
+      ],
+      "focus": [
+        11.4,
+        0.89,
+        6.525
+      ]
+    },
+    {
+      "nomMesh": "P_MOTEUR_POMPE2",
+      "famille": "motor",
+      "libelle": "Moteur de pompe 2",
+      "explode": [
+        0,
+        1.4,
+        -2
+      ],
+      "focus": [
+        14.2,
+        0.938,
+        5.538
+      ]
+    },
+    {
+      "nomMesh": "P_JOINTS_POMPE2",
+      "famille": "seals",
+      "libelle": "Garniture et joints de pompe 2",
+      "explode": [
+        0,
+        2.2,
+        0.6
+      ],
+      "focus": [
+        14.2,
+        0.89,
+        6.525
+      ]
+    },
+    {
+      "nomMesh": "P_JOINTS_VANNE",
+      "famille": "seals",
+      "libelle": "Joints de la vanne d'aspiration",
+      "explode": [
+        0,
+        1.6,
+        1.6
+      ],
+      "focus": [
+        16,
+        0.89,
+        7.7
+      ]
+    }
+  ]
+}

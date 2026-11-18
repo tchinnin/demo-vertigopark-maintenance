@@ -1,0 +1,95 @@
+# yaml-language-server: $schema=/Users/tchinnin/.claude/plugins/cache/dataverse-as-code/dataverse-metadata-as-code/2.1.0/skills/dvac-metadata/references/schemas/table.schema.json
+key: tchinnin_vtgmnt_PartReference
+label:
+  1033: Part Reference
+  1036: Référence pièce
+label_plural:
+  1033: Part References
+  1036: Références pièce
+description:
+  1033: Spare part catalogue item.
+  1036: Article du catalogue de pièces détachées.
+ownership: user
+table_type: standard
+auditing: false
+columns:
+  tchinnin_Name:
+    label:
+      1033: Name
+      1036: Nom
+    type: text
+    required: true
+    max_length: 100
+    primary: true
+  tchinnin_Code:
+    label:
+      1033: Code
+      1036: Code
+    type: text
+    required: true
+    max_length: 20
+  tchinnin_FamilyCode:
+    label:
+      1033: Family
+      1036: Famille
+    type: choice
+    required: true
+    choice: tchinnin_vtgmnt_choice_PartFamily
+  tchinnin_CriticalityCode:
+    label:
+      1033: Criticality
+      1036: Criticité
+    type: choice
+    required: true
+    choice: tchinnin_vtgmnt_choice_PartCriticality
+  tchinnin_Lifespan:
+    label:
+      1033: Lifespan
+      1036: Durée de vie
+    type: integer
+    required: true
+    min: 1
+  tchinnin_LifespanUnitCode:
+    label:
+      1033: Lifespan Unit
+      1036: Unité de durée de vie
+    type: choice
+    required: true
+    choice: tchinnin_vtgmnt_choice_LifespanUnit
+  tchinnin_UnitPrice:
+    label:
+      1033: Unit Price
+      1036: Prix unitaire
+    type: decimal
+    precision: 2
+  tchinnin_ReplacementMinutes:
+    label:
+      1033: Replacement Duration (min)
+      1036: Durée d'intervention (min)
+    type: integer
+  tchinnin_LeadTimeDays:
+    label:
+      1033: Lead Time (days)
+      1036: Délai d'approvisionnement (jours)
+    type: integer
+  tchinnin_ManufacturerId:
+    label:
+      1033: Manufacturer
+      1036: Fabricant
+    type: lookup
+    target: tchinnin_vtgmnt_Manufacturer
+    cascade: referential
+  tchinnin_RequiredCertificationId:
+    label:
+      1033: Required Certification
+      1036: Habilitation requise
+    type: lookup
+    target: tchinnin_vtgmnt_Certification
+    cascade: referential
+keys:
+- schema_name: tchinnin_vtgmnt_partreference_code_key
+  columns:
+  - tchinnin_code
+  label:
+    1033: Part Reference Code Key
+    1036: Clé code référence pièce

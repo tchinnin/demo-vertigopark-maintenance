@@ -1,0 +1,337 @@
+{
+  "code": "TYP-14",
+  "typeEquipement": "Petit train",
+  "modele": "petit-train.glb",
+  "pieces": [
+    {
+      "nomMesh": "P_ROUES_LOCO",
+      "famille": "wheels",
+      "libelle": "Roues motrices et bielles – locomotive",
+      "explode": [
+        2.8,
+        -0.4,
+        2.6
+      ],
+      "focus": [
+        5.306,
+        0.75,
+        8.001
+      ]
+    },
+    {
+      "nomMesh": "P_ROUES_GUIDAGE_LOCO",
+      "famille": "guide_wheels",
+      "libelle": "Galets de guidage – locomotive",
+      "explode": [
+        2.8,
+        1.8,
+        0.5
+      ],
+      "focus": [
+        4.909,
+        0.57,
+        8
+      ]
+    },
+    {
+      "nomMesh": "P_FREIN_FRIC_LOCO",
+      "famille": "friction_brakes",
+      "libelle": "Sabots de frein – locomotive",
+      "explode": [
+        2.8,
+        -0.2,
+        1.6
+      ],
+      "focus": [
+        5.536,
+        0.875,
+        8.001
+      ]
+    },
+    {
+      "nomMesh": "P_ROUES_TENDER",
+      "famille": "wheels",
+      "libelle": "Roues du tender moteur",
+      "explode": [
+        1.4,
+        -0.6,
+        2.4
+      ],
+      "focus": [
+        2.159,
+        0.66,
+        8
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_TENDER",
+      "famille": "bearings",
+      "libelle": "Boîtes d'essieu – tender moteur",
+      "explode": [
+        1.4,
+        -0.2,
+        3.4
+      ],
+      "focus": [
+        2.159,
+        0.66,
+        8
+      ]
+    },
+    {
+      "nomMesh": "P_ROUES_GUIDAGE_TENDER",
+      "famille": "guide_wheels",
+      "libelle": "Galets de guidage – tender moteur",
+      "explode": [
+        1.4,
+        1.8,
+        0.5
+      ],
+      "focus": [
+        2.159,
+        0.57,
+        8
+      ]
+    },
+    {
+      "nomMesh": "P_MOTEUR_LOCO",
+      "famille": "motor",
+      "libelle": "Moteur de traction",
+      "explode": [
+        1.4,
+        2.3,
+        0
+      ],
+      "focus": [
+        2.459,
+        1.358,
+        8.114
+      ]
+    },
+    {
+      "nomMesh": "P_REDUCTEUR_LOCO",
+      "famille": "gearbox",
+      "libelle": "Réducteur de traction",
+      "explode": [
+        1.4,
+        1.3,
+        1.7
+      ],
+      "focus": [
+        1.739,
+        1.266,
+        8.024
+      ]
+    },
+    {
+      "nomMesh": "P_ROUES_V01",
+      "famille": "wheels",
+      "libelle": "Roues – voiture 1",
+      "explode": [
+        0,
+        -0.6,
+        2.4
+      ],
+      "focus": [
+        -0.291,
+        0.66,
+        8
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_V01",
+      "famille": "bearings",
+      "libelle": "Boîtes d'essieu – voiture 1",
+      "explode": [
+        0,
+        -0.2,
+        3.4
+      ],
+      "focus": [
+        -0.291,
+        0.66,
+        8
+      ]
+    },
+    {
+      "nomMesh": "P_ROUES_GUIDAGE_V01",
+      "famille": "guide_wheels",
+      "libelle": "Galets de guidage – voiture 1",
+      "explode": [
+        0,
+        1.8,
+        0.5
+      ],
+      "focus": [
+        -0.291,
+        0.57,
+        8
+      ]
+    },
+    {
+      "nomMesh": "P_ROUES_V02",
+      "famille": "wheels",
+      "libelle": "Roues – voiture 2",
+      "explode": [
+        -1.4,
+        -0.6,
+        2.4
+      ],
+      "focus": [
+        -3.091,
+        0.66,
+        8
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_V02",
+      "famille": "bearings",
+      "libelle": "Boîtes d'essieu – voiture 2",
+      "explode": [
+        -1.4,
+        -0.2,
+        3.4
+      ],
+      "focus": [
+        -3.091,
+        0.66,
+        8
+      ]
+    },
+    {
+      "nomMesh": "P_ROUES_GUIDAGE_V02",
+      "famille": "guide_wheels",
+      "libelle": "Galets de guidage – voiture 2",
+      "explode": [
+        -1.4,
+        1.8,
+        0.5
+      ],
+      "focus": [
+        -3.091,
+        0.57,
+        8
+      ]
+    },
+    {
+      "nomMesh": "P_ROUES_V03",
+      "famille": "wheels",
+      "libelle": "Roues – voiture 3",
+      "explode": [
+        -2.8,
+        -0.6,
+        2.47
+      ],
+      "focus": [
+        -5.891,
+        0.66,
+        8.013
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_V03",
+      "famille": "bearings",
+      "libelle": "Boîtes d'essieu – voiture 3",
+      "explode": [
+        -2.8,
+        -0.2,
+        3.47
+      ],
+      "focus": [
+        -5.891,
+        0.66,
+        8.013
+      ]
+    },
+    {
+      "nomMesh": "P_ROUES_GUIDAGE_V03",
+      "famille": "guide_wheels",
+      "libelle": "Galets de guidage – voiture 3",
+      "explode": [
+        -2.8,
+        1.8,
+        0.57
+      ],
+      "focus": [
+        -5.891,
+        0.57,
+        8.013
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_ATTELAGES",
+      "famille": "bearings",
+      "libelle": "Rotules d'attelage du train",
+      "explode": [
+        0,
+        -0.5,
+        3.8
+      ],
+      "focus": [
+        -0.641,
+        0.93,
+        7.997
+      ]
+    },
+    {
+      "nomMesh": "P_FREIN_FRIC_GARE",
+      "famille": "friction_brakes",
+      "libelle": "Frein à friction de la gare",
+      "explode": [
+        -0.8,
+        1.2,
+        2.2
+      ],
+      "focus": [
+        -8.002,
+        0.39,
+        8.053
+      ]
+    },
+    {
+      "nomMesh": "P_CAPTEUR_GARE_ENTREE",
+      "famille": "sensors",
+      "libelle": "Capteur de voie – entrée de gare",
+      "explode": [
+        0,
+        1.4,
+        1.6
+      ],
+      "focus": [
+        -6.582,
+        0.4,
+        8.654
+      ]
+    },
+    {
+      "nomMesh": "P_CAPTEUR_GARE_SORTIE",
+      "famille": "sensors",
+      "libelle": "Capteur de voie – sortie de gare",
+      "explode": [
+        0,
+        1.4,
+        1.6
+      ],
+      "focus": [
+        8.228,
+        0.4,
+        8.668
+      ]
+    },
+    {
+      "nomMesh": "P_CAPTEUR_TUNNEL",
+      "famille": "sensors",
+      "libelle": "Capteur de voie – sortie de tunnel",
+      "explode": [
+        -0.6,
+        1.4,
+        -1.4
+      ],
+      "focus": [
+        7.99,
+        0.4,
+        -8.489
+      ]
+    }
+  ]
+}

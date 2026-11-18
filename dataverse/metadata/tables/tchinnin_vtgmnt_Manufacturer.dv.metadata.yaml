@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=/Users/tchinnin/.claude/plugins/cache/dataverse-as-code/dataverse-metadata-as-code/2.1.0/skills/dvac-metadata/references/schemas/table.schema.json
+key: tchinnin_vtgmnt_Manufacturer
+label:
+  1033: Manufacturer
+  1036: Fabricant
+label_plural:
+  1033: Manufacturers
+  1036: Fabricants
+description:
+  1033: Equipment manufacturer and spare part supplier.
+  1036: Constructeur d'équipements et fournisseur de pièces.
+ownership: user
+table_type: standard
+auditing: false
+columns:
+  tchinnin_Name:
+    label:
+      1033: Name
+      1036: Nom
+    type: text
+    required: true
+    max_length: 100
+    primary: true
+  tchinnin_Code:
+    label:
+      1033: Code
+      1036: Code
+    type: text
+    required: true
+    max_length: 20
+  tchinnin_Country:
+    label:
+      1033: Country
+      1036: Pays
+    type: text
+    max_length: 100
+  tchinnin_SupportEmail:
+    label:
+      1033: Support Contact
+      1036: Contact support
+    type: email
+    max_length: 100
+keys:
+- schema_name: tchinnin_vtgmnt_manufacturer_code_key
+  columns:
+  - tchinnin_code
+  label:
+    1033: Manufacturer Code Key
+    1036: Clé code fabricant

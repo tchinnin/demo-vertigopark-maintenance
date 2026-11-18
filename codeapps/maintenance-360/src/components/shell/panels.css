@@ -1,0 +1,83 @@
+/*
+ * Shared panels — mockup `project/Main.dc.html`: side panels (`.side`, `.strip`, `.pb`, `.sec`),
+ * list rows (`.lrow`), buttons (`.btn`), fields and chips (`.fld`, `.chip`), key/value lists (`.kv`),
+ * bars and skeletons (`.bar`, `.sk`), bottom dock (`.dock`, `.grip`), table rows (`.th`, `.tr`).
+ * Values copied verbatim, classes prefixed `vm-` (see shell.css for the fidelity rules).
+ * Deviation: buttons rendered as `.vm-btn` / `.vm-tr` keep their designed padding, border and background
+ * although the mockup's `.vm button` reset (0,1,1) removes them (same choice as the rail, see README).
+ */
+
+/* ---- Side panels ---- */
+.vm-side { position: relative; flex: none; overflow: hidden; transition: width 260ms var(--ease) }
+.vm-side > .vm-pnl { position: absolute; top: 0; bottom: 0; transition: opacity 200ms var(--ease) }
+.vm-strip { position: absolute; top: 0; bottom: 0; left: 0; width: 40px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; display: flex; flex-direction: column; align-items: center; padding-top: 6px; gap: 12px; transition: opacity 200ms var(--ease) }
+.vm-vlabel { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap }
+.vm-pb { flex: 1; min-height: 0; overflow: auto; padding: 14px }
+.vm-sec { display: flex; flex-direction: column; gap: 10px }
+.vm-sec + .vm-sec { margin-top: 22px }
+
+/* ---- Rows, buttons, fields, chips ---- */
+.vm-lrows { margin: 0 -6px }
+.vm .vm-lrow { width: 100%; min-height: 38px; display: flex; align-items: center; gap: 10px; padding: 0 8px; border-radius: 7px; font-size: 13px; text-align: left }
+.vm-lrow:hover { background: var(--hover) }
+.vm-lrow.sel { background: var(--primary-soft) }
+.vm-lrow-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500 }
+.vm .vm-lrow-val { font-size: 12px; white-space: nowrap }
+.vm .vm-btn { height: 32px; padding: 0 12px; border-radius: 7px; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; border: 1px solid var(--border); background: var(--surface); color: var(--ink); white-space: nowrap; flex: none }
+.vm .vm-btn.ghost { background: none; border-color: transparent; color: var(--muted); height: 28px }
+.vm .vm-btn.ghost:hover { background: var(--hover); color: var(--ink) }
+.vm-fld { height: 32px; display: flex; align-items: center; gap: 8px; padding: 0 10px; border: 1px solid var(--border); border-radius: 7px; background: var(--sunken); color: var(--muted) }
+.vm .vm-fld input { background: none; border: 0; outline: none; flex: 1; min-width: 0; font-size: 13px; color: var(--ink) }
+.vm-fld input::placeholder { color: var(--muted) }
+.vm-fld:focus-within { border-color: var(--primary) }
+.vm-chips { display: flex; flex-wrap: wrap; gap: 6px }
+.vm .vm-chip-f { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px; border-radius: 5px; font-size: 12px; font-weight: 500; background: var(--hover); color: var(--ink); white-space: nowrap; flex: none }
+.vm .vm-chip-f.add { color: var(--muted) }
+.vm-chip-f .vm-ic { width: 12px; height: 12px }
+.vm .vm-btn:hover { background: var(--hover); border-color: var(--border-strong) }
+.vm .vm-btn.pri { background: var(--primary); color: var(--on-primary); border-color: transparent }
+.vm .vm-btn.pri:hover { background: var(--primary-hover) }
+.vm .vm-btn.block { width: 100%; justify-content: center }
+.vm .vm-btn.fill { flex: 1; justify-content: center }
+.vm .vm-btn.sm { height: 28px }
+.vm .vm-actions { margin-top: 22px; gap: 8px }
+
+/* ---- Detail content ---- */
+.vm-kv { display: grid; grid-template-columns: 150px 1fr; row-gap: 10px; column-gap: 12px; font-size: 13px; margin: 0 }
+.vm-kv dt { color: var(--muted) }
+.vm-kv dd { margin: 0 }
+.vm-bar { height: 6px; border-radius: 999px; background: var(--hover); overflow: hidden }
+.vm-bar > div { height: 100%; border-radius: 999px; transition: width 300ms var(--ease) }
+.vm-sk { background: var(--hover); border-radius: 4px; height: 8px }
+/* Detail headings: mockup inline `font-size:20px;line-height:26px;font-weight:700` + 12.5px muted subtitle */
+.vm .vm-h3 { font-size: 20px; line-height: 26px; font-weight: 700 }
+.vm .vm-h3-sub { font-size: 12.5px }
+.vm .vm-note { font-size: 12px; line-height: 16px }
+.vm .vm-list { margin: 0 -8px }
+.vm .vm-list > .vm-lrow { flex-direction: column; align-items: stretch; gap: 6px; padding: 8px }
+.vm .vm-list .vm-lrow-head { gap: 8px; width: 100% }
+.vm .vm-list .vm-lrow-st { gap: 5px; margin-left: auto; font-size: 11.5px; color: var(--muted); white-space: nowrap }
+.vm .vm-list .vm-lrow-st .vm-dot { width: 6px; height: 6px }
+
+/* ---- 3D scene panel (Parc and Attraction screens, mockup `.scene`) ---- */
+.vm-scene { position: relative; flex: 1; min-height: 0; border-radius: 10px; border: 1px solid var(--border); background: var(--sunken); overflow: hidden }
+.vm-scene-canvas { position: absolute !important; inset: 0 }
+.vm-scene-state { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: var(--muted); font-size: 13px }
+
+/* ---- Bottom dock ---- */
+.vm-dock { flex: none; display: flex; flex-direction: column; margin: 0 12px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; position: relative; transition: height 260ms var(--ease) }
+.vm-dock.drag { transition: none }
+.vm-grip { position: absolute; top: 0; left: 0; right: 0; height: 9px; cursor: ns-resize; z-index: 5; display: flex; justify-content: center; padding-top: 3px }
+.vm-grip > span { width: 40px; height: 3px; border-radius: 999px; background: var(--border) }
+.vm-grip:hover > span, .vm-dock.drag .vm-grip > span { background: var(--primary) }
+.vm .vm-dock > .vm-pnl-h { height: 42px }
+.vm-dock-body { flex: 1; min-height: 0; overflow: auto }
+.vm .vm-dock-legend { gap: 14px; margin-right: 8px }
+.vm .vm-dock-legend > span { gap: 6px; font-size: 12px; color: var(--muted) }
+
+/* ---- Table rows ---- */
+.vm-th { height: 34px; background: var(--sunken); border-bottom: 1px solid var(--border); display: grid; align-items: center; gap: 12px; font-size: 12px; font-weight: 500; color: var(--muted); padding: 0 14px; position: sticky; top: 0; z-index: 2 }
+.vm .vm-tr { width: 100%; height: 40px; border-bottom: 1px solid var(--border); display: grid; align-items: center; gap: 12px; font-size: 13px; padding: 0 14px; white-space: nowrap }
+.vm-tr:hover { background: var(--hover) }
+.vm-tr.sel { background: var(--primary-soft) }
+.vm-cell { overflow: hidden; text-overflow: ellipsis }

@@ -1,0 +1,637 @@
+{
+  "code": "TYP-01",
+  "typeEquipement": "Grand huit à looping",
+  "modele": "grand-huit-looping.glb",
+  "pieces": [
+    {
+      "nomMesh": "P_ROUES_V01",
+      "famille": "wheels",
+      "libelle": "Roues porteuses – voiture 1",
+      "explode": [
+        2.6,
+        -0.79,
+        2.4
+      ],
+      "focus": [
+        -5.898,
+        1.135,
+        13
+      ]
+    },
+    {
+      "nomMesh": "P_ROUES_GUIDAGE_V01",
+      "famille": "guide_wheels",
+      "libelle": "Roues de guidage – voiture 1",
+      "explode": [
+        2.6,
+        -0.49,
+        3.4
+      ],
+      "focus": [
+        -5.9,
+        1.065,
+        13
+      ]
+    },
+    {
+      "nomMesh": "P_HARNAIS_V01",
+      "famille": "harness",
+      "libelle": "Harnais d'épaules – voiture 1",
+      "explode": [
+        2.6,
+        1.61,
+        0.3
+      ],
+      "focus": [
+        -5.944,
+        2.663,
+        13
+      ]
+    },
+    {
+      "nomMesh": "P_BARRE_V01",
+      "famille": "lap_bar",
+      "libelle": "Barres ventrales – voiture 1",
+      "explode": [
+        2.6,
+        0.81,
+        1.3
+      ],
+      "focus": [
+        -5.585,
+        2.188,
+        13
+      ]
+    },
+    {
+      "nomMesh": "P_JOINTS_V01",
+      "famille": "seals",
+      "libelle": "Joints des vérins de harnais – voiture 1",
+      "explode": [
+        2.6,
+        0.71,
+        2.2
+      ],
+      "focus": [
+        -6.258,
+        2.289,
+        13
+      ]
+    },
+    {
+      "nomMesh": "P_ROUES_V02",
+      "famille": "wheels",
+      "libelle": "Roues porteuses – voiture 2",
+      "explode": [
+        1.3,
+        -0.69,
+        2.4
+      ],
+      "focus": [
+        -8.7,
+        1.185,
+        13
+      ]
+    },
+    {
+      "nomMesh": "P_ROUES_GUIDAGE_V02",
+      "famille": "guide_wheels",
+      "libelle": "Roues de guidage – voiture 2",
+      "explode": [
+        1.3,
+        -0.39,
+        3.4
+      ],
+      "focus": [
+        -8.699,
+        1.115,
+        13
+      ]
+    },
+    {
+      "nomMesh": "P_HARNAIS_V02",
+      "famille": "harness",
+      "libelle": "Harnais d'épaules – voiture 2",
+      "explode": [
+        1.3,
+        1.71,
+        0.3
+      ],
+      "focus": [
+        -8.806,
+        2.711,
+        13
+      ]
+    },
+    {
+      "nomMesh": "P_BARRE_V02",
+      "famille": "lap_bar",
+      "libelle": "Barres ventrales – voiture 2",
+      "explode": [
+        1.3,
+        0.91,
+        1.3
+      ],
+      "focus": [
+        -8.43,
+        2.249,
+        13
+      ]
+    },
+    {
+      "nomMesh": "P_JOINTS_V02",
+      "famille": "seals",
+      "libelle": "Joints des vérins de harnais – voiture 2",
+      "explode": [
+        1.3,
+        0.81,
+        2.2
+      ],
+      "focus": [
+        -9.106,
+        2.324,
+        13
+      ]
+    },
+    {
+      "nomMesh": "P_ROUES_V03",
+      "famille": "wheels",
+      "libelle": "Roues porteuses – voiture 3",
+      "explode": [
+        0,
+        -0.7,
+        2.4
+      ],
+      "focus": [
+        -11.499,
+        1.184,
+        13
+      ]
+    },
+    {
+      "nomMesh": "P_ROUES_GUIDAGE_V03",
+      "famille": "guide_wheels",
+      "libelle": "Roues de guidage – voiture 3",
+      "explode": [
+        0,
+        -0.4,
+        3.4
+      ],
+      "focus": [
+        -11.499,
+        1.114,
+        13
+      ]
+    },
+    {
+      "nomMesh": "P_HARNAIS_V03",
+      "famille": "harness",
+      "libelle": "Harnais d'épaules – voiture 3",
+      "explode": [
+        0,
+        1.7,
+        0.3
+      ],
+      "focus": [
+        -11.593,
+        2.711,
+        13
+      ]
+    },
+    {
+      "nomMesh": "P_BARRE_V03",
+      "famille": "lap_bar",
+      "libelle": "Barres ventrales – voiture 3",
+      "explode": [
+        0,
+        0.9,
+        1.3
+      ],
+      "focus": [
+        -11.22,
+        2.247,
+        13
+      ]
+    },
+    {
+      "nomMesh": "P_JOINTS_V03",
+      "famille": "seals",
+      "libelle": "Joints des vérins de harnais – voiture 3",
+      "explode": [
+        0,
+        0.8,
+        2.2
+      ],
+      "focus": [
+        -11.896,
+        2.327,
+        13
+      ]
+    },
+    {
+      "nomMesh": "P_ROUES_V04",
+      "famille": "wheels",
+      "libelle": "Roues porteuses – voiture 4",
+      "explode": [
+        -1.3,
+        -0.7,
+        2.4
+      ],
+      "focus": [
+        -14.299,
+        1.19,
+        13
+      ]
+    },
+    {
+      "nomMesh": "P_ROUES_GUIDAGE_V04",
+      "famille": "guide_wheels",
+      "libelle": "Roues de guidage – voiture 4",
+      "explode": [
+        -1.3,
+        -0.4,
+        3.4
+      ],
+      "focus": [
+        -14.299,
+        1.12,
+        13
+      ]
+    },
+    {
+      "nomMesh": "P_HARNAIS_V04",
+      "famille": "harness",
+      "libelle": "Harnais d'épaules – voiture 4",
+      "explode": [
+        -1.3,
+        1.7,
+        0.3
+      ],
+      "focus": [
+        -14.397,
+        2.717,
+        13
+      ]
+    },
+    {
+      "nomMesh": "P_BARRE_V04",
+      "famille": "lap_bar",
+      "libelle": "Barres ventrales – voiture 4",
+      "explode": [
+        -1.3,
+        0.9,
+        1.3
+      ],
+      "focus": [
+        -14.023,
+        2.253,
+        13
+      ]
+    },
+    {
+      "nomMesh": "P_JOINTS_V04",
+      "famille": "seals",
+      "libelle": "Joints des vérins de harnais – voiture 4",
+      "explode": [
+        -1.3,
+        0.8,
+        2.2
+      ],
+      "focus": [
+        -14.7,
+        2.331,
+        13
+      ]
+    },
+    {
+      "nomMesh": "P_ROUES_V05",
+      "famille": "wheels",
+      "libelle": "Roues porteuses – voiture 5",
+      "explode": [
+        -2.6,
+        -0.7,
+        2.4
+      ],
+      "focus": [
+        -17.099,
+        1.193,
+        12.999
+      ]
+    },
+    {
+      "nomMesh": "P_ROUES_GUIDAGE_V05",
+      "famille": "guide_wheels",
+      "libelle": "Roues de guidage – voiture 5",
+      "explode": [
+        -2.6,
+        -0.4,
+        3.4
+      ],
+      "focus": [
+        -17.099,
+        1.12,
+        13
+      ]
+    },
+    {
+      "nomMesh": "P_HARNAIS_V05",
+      "famille": "harness",
+      "libelle": "Harnais d'épaules – voiture 5",
+      "explode": [
+        -2.6,
+        1.7,
+        0.3
+      ],
+      "focus": [
+        -17.197,
+        2.716,
+        12.965
+      ]
+    },
+    {
+      "nomMesh": "P_BARRE_V05",
+      "famille": "lap_bar",
+      "libelle": "Barres ventrales – voiture 5",
+      "explode": [
+        -2.6,
+        0.9,
+        1.3
+      ],
+      "focus": [
+        -16.823,
+        2.253,
+        12.979
+      ]
+    },
+    {
+      "nomMesh": "P_JOINTS_V05",
+      "famille": "seals",
+      "libelle": "Joints des vérins de harnais – voiture 5",
+      "explode": [
+        -2.6,
+        0.8,
+        2.2
+      ],
+      "focus": [
+        -17.5,
+        2.331,
+        12.977
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_A01",
+      "famille": "bearings",
+      "libelle": "Roulements d'attelage – voitures 1 et 2",
+      "explode": [
+        1.95,
+        -0.54,
+        3.4
+      ],
+      "focus": [
+        -7.293,
+        1.539,
+        13
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_A02",
+      "famille": "bearings",
+      "libelle": "Roulements d'attelage – voitures 2 et 3",
+      "explode": [
+        0.65,
+        -0.5,
+        3.4
+      ],
+      "focus": [
+        -10.1,
+        1.54,
+        13
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_A03",
+      "famille": "bearings",
+      "libelle": "Roulements d'attelage – voitures 3 et 4",
+      "explode": [
+        -0.65,
+        -0.5,
+        3.4
+      ],
+      "focus": [
+        -12.899,
+        1.549,
+        13
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_A04",
+      "famille": "bearings",
+      "libelle": "Roulements d'attelage – voitures 4 et 5",
+      "explode": [
+        -1.95,
+        -0.5,
+        3.4
+      ],
+      "focus": [
+        -15.699,
+        1.55,
+        12.996
+      ]
+    },
+    {
+      "nomMesh": "P_CHAINE_LIFT",
+      "famille": "lift_chain",
+      "libelle": "Chaîne de lift",
+      "explode": [
+        -1.05,
+        0.93,
+        0
+      ],
+      "focus": [
+        13.817,
+        15.945,
+        13.026
+      ]
+    },
+    {
+      "nomMesh": "P_ANTIRECUL_LIFT",
+      "famille": "anti_rollback",
+      "libelle": "Cliquets anti-recul du lift",
+      "explode": [
+        -0.67,
+        0.6,
+        -1.4
+      ],
+      "focus": [
+        13.886,
+        15.904,
+        12.676
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_LIFT",
+      "famille": "bearings",
+      "libelle": "Roulements du pignon de lift",
+      "explode": [
+        -0.58,
+        0.77,
+        -1.31
+      ],
+      "focus": [
+        25.589,
+        28.111,
+        13.109
+      ]
+    },
+    {
+      "nomMesh": "P_MOTEUR_LIFT",
+      "famille": "motor",
+      "libelle": "Moteur de lift",
+      "explode": [
+        -0.15,
+        1.22,
+        2.39
+      ],
+      "focus": [
+        25.784,
+        28.37,
+        15.314
+      ]
+    },
+    {
+      "nomMesh": "P_REDUCTEUR_LIFT",
+      "famille": "gearbox",
+      "libelle": "Réducteur de lift",
+      "explode": [
+        -0.07,
+        1.71,
+        1.19
+      ],
+      "focus": [
+        25.778,
+        28.251,
+        14.24
+      ]
+    },
+    {
+      "nomMesh": "P_CAPTEUR_LIFT",
+      "famille": "sensors",
+      "libelle": "Capteurs de position du lift",
+      "explode": [
+        -0.6,
+        0.53,
+        1.4
+      ],
+      "focus": [
+        22.403,
+        25.915,
+        13.821
+      ]
+    },
+    {
+      "nomMesh": "P_FREIN_MAGN_01",
+      "famille": "magnetic_brakes",
+      "libelle": "Freins magnétiques – zone de bloc, segment 1",
+      "explode": [
+        -0.01,
+        1.6,
+        0
+      ],
+      "focus": [
+        -10.576,
+        8.963,
+        -13.4
+      ]
+    },
+    {
+      "nomMesh": "P_FREIN_MAGN_02",
+      "famille": "magnetic_brakes",
+      "libelle": "Freins magnétiques – zone de bloc, segment 2",
+      "explode": [
+        0,
+        1.6,
+        0
+      ],
+      "focus": [
+        -6.577,
+        8.972,
+        -13.4
+      ]
+    },
+    {
+      "nomMesh": "P_FREIN_MAGN_03",
+      "famille": "magnetic_brakes",
+      "libelle": "Freins magnétiques – fin de parcours, segment 1",
+      "explode": [
+        0,
+        1.6,
+        0
+      ],
+      "focus": [
+        -5.945,
+        1.155,
+        -3.207
+      ]
+    },
+    {
+      "nomMesh": "P_FREIN_MAGN_04",
+      "famille": "magnetic_brakes",
+      "libelle": "Freins magnétiques – fin de parcours, segment 2",
+      "explode": [
+        0,
+        1.6,
+        0
+      ],
+      "focus": [
+        -10.446,
+        1.16,
+        -3.196
+      ]
+    },
+    {
+      "nomMesh": "P_CAPTEUR_BLOC",
+      "famille": "sensors",
+      "libelle": "Capteurs de la zone de bloc",
+      "explode": [
+        0,
+        1.2,
+        -1
+      ],
+      "focus": [
+        -8.576,
+        9.063,
+        -14.182
+      ]
+    },
+    {
+      "nomMesh": "P_FREIN_FRIC_GARE",
+      "famille": "friction_brakes",
+      "libelle": "Freins à friction de la gare",
+      "explode": [
+        -1.5,
+        0.4,
+        2.6
+      ],
+      "focus": [
+        -19.25,
+        0.89,
+        13.01
+      ]
+    },
+    {
+      "nomMesh": "P_MOTEUR_STATION",
+      "famille": "motor",
+      "libelle": "Moteur de station (pneus de transfert)",
+      "explode": [
+        1.6,
+        0.6,
+        2.4
+      ],
+      "focus": [
+        -0.98,
+        1.358,
+        13.075
+      ]
+    }
+  ]
+}

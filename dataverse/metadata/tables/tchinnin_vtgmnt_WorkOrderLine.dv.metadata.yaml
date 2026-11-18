@@ -1,0 +1,65 @@
+# yaml-language-server: $schema=/Users/tchinnin/.claude/plugins/cache/dataverse-as-code/dataverse-metadata-as-code/2.1.0/skills/dvac-metadata/references/schemas/table.schema.json
+key: tchinnin_vtgmnt_WorkOrderLine
+label:
+  1033: Work Order Line
+  1036: Ligne d'OT
+label_plural:
+  1033: Work Order Lines
+  1036: Lignes d'OT
+description:
+  1033: Action to perform on a part within a work order.
+  1036: Action à réaliser sur une pièce dans le cadre d'un ordre de travail.
+ownership: user
+table_type: standard
+auditing: false
+columns:
+  tchinnin_Name:
+    label:
+      1033: Name
+      1036: Nom
+    type: text
+    required: true
+    max_length: 200
+    primary: true
+  tchinnin_WorkOrderId:
+    label:
+      1033: Work Order
+      1036: Ordre de travail
+    type: lookup
+    required: true
+    target: tchinnin_vtgmnt_WorkOrder
+    cascade: parental
+  tchinnin_InstalledPartId:
+    label:
+      1033: Installed Part
+      1036: Pièce installée
+    type: lookup
+    target: tchinnin_vtgmnt_InstalledPart
+    cascade: referential
+  tchinnin_PartReferenceId:
+    label:
+      1033: Part Reference
+      1036: Référence pièce
+    type: lookup
+    target: tchinnin_vtgmnt_PartReference
+    cascade: restrict
+  tchinnin_ActionCode:
+    label:
+      1033: Action
+      1036: Action
+    type: choice
+    required: true
+    choice: tchinnin_vtgmnt_choice_WorkOrderLineAction
+  tchinnin_Quantity:
+    label:
+      1033: Quantity
+      1036: Quantité
+    type: integer
+  tchinnin_StatusCode:
+    label:
+      1033: Status
+      1036: Statut
+    type: choice
+    required: true
+    choice: tchinnin_vtgmnt_choice_WorkOrderLineStatus
+    default: 999610000

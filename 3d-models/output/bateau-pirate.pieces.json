@@ -1,0 +1,322 @@
+{
+  "code": "TYP-07",
+  "typeEquipement": "Bateau pirate",
+  "modele": "bateau-pirate.glb",
+  "pieces": [
+    {
+      "nomMesh": "P_BARRE_AV_BABORD",
+      "famille": "lap_bar",
+      "libelle": "Barres de sécurité – proue, bâbord",
+      "explode": [
+        1.2,
+        3.2,
+        -2.6
+      ],
+      "focus": [
+        6.543,
+        5.198,
+        -0.974
+      ]
+    },
+    {
+      "nomMesh": "P_BARRE_AV_TRIBORD",
+      "famille": "lap_bar",
+      "libelle": "Barres de sécurité – proue, tribord",
+      "explode": [
+        1.2,
+        3.2,
+        2.6
+      ],
+      "focus": [
+        6.543,
+        5.198,
+        0.974
+      ]
+    },
+    {
+      "nomMesh": "P_BARRE_AR_BABORD",
+      "famille": "lap_bar",
+      "libelle": "Barres de sécurité – poupe, bâbord",
+      "explode": [
+        -1.2,
+        3.2,
+        -2.6
+      ],
+      "focus": [
+        1.418,
+        3.11,
+        -0.974
+      ]
+    },
+    {
+      "nomMesh": "P_BARRE_AR_TRIBORD",
+      "famille": "lap_bar",
+      "libelle": "Barres de sécurité – poupe, tribord",
+      "explode": [
+        -1.2,
+        3.2,
+        2.6
+      ],
+      "focus": [
+        1.418,
+        3.11,
+        0.974
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_PIVOT_BABORD",
+      "famille": "bearings",
+      "libelle": "Palier de pivot principal – bâbord",
+      "explode": [
+        0,
+        1,
+        -2.6
+      ],
+      "focus": [
+        0,
+        13.841,
+        -3.383
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_BRAS_BABORD",
+      "famille": "bearings",
+      "libelle": "Articulations bras / coque – bâbord",
+      "explode": [
+        0,
+        -0.6,
+        -2.6
+      ],
+      "focus": [
+        3.322,
+        5.778,
+        -2.266
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_PIVOT_TRIBORD",
+      "famille": "bearings",
+      "libelle": "Palier de pivot principal – tribord",
+      "explode": [
+        0,
+        1,
+        2.6
+      ],
+      "focus": [
+        0,
+        13.841,
+        3.383
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_BRAS_TRIBORD",
+      "famille": "bearings",
+      "libelle": "Articulations bras / coque – tribord",
+      "explode": [
+        0,
+        -0.6,
+        2.6
+      ],
+      "focus": [
+        3.322,
+        5.778,
+        2.266
+      ]
+    },
+    {
+      "nomMesh": "P_FREIN_FRIC_PIVOT",
+      "famille": "friction_brakes",
+      "libelle": "Frein à disque du pivot",
+      "explode": [
+        0,
+        0.4,
+        2.6
+      ],
+      "focus": [
+        0,
+        14,
+        4.35
+      ]
+    },
+    {
+      "nomMesh": "P_CAPTEUR_PIVOT",
+      "famille": "sensors",
+      "libelle": "Codeur d'angle du pivot",
+      "explode": [
+        0,
+        0.3,
+        4.6
+      ],
+      "focus": [
+        0,
+        13.946,
+        4.772
+      ]
+    },
+    {
+      "nomMesh": "P_FREIN_FRIC_QUILLE_1",
+      "famille": "friction_brakes",
+      "libelle": "Freins de quille – côté poupe",
+      "explode": [
+        -1.4,
+        -0.2,
+        2.6
+      ],
+      "focus": [
+        -3.102,
+        1.115,
+        0
+      ]
+    },
+    {
+      "nomMesh": "P_FREIN_FRIC_QUILLE_2",
+      "famille": "friction_brakes",
+      "libelle": "Freins de quille – côté proue",
+      "explode": [
+        1.4,
+        -0.2,
+        2.6
+      ],
+      "focus": [
+        3.102,
+        1.115,
+        0
+      ]
+    },
+    {
+      "nomMesh": "P_ROUES_ENTR_1",
+      "famille": "wheels",
+      "libelle": "Pneus d'entraînement de quille – côté poupe",
+      "explode": [
+        -0.6,
+        -0.4,
+        -2.4
+      ],
+      "focus": [
+        -1.3,
+        0.643,
+        0
+      ]
+    },
+    {
+      "nomMesh": "P_REDUCTEUR_ENTR_1",
+      "famille": "gearbox",
+      "libelle": "Réducteur d'entraînement – côté poupe",
+      "explode": [
+        -0.4,
+        1,
+        2.4
+      ],
+      "focus": [
+        -0.891,
+        0.705,
+        0.979
+      ]
+    },
+    {
+      "nomMesh": "P_MOTEUR_ENTR_1",
+      "famille": "motor",
+      "libelle": "Moteur d'entraînement – côté poupe",
+      "explode": [
+        -0.4,
+        0.6,
+        3.8
+      ],
+      "focus": [
+        -0.68,
+        0.668,
+        1.964
+      ]
+    },
+    {
+      "nomMesh": "P_VERIN_ENTR_1",
+      "famille": "hydraulic_cylinder",
+      "libelle": "Vérin de pression des pneus – côté poupe",
+      "explode": [
+        -1.8,
+        0.4,
+        1.4
+      ],
+      "focus": [
+        -2.038,
+        0.349,
+        0.62
+      ]
+    },
+    {
+      "nomMesh": "P_ROUES_ENTR_2",
+      "famille": "wheels",
+      "libelle": "Pneus d'entraînement de quille – côté proue",
+      "explode": [
+        0.6,
+        -0.4,
+        -2.4
+      ],
+      "focus": [
+        1.3,
+        0.643,
+        0
+      ]
+    },
+    {
+      "nomMesh": "P_REDUCTEUR_ENTR_2",
+      "famille": "gearbox",
+      "libelle": "Réducteur d'entraînement – côté proue",
+      "explode": [
+        0.4,
+        1,
+        2.4
+      ],
+      "focus": [
+        0.891,
+        0.705,
+        0.979
+      ]
+    },
+    {
+      "nomMesh": "P_MOTEUR_ENTR_2",
+      "famille": "motor",
+      "libelle": "Moteur d'entraînement – côté proue",
+      "explode": [
+        0.4,
+        0.6,
+        3.8
+      ],
+      "focus": [
+        0.68,
+        0.668,
+        1.964
+      ]
+    },
+    {
+      "nomMesh": "P_VERIN_ENTR_2",
+      "famille": "hydraulic_cylinder",
+      "libelle": "Vérin de pression des pneus – côté proue",
+      "explode": [
+        1.8,
+        0.4,
+        1.4
+      ],
+      "focus": [
+        2.038,
+        0.349,
+        0.62
+      ]
+    },
+    {
+      "nomMesh": "P_CAPTEUR_QUILLE",
+      "famille": "sensors",
+      "libelle": "Capteurs de position de quille",
+      "explode": [
+        0,
+        0.4,
+        2.4
+      ],
+      "focus": [
+        0,
+        0.881,
+        0.82
+      ]
+    }
+  ]
+}

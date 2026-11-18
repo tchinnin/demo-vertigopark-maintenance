@@ -1,0 +1,427 @@
+{
+  "code": "TYP-04",
+  "typeEquipement": "Chaises volantes",
+  "modele": "chaises-volantes.glb",
+  "pieces": [
+    {
+      "nomMesh": "P_MOTEUR_HYDRAULIQUE",
+      "famille": "motor",
+      "libelle": "Moteur du groupe hydraulique",
+      "explode": [
+        -2.2,
+        1.2,
+        0.08
+      ],
+      "focus": [
+        -2.598,
+        1.508,
+        -0.034
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_COURONNE",
+      "famille": "bearings",
+      "libelle": "Couronne d'orientation de la tête",
+      "explode": [
+        0,
+        1.6,
+        0
+      ],
+      "focus": [
+        0.031,
+        9.343,
+        0.031
+      ]
+    },
+    {
+      "nomMesh": "P_JOINTS_COURONNE",
+      "famille": "seals",
+      "libelle": "Joint d'étanchéité de la couronne",
+      "explode": [
+        -0.85,
+        0.8,
+        0.85
+      ],
+      "focus": [
+        0.038,
+        9.263,
+        0.038
+      ]
+    },
+    {
+      "nomMesh": "P_REDUCTEUR_ROT1",
+      "famille": "gearbox",
+      "libelle": "Réducteur d'entraînement 1",
+      "explode": [
+        -0.59,
+        -1.2,
+        1.7
+      ],
+      "focus": [
+        -0.547,
+        9.054,
+        1.791
+      ]
+    },
+    {
+      "nomMesh": "P_MOTEUR_ROT1",
+      "famille": "motor",
+      "libelle": "Moteur d'entraînement 1",
+      "explode": [
+        0.28,
+        -0.6,
+        2.85
+      ],
+      "focus": [
+        0.13,
+        8.837,
+        2.013
+      ]
+    },
+    {
+      "nomMesh": "P_REDUCTEUR_ROT2",
+      "famille": "gearbox",
+      "libelle": "Réducteur d'entraînement 2",
+      "explode": [
+        -1.7,
+        -1.2,
+        0.59
+      ],
+      "focus": [
+        -1.563,
+        8.865,
+        0.673
+      ]
+    },
+    {
+      "nomMesh": "P_MOTEUR_ROT2",
+      "famille": "motor",
+      "libelle": "Moteur d'entraînement 2",
+      "explode": [
+        -2.85,
+        -0.6,
+        -0.28
+      ],
+      "focus": [
+        -1.827,
+        8.483,
+        -0.099
+      ]
+    },
+    {
+      "nomMesh": "P_VERIN_V1",
+      "famille": "hydraulic_cylinder",
+      "libelle": "Vérin de basculement 1",
+      "explode": [
+        1.27,
+        0,
+        -1.27
+      ],
+      "focus": [
+        0.974,
+        7.258,
+        -0.91
+      ]
+    },
+    {
+      "nomMesh": "P_VERIN_V2",
+      "famille": "hydraulic_cylinder",
+      "libelle": "Vérin de basculement 2",
+      "explode": [
+        -1.57,
+        0,
+        -0.89
+      ],
+      "focus": [
+        -1.127,
+        7.141,
+        -0.612
+      ]
+    },
+    {
+      "nomMesh": "P_VERIN_V3",
+      "famille": "hydraulic_cylinder",
+      "libelle": "Vérin de basculement 3",
+      "explode": [
+        0.89,
+        0,
+        1.57
+      ],
+      "focus": [
+        0.677,
+        7.376,
+        1.192
+      ]
+    },
+    {
+      "nomMesh": "P_JOINTS_VERINS",
+      "famille": "seals",
+      "libelle": "Joints des vérins de basculement",
+      "explode": [
+        -1.56,
+        -0.6,
+        1.56
+      ],
+      "focus": [
+        -0.078,
+        6.678,
+        0.149
+      ]
+    },
+    {
+      "nomMesh": "P_CAPTEUR_COURONNE",
+      "famille": "sensors",
+      "libelle": "Capteurs de vitesse de la couronne",
+      "explode": [
+        -1.56,
+        -0.4,
+        1.56
+      ],
+      "focus": [
+        -1.362,
+        8.75,
+        1.521
+      ]
+    },
+    {
+      "nomMesh": "P_CAPTEUR_ACCES",
+      "famille": "sensors",
+      "libelle": "Cellules de contrôle d'accès",
+      "explode": [
+        -1.41,
+        1.2,
+        1.41
+      ],
+      "focus": [
+        -7.722,
+        1.411,
+        7.722
+      ]
+    },
+    {
+      "nomMesh": "P_CABLE_S1",
+      "famille": "cables",
+      "libelle": "Câbles de suspension – secteur 1",
+      "explode": [
+        -1.13,
+        3,
+        1.13
+      ],
+      "focus": [
+        -5.803,
+        7.116,
+        5.868
+      ]
+    },
+    {
+      "nomMesh": "P_BARRE_S1",
+      "famille": "lap_bar",
+      "libelle": "Barres de sécurité – secteur 1",
+      "explode": [
+        -1.7,
+        2.2,
+        1.7
+      ],
+      "focus": [
+        -6.718,
+        4.579,
+        6.528
+      ]
+    },
+    {
+      "nomMesh": "P_CABLE_S2",
+      "famille": "cables",
+      "libelle": "Câbles de suspension – secteur 2",
+      "explode": [
+        -1.55,
+        3,
+        -0.41
+      ],
+      "focus": [
+        -7.383,
+        6.492,
+        -2.35
+      ]
+    },
+    {
+      "nomMesh": "P_BARRE_S2",
+      "famille": "lap_bar",
+      "libelle": "Barres de sécurité – secteur 2",
+      "explode": [
+        -2.32,
+        2.2,
+        -0.62
+      ],
+      "focus": [
+        -8.94,
+        3.955,
+        -2.573
+      ]
+    },
+    {
+      "nomMesh": "P_CABLE_S3",
+      "famille": "cables",
+      "libelle": "Câbles de suspension – secteur 3",
+      "explode": [
+        -0.41,
+        3,
+        -1.55
+      ],
+      "focus": [
+        -2.351,
+        6.493,
+        -7.383
+      ]
+    },
+    {
+      "nomMesh": "P_BARRE_S3",
+      "famille": "lap_bar",
+      "libelle": "Barres de sécurité – secteur 3",
+      "explode": [
+        -0.62,
+        2.2,
+        -2.32
+      ],
+      "focus": [
+        -2.223,
+        3.955,
+        -9.009
+      ]
+    },
+    {
+      "nomMesh": "P_CABLE_S4",
+      "famille": "cables",
+      "libelle": "Câbles de suspension – secteur 4",
+      "explode": [
+        1.13,
+        3,
+        -1.13
+      ],
+      "focus": [
+        5.868,
+        7.117,
+        -5.803
+      ]
+    },
+    {
+      "nomMesh": "P_BARRE_S4",
+      "famille": "lap_bar",
+      "libelle": "Barres de sécurité – secteur 4",
+      "explode": [
+        1.7,
+        2.2,
+        -1.7
+      ],
+      "focus": [
+        6.783,
+        4.579,
+        -6.463
+      ]
+    },
+    {
+      "nomMesh": "P_CABLE_S5",
+      "famille": "cables",
+      "libelle": "Câbles de suspension – secteur 5",
+      "explode": [
+        1.55,
+        3,
+        0.41
+      ],
+      "focus": [
+        7.448,
+        7.741,
+        2.416
+      ]
+    },
+    {
+      "nomMesh": "P_BARRE_S5",
+      "famille": "lap_bar",
+      "libelle": "Barres de sécurité – secteur 5",
+      "explode": [
+        2.32,
+        2.2,
+        0.62
+      ],
+      "focus": [
+        9.005,
+        5.203,
+        2.639
+      ]
+    },
+    {
+      "nomMesh": "P_CABLE_S6",
+      "famille": "cables",
+      "libelle": "Câbles de suspension – secteur 6",
+      "explode": [
+        0.41,
+        3,
+        1.55
+      ],
+      "focus": [
+        2.417,
+        7.74,
+        7.449
+      ]
+    },
+    {
+      "nomMesh": "P_BARRE_S6",
+      "famille": "lap_bar",
+      "libelle": "Barres de sécurité – secteur 6",
+      "explode": [
+        0.62,
+        2.2,
+        2.32
+      ],
+      "focus": [
+        2.288,
+        5.203,
+        9.074
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_EMERILLONS1",
+      "famille": "bearings",
+      "libelle": "Émerillons de suspension – tiers 1",
+      "explode": [
+        -2.13,
+        3.2,
+        0.57
+      ],
+      "focus": [
+        -4.329,
+        9.165,
+        1.048
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_EMERILLONS2",
+      "famille": "bearings",
+      "libelle": "Émerillons de suspension – tiers 2",
+      "explode": [
+        0.57,
+        3.2,
+        -2.13
+      ],
+      "focus": [
+        1.047,
+        9.165,
+        -4.328
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_EMERILLONS3",
+      "famille": "bearings",
+      "libelle": "Émerillons de suspension – tiers 3",
+      "explode": [
+        1.56,
+        3.2,
+        1.56
+      ],
+      "focus": [
+        2.761,
+        10.027,
+        2.76
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=/Users/tchinnin/.claude/plugins/cache/dataverse-as-code/dataverse-metadata-as-code/2.1.0/skills/dvac-metadata/references/schemas/meta.schema.json
+version: '1.0'
+publisher:
+  prefix: tchinnin
+  scope: tchinnin_vtgmnt_
+  solution: tchinnin_vtgmnt_Core
+locale: en
+languages:
+- 1033
+- 1036

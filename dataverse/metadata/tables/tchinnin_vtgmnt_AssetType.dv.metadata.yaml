@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=/Users/tchinnin/.claude/plugins/cache/dataverse-as-code/dataverse-metadata-as-code/2.1.0/skills/dvac-metadata/references/schemas/table.schema.json
+key: tchinnin_vtgmnt_AssetType
+label:
+  1033: Asset Type
+  1036: Type d'équipement
+label_plural:
+  1033: Asset Types
+  1036: Types d'équipement
+description:
+  1033: Ride or infrastructure model, with its 3D model.
+  1036: Modèle d'attraction ou d'infrastructure, avec son modèle 3D.
+ownership: user
+table_type: standard
+auditing: false
+columns:
+  tchinnin_Name:
+    label:
+      1033: Name
+      1036: Nom
+    type: text
+    required: true
+    max_length: 100
+    primary: true
+  tchinnin_Code:
+    label:
+      1033: Code
+      1036: Code
+    type: text
+    required: true
+    max_length: 20
+  tchinnin_CategoryCode:
+    label:
+      1033: Category
+      1036: Catégorie
+    type: choice
+    required: true
+    choice: tchinnin_vtgmnt_choice_AssetCategory
+  tchinnin_ModelUrl:
+    label:
+      1033: 3D Model URL
+      1036: URL du modèle 3D
+    type: url
+    max_length: 500
+  tchinnin_ModelScale:
+    label:
+      1033: 3D Scale
+      1036: Échelle 3D
+    type: decimal
+    precision: 3
+  tchinnin_ModelFile:
+    label:
+      1033: 3D Model File
+      1036: Fichier du modèle 3D
+    description:
+      1033: glTF binary (.glb) of the asset type's 3D model, with identifiable parts (P_* nodes) matched by Installed Part Mesh Name.
+      1036: Fichier glTF binaire (.glb) du modèle 3D du type d'équipement, avec les pièces identifiables (nœuds P_*) reliées au nom du mesh des pièces installées.
+    type: file
+    max_size_kb: 10240
+  tchinnin_LodModelFile:
+    label:
+      1033: 3D LOD Model File
+      1036: Fichier du modèle 3D simplifié
+    description:
+      1033: Simplified glTF binary (.glb) without parts, for the park overview.
+      1036: Fichier glTF binaire (.glb) simplifié, sans pièces, pour la vue parc.
+    type: file
+    max_size_kb: 10240
+  tchinnin_HourlyThroughput:
+    label:
+      1033: Hourly Throughput
+      1036: Débit théorique
+    type: integer
+  tchinnin_IconName:
+    label:
+      1033: Icon
+      1036: Icône
+    type: text
+    max_length: 50
+keys:
+- schema_name: tchinnin_vtgmnt_assettype_code_key
+  columns:
+  - tchinnin_code
+  label:
+    1033: Asset Type Code Key
+    1036: Clé code type d'équipement

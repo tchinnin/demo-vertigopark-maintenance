@@ -1,0 +1,84 @@
+/* /dev/model-preview — thème sombre, desktop uniquement (tokens : src/styles/vertigo-tokens.css). */
+.mp {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-vm-sans);
+  font-size: 13px;
+}
+.mp-canvas { position: absolute !important; inset: 0; }
+
+.mp-head {
+  position: absolute; top: 16px; left: 20px; pointer-events: none;
+}
+.mp-head h1 { font-family: var(--font-vm-display); font-size: 20px; font-weight: 600; margin: 0 0 2px; }
+.mp-head p { margin: 0; color: var(--muted); }
+.mp code { font-family: var(--font-vm-mono); font-size: 12px; }
+
+.mp-panel {
+  position: absolute; top: 16px; right: 16px; bottom: 16px; width: 300px;
+  display: flex; flex-direction: column; gap: 14px; padding: 16px;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow-pop);
+  overflow: hidden;
+}
+.mp-panel section { display: flex; flex-direction: column; gap: 8px; }
+.mp-panel h2 {
+  margin: 0; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted);
+}
+.mp-row { display: flex; align-items: center; gap: 8px; }
+.mp-row input[type="range"] { flex: 1; accent-color: var(--primary); }
+.mp-row output { width: 44px; text-align: right; font-family: var(--font-vm-mono); color: var(--muted); }
+.mp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+
+.mp button {
+  font: inherit; color: var(--ink); background: var(--raised);
+  border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; cursor: pointer;
+  transition: background .15s var(--ease), border-color .15s var(--ease);
+}
+.mp button:hover:not(:disabled) { background: var(--hover); border-color: var(--border-strong); }
+.mp button:disabled { color: var(--disabled); cursor: default; }
+.mp button:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+.mp button.mp-primary { background: var(--primary); color: var(--on-primary); border-color: var(--primary); font-weight: 600; }
+.mp button.mp-primary:hover:not(:disabled) { background: var(--primary-hover); }
+
+.mp-legend { display: flex; gap: 10px; list-style: none; margin: 0; padding: 0; color: var(--muted); font-size: 12px; }
+.mp i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; flex: none; }
+
+.mp-parts { flex: 1; min-height: 0; }
+.mp-parts ul { list-style: none; margin: 0; padding: 0; overflow-y: auto; flex: 1; }
+.mp-parts li button {
+  width: 100%; display: flex; align-items: center; gap: 2px; text-align: left;
+  background: transparent; border-color: transparent; padding: 5px 6px;
+}
+.mp-parts li button span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mp-parts li button em { font-style: normal; font-family: var(--font-vm-mono); color: var(--muted); }
+.mp-parts li button[aria-pressed="true"] { background: var(--primary-soft); color: var(--primary-ink); }
+
+.mp-card {
+  position: absolute; left: 20px; bottom: 20px; display: flex; align-items: center; gap: 16px;
+  padding: 12px 12px 12px 16px; background: var(--raised); border: 1px solid var(--border);
+  border-left: 3px solid var(--primary); border-radius: 10px; box-shadow: var(--shadow-pop);
+}
+.mp-card > div { display: flex; flex-direction: column; gap: 2px; }
+.mp-card strong { font-size: 14px; }
+.mp-card code { color: var(--muted); }
+.mp-cat { padding: 2px 8px; border-radius: 999px; background: var(--primary-soft); color: var(--primary-ink); font-size: 12px; }
+.mp-wear { display: flex; align-items: center; font-family: var(--font-vm-mono); }
+
+.mp-tip {
+  transform: translate(12px, -50%); white-space: nowrap; padding: 6px 10px; display: flex; flex-direction: column; gap: 2px;
+  background: var(--raised); color: var(--ink); border: 1px solid var(--border); border-radius: 8px;
+  box-shadow: var(--shadow-pop); font-family: var(--font-vm-sans); font-size: 12px;
+}
+.mp-tip span { display: flex; align-items: center; color: var(--muted); font-family: var(--font-vm-mono); }
+.mp-loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); pointer-events: none; }
+
+.mp-grid button[aria-pressed="true"] { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-ink); }
+.mp-status { margin: 0; color: var(--muted); font-size: 12px; }
+.mp-error { color: var(--danger); }
+.mp-select {
+  pointer-events: auto; font: inherit; color: var(--ink); background: var(--raised);
+  border: 1px solid var(--border); border-radius: 6px; padding: 2px 6px; margin-right: 6px;
+}

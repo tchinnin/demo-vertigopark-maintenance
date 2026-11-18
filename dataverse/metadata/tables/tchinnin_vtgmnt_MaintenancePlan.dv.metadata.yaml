@@ -1,0 +1,72 @@
+# yaml-language-server: $schema=/Users/tchinnin/.claude/plugins/cache/dataverse-as-code/dataverse-metadata-as-code/2.1.0/skills/dvac-metadata/references/schemas/table.schema.json
+key: tchinnin_vtgmnt_MaintenancePlan
+label:
+  1033: Maintenance Plan
+  1036: Plan préventif
+label_plural:
+  1033: Maintenance Plans
+  1036: Plans préventifs
+description:
+  1033: Recurring maintenance operation planned on an asset.
+  1036: Opération de maintenance récurrente prévue sur un équipement.
+ownership: user
+table_type: standard
+auditing: false
+columns:
+  tchinnin_Name:
+    label:
+      1033: Name
+      1036: Nom
+    type: text
+    required: true
+    max_length: 150
+    primary: true
+  tchinnin_AssetId:
+    label:
+      1033: Asset
+      1036: Équipement
+    type: lookup
+    required: true
+    target: tchinnin_vtgmnt_Asset
+    cascade: restrict
+  tchinnin_TypeCode:
+    label:
+      1033: Type
+      1036: Type
+    type: choice
+    required: true
+    choice: tchinnin_vtgmnt_choice_MaintenancePlanType
+  tchinnin_PeriodDays:
+    label:
+      1033: Period (days)
+      1036: Périodicité (jours)
+    type: integer
+  tchinnin_LastExecutionDate:
+    label:
+      1033: Last Execution
+      1036: Dernière exécution
+    type: date
+  tchinnin_NextDueDate:
+    label:
+      1033: Next Due Date
+      1036: Prochaine échéance
+    type: date
+  tchinnin_EstimatedHours:
+    label:
+      1033: Estimated Hours
+      1036: Durée estimée (heures)
+    type: decimal
+    precision: 2
+  tchinnin_RequiredCertificationId:
+    label:
+      1033: Required Certification
+      1036: Habilitation requise
+    type: lookup
+    target: tchinnin_vtgmnt_Certification
+    cascade: referential
+  tchinnin_Description:
+    label:
+      1033: Description
+      1036: Description
+    type: multiline
+    max_length: 4000

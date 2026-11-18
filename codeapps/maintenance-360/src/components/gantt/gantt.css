@@ -1,0 +1,35 @@
+/*
+ * Work-order Gantt of the Parcs path — mockup `project/Main.dc.html` dock bodies `dockGantt`
+ * (Parc screen: Zone › Attraction › Intervention) and `dockPlanning` (Attraction screen: one lane per
+ * work-order type). Inline styles of the mockup ported as classes, values verbatim.
+ */
+.vm-gt { position: relative; min-height: 100% }
+.vm-gt-head { display: grid; height: 28px; border-bottom: 1px solid var(--border); background: var(--sunken); font-size: 11.5px; color: var(--muted); position: sticky; top: 0; z-index: 3 }
+.vm .vm-gt-head > div { padding-left: 8px; border-left: 1px solid var(--border) }
+.vm .vm-gt-head > div:first-child { padding-left: 14px; border-left: 0; border-right: 1px solid var(--border) }
+.vm .vm-gt-head > .today { color: var(--ink); font-weight: 600 }
+.vm .vm-gt-head > .we { opacity: .6 }
+.vm-gr { display: grid; grid-template-columns: 340px 1fr; border-bottom: 1px solid var(--border) }
+.vm-gr.z { background: var(--bg) }
+.vm-gr:hover { background: var(--hover) }
+.vm .vm-gr-label { gap: 6px; min-width: 0; border-right: 1px solid var(--border) }
+.vm .vm-gr-label .vm-ibtn { width: 22px; height: 22px }
+.vm .vm-gr-label .vm-ibtn .vm-ic { width: 14px; height: 14px; transition: transform 180ms }
+.vm .vm-gr-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.vm .vm-gr-meta { font-size: 11.5px; padding-right: 10px; white-space: nowrap }
+.vm .vm-gr-id { font-size: 11px }
+.vm .vm-gr-label .vm-dot { width: 6px; height: 6px }
+.vm-gr-track { position: relative; overflow: hidden }
+.vm-gt-bar { position: absolute }
+.vm-gt-bar.sum { top: 14px; height: 6px; border-radius: 999px; background: var(--border-strong); opacity: .7 }
+.vm-gt-bar.mini { top: 11px; height: 10px; border-radius: 3px; opacity: .85 }
+.vm-gt-bar.task { top: 4px; height: 22px; border-radius: 4px; display: flex; align-items: center; padding: 0 8px; font-size: 11.5px; font-weight: 600; overflow: hidden; white-space: nowrap }
+.vm .vm-gt-empty { padding: 24px 14px; font-size: 13px }
+.vm-gt-now { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--accent); pointer-events: none; z-index: 4 }
+
+/* Lanes per work-order type (Attraction screen) */
+.vm-ln { display: grid; grid-template-columns: 170px 1fr; height: 46px; border-bottom: 1px solid var(--border) }
+.vm .vm-ln-label { padding-left: 14px; font-size: 12.5px; gap: 8px }
+.vm-ln-bar { position: absolute; top: 8px; height: 30px; border-radius: 4px; font-size: 12px; font-weight: 600; padding: 0 10px; display: flex; align-items: center; gap: 6px; overflow: hidden; white-space: nowrap }
+.vm .vm-ln-bar .vm-mono { font-size: 11px; color: var(--muted) }
+.vm .vm-gt-head.lanes > div:first-child { border-right: 0 }

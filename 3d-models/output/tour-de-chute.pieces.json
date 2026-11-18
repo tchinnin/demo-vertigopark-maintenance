@@ -1,0 +1,322 @@
+{
+  "code": "TYP-03",
+  "typeEquipement": "Tour de chute",
+  "modele": "tour-de-chute.glb",
+  "pieces": [
+    {
+      "nomMesh": "P_FREIN_MAGN_N1",
+      "famille": "magnetic_brakes",
+      "libelle": "Ailettes de freinage magnétique – face 1",
+      "explode": [
+        1.98,
+        0,
+        1.98
+      ],
+      "focus": [
+        1.209,
+        8.7,
+        1.209
+      ]
+    },
+    {
+      "nomMesh": "P_FREIN_MAGN_N2",
+      "famille": "magnetic_brakes",
+      "libelle": "Ailettes de freinage magnétique – face 2",
+      "explode": [
+        -1.98,
+        0,
+        1.98
+      ],
+      "focus": [
+        -1.209,
+        8.7,
+        1.209
+      ]
+    },
+    {
+      "nomMesh": "P_FREIN_MAGN_N3",
+      "famille": "magnetic_brakes",
+      "libelle": "Ailettes de freinage magnétique – face 3",
+      "explode": [
+        -1.98,
+        0,
+        -1.98
+      ],
+      "focus": [
+        -1.209,
+        8.7,
+        -1.209
+      ]
+    },
+    {
+      "nomMesh": "P_FREIN_MAGN_N4",
+      "famille": "magnetic_brakes",
+      "libelle": "Ailettes de freinage magnétique – face 4",
+      "explode": [
+        1.98,
+        0,
+        -1.98
+      ],
+      "focus": [
+        1.209,
+        8.7,
+        -1.209
+      ]
+    },
+    {
+      "nomMesh": "P_CABLE_L1",
+      "famille": "cables",
+      "libelle": "Câbles de levage – brin 1",
+      "explode": [
+        -0.99,
+        1,
+        2.4
+      ],
+      "focus": [
+        -0.146,
+        38.537,
+        1.191
+      ]
+    },
+    {
+      "nomMesh": "P_CABLE_L2",
+      "famille": "cables",
+      "libelle": "Câbles de levage – brin 2",
+      "explode": [
+        -3.51,
+        1,
+        1.45
+      ],
+      "focus": [
+        -1.191,
+        38.537,
+        0.146
+      ]
+    },
+    {
+      "nomMesh": "P_HARNAIS_Q1",
+      "famille": "harness",
+      "libelle": "Harnais d'épaules – quadrant 1",
+      "explode": [
+        1.84,
+        0.6,
+        1.84
+      ],
+      "focus": [
+        1.637,
+        18.617,
+        1.637
+      ]
+    },
+    {
+      "nomMesh": "P_HARNAIS_Q2",
+      "famille": "harness",
+      "libelle": "Harnais d'épaules – quadrant 2",
+      "explode": [
+        -1.84,
+        0.6,
+        1.84
+      ],
+      "focus": [
+        -1.637,
+        18.617,
+        1.637
+      ]
+    },
+    {
+      "nomMesh": "P_HARNAIS_Q3",
+      "famille": "harness",
+      "libelle": "Harnais d'épaules – quadrant 3",
+      "explode": [
+        -1.84,
+        0.6,
+        -1.84
+      ],
+      "focus": [
+        -1.637,
+        18.617,
+        -1.637
+      ]
+    },
+    {
+      "nomMesh": "P_HARNAIS_Q4",
+      "famille": "harness",
+      "libelle": "Harnais d'épaules – quadrant 4",
+      "explode": [
+        1.84,
+        0.6,
+        -1.84
+      ],
+      "focus": [
+        1.637,
+        18.617,
+        -1.637
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_POULIES",
+      "famille": "bearings",
+      "libelle": "Poulies de renvoi et paliers de tête",
+      "explode": [
+        -1.56,
+        2.4,
+        1.56
+      ],
+      "focus": [
+        -0.85,
+        55.967,
+        0.85
+      ]
+    },
+    {
+      "nomMesh": "P_ROULEMENTS_GALETS",
+      "famille": "bearings",
+      "libelle": "Galets de guidage de la nacelle",
+      "explode": [
+        0,
+        4.2,
+        0
+      ],
+      "focus": [
+        0,
+        18.925,
+        0
+      ]
+    },
+    {
+      "nomMesh": "P_MOTEUR_TREUIL",
+      "famille": "motor",
+      "libelle": "Moteur du treuil de levage",
+      "explode": [
+        1.56,
+        1.6,
+        1.56
+      ],
+      "focus": [
+        1.626,
+        55.949,
+        1.626
+      ]
+    },
+    {
+      "nomMesh": "P_REDUCTEUR_TREUIL",
+      "famille": "gearbox",
+      "libelle": "Réducteur du treuil de levage",
+      "explode": [
+        0.57,
+        2.8,
+        0.57
+      ],
+      "focus": [
+        1.004,
+        55.853,
+        1.004
+      ]
+    },
+    {
+      "nomMesh": "P_CAPTEUR_TETE",
+      "famille": "sensors",
+      "libelle": "Codeur du tambour et capteurs de survitesse",
+      "explode": [
+        -1.41,
+        2.6,
+        -0.51
+      ],
+      "focus": [
+        -0.379,
+        55.785,
+        -0.078
+      ]
+    },
+    {
+      "nomMesh": "P_CAPTEUR_MAT",
+      "famille": "sensors",
+      "libelle": "Capteurs de position sur le mât",
+      "explode": [
+        -1.84,
+        0,
+        1.84
+      ],
+      "focus": [
+        -1.087,
+        8.749,
+        1.087
+      ]
+    },
+    {
+      "nomMesh": "P_CAPTEUR_NACELLE",
+      "famille": "sensors",
+      "libelle": "Capteurs de verrouillage des harnais",
+      "explode": [
+        0,
+        3,
+        0
+      ],
+      "focus": [
+        0,
+        20.638,
+        0
+      ]
+    },
+    {
+      "nomMesh": "P_VERIN_AMORT_1",
+      "famille": "hydraulic_cylinder",
+      "libelle": "Amortisseurs hydrauliques – groupe avant",
+      "explode": [
+        -2.77,
+        0,
+        1.6
+      ],
+      "focus": [
+        -1.256,
+        1.717,
+        0.725
+      ]
+    },
+    {
+      "nomMesh": "P_VERIN_AMORT_2",
+      "famille": "hydraulic_cylinder",
+      "libelle": "Amortisseurs hydrauliques – groupe arrière",
+      "explode": [
+        2.77,
+        0,
+        -1.6
+      ],
+      "focus": [
+        1.256,
+        1.717,
+        -0.725
+      ]
+    },
+    {
+      "nomMesh": "P_JOINTS_AMORT",
+      "famille": "seals",
+      "libelle": "Joints des amortisseurs hydrauliques",
+      "explode": [
+        -1.2,
+        3.4,
+        1.6
+      ],
+      "focus": [
+        0,
+        1.515,
+        0
+      ]
+    },
+    {
+      "nomMesh": "P_JOINTS_TREUIL",
+      "famille": "seals",
+      "libelle": "Joints d'arbre du treuil",
+      "explode": [
+        -1.13,
+        2.2,
+        -1.13
+      ],
+      "focus": [
+        -0.018,
+        56.1,
+        -0.018
+      ]
+    }
+  ]
+}
