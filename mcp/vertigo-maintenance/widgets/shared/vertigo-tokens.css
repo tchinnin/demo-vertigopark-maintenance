@@ -1,0 +1,140 @@
+/* Copie de codeapps/maintenance-360/src/styles/vertigo-tokens.css (tokens Vertigo Park, voir uxui/guidelines.md). À garder synchronisée. */
+/*
+ * Vertigo Park design tokens — copied 1:1 from the mockup (`project/Main.dc.html`, `.vm` and
+ * `.vm[data-theme="light"]`) of the "Vertigo Maintenance 360" Claude artifact.
+ * Dark is the default theme (as in the mockup); `.light` on <html> switches to light.
+ * Human-readable spec: uxui/guidelines.md. Do not hard-code these values in components.
+ */
+
+:root,
+.dark {
+  --bg: #0F0E14;
+  --surface: #17151F;
+  --sunken: #0C0B11;
+  --raised: #211E2C;
+  --hover: #24212F;
+  --border: #2E2A3B;
+  --border-strong: #6F6985;
+  --ink: #EEEBF5;
+  --muted: #A8A2B8;
+  --disabled: #5C5770;
+  --primary: #A592FF;
+  --primary-hover: #B9AAFF;
+  --on-primary: #17141F;
+  --primary-soft: #2A2245;
+  --primary-ink: #C9BEFF;
+  --accent: #C6F432;
+  --on-accent: #17141F;
+  --nav: #0B0A10;
+  --nav-hover: #1C1A26;
+  --nav-ink: #EEEBF5;
+  --nav-muted: #9690A8;
+  --success: #4CC98A;
+  --warning: #F2B24C;
+  --danger: #FF7A66;
+  --info: #7AA8FF;
+  --wear-1: #4CC98A;
+  --wear-2: #F5D547;
+  --wear-3: #FF9A3D;
+  --wear-4: #FF5A5F;
+  --st-open: #4CC98A;
+  --st-maint: #7AA8FF;
+  --st-down: #FF5A5F;
+  --ot-prev: #2DD4BF;
+  --ot-corr: #F472B6;
+  --ot-regl: #D6B98C;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .4);
+  --shadow-pop: 0 8px 24px rgba(0, 0, 0, .55);
+  --shadow-modal: 0 24px 56px rgba(0, 0, 0, .7);
+  --overlay: rgba(0, 0, 0, .6);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+
+  --font-vm-display: "Bricolage Grotesque Variable", "Bricolage Grotesque", "Instrument Sans Variable", "Instrument Sans", sans-serif;
+  --font-vm-sans: "Instrument Sans Variable", "Instrument Sans", system-ui, sans-serif;
+  --font-vm-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+
+  color-scheme: dark;
+}
+
+.light {
+  --bg: #F5F4F8;
+  --surface: #FFFFFF;
+  --sunken: #EEECF3;
+  --raised: #FFFFFF;
+  --hover: #F2F0F7;
+  --border: #E1DDE9;
+  --border-strong: #8A849C;
+  --ink: #17141F;
+  --muted: #5E586E;
+  --disabled: #A19BB0;
+  --primary: #5B3CC4;
+  --primary-hover: #4A2FA8;
+  --on-primary: #FFFFFF;
+  --primary-soft: #EEEAFB;
+  --primary-ink: #4A2FA8;
+  --nav: #17141F;
+  --nav-hover: #262232;
+  --nav-muted: #A8A2B8;
+  --success: #1E7F4F;
+  --warning: #B36500;
+  --danger: #C4321D;
+  --info: #2563C9;
+  --wear-1: #1E7F4F;
+  --wear-2: #A68A00;
+  --wear-3: #C25E00;
+  --wear-4: #C4321D;
+  --st-open: #1E7F4F;
+  --st-maint: #2563C9;
+  --st-down: #C4321D;
+  --ot-prev: #0F8A7E;
+  --ot-corr: #B8327A;
+  --ot-regl: #8A6A35;
+  --shadow-sm: 0 1px 2px rgba(23, 20, 31, .06);
+  --shadow-pop: 0 6px 20px rgba(23, 20, 31, .14), 0 1px 3px rgba(23, 20, 31, .08);
+  --shadow-modal: 0 20px 48px rgba(23, 20, 31, .22);
+  --overlay: rgba(15, 14, 20, .5);
+
+  color-scheme: light;
+}
+
+/*
+ * Light theme, navigation surfaces. The top bar and the rail stay dark in both themes
+ * (token `nav`), but the mockup only ever renders them in dark: in light, their text tokens
+ * (`ink`, `muted`, `primary-soft`…) would be dark-on-dark. Inside those surfaces we therefore
+ * use the dark palette, and restore the light palette for the menus they open.
+ * No effect on the dark theme (= the mockup).
+ */
+.light .vm-tb,
+.light .vm-rail {
+  --surface: #17151F;
+  --sunken: #0C0B11;
+  --raised: #211E2C;
+  --hover: #24212F;
+  --border: #2E2A3B;
+  --border-strong: #6F6985;
+  --ink: #EEEBF5;
+  --muted: #A8A2B8;
+  --disabled: #5C5770;
+  --primary: #A592FF;
+  --primary-hover: #B9AAFF;
+  --primary-soft: #2A2245;
+  --primary-ink: #C9BEFF;
+  --shadow-pop: 0 8px 24px rgba(0, 0, 0, .55);
+}
+.light .vm-tb .vm-menu,
+.light .vm-rail .vm-menu {
+  --surface: #FFFFFF;
+  --sunken: #EEECF3;
+  --raised: #FFFFFF;
+  --hover: #F2F0F7;
+  --border: #E1DDE9;
+  --border-strong: #8A849C;
+  --ink: #17141F;
+  --muted: #5E586E;
+  --disabled: #A19BB0;
+  --primary: #5B3CC4;
+  --primary-hover: #4A2FA8;
+  --primary-soft: #EEEAFB;
+  --primary-ink: #4A2FA8;
+  --shadow-pop: 0 6px 20px rgba(23, 20, 31, .14), 0 1px 3px rgba(23, 20, 31, .08);
+}

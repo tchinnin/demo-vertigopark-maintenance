@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
+# Serveur MCP VertigoPark Maintenance sur Azure App Service (Linux, Node 22).
+# Voir infra/README.md pour les étapes manuelles (Entra, identifiant fédéré, connecteur de l'agent).
+name: vertigo-maintenance-mcp
+metadata:
+  template: vertigo-maintenance-mcp@0.1.0
+infra:
+  provider: bicep
+  path: infra
+  module: main
+services:
+  mcp:
+    project: .
+    language: js
+    host: appservice
+    # Seul dist/ est déployé : npm run build produit dist/server.mjs (serveur et dépendances
+    # regroupés par esbuild), dist/widgets/ride-3d.html et un package.json sans dépendance.
+    # App Service lance `node server.mjs` (appCommandLine), sans build Oryx.
+    dist: dist
+    remoteBuild: false
+    hooks:
+      prepackage:
+        posix:
+          shell: sh
+          run: npx -y npm@11 ci && npm run build
+          continueOnError: false
+        windows:
+          shell: pwsh
+          run: npx -y npm@11 ci; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; npm run build
+          continueOnError: false
