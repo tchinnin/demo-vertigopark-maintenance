@@ -1,0 +1,98 @@
+# CI du serveur MCP VertigoPark Maintenance (mcp/vertigo-maintenance).
+# - build : typecheck, tests, build sous Node 22
+# - bicep : compilation hors ligne de l'infra (aucune connexion Azure)
+# - deploy : DÉSACTIVÉ par défaut ; lancé uniquement à la main (workflow_dispatch
+#   avec deploy=true) via azd et OIDC. Prérequis dans mcp/vertigo-maintenance/infra/README.md.
+name: mcp-server
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "mcp/vertigo-maintenance/**"
+      - ".github/workflows/mcp-server.yml"
+  pull_request:
+    paths:
+      - "mcp/vertigo-maintenance/**"
+      - ".github/workflows/mcp-server.yml"
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: "Déployer sur Azure avec azd (nécessite la configuration OIDC)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mcp-server-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: mcp/vertigo-maintenance
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mcp/vertigo-maintenance/package-lock.json
+      # npm 11 requis (npm 10 échoue sur l'arbre de dépendances).
+      - run: npx -y npm@11 ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  bicep:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Azure CLI est préinstallé sur ubuntu-latest ; aucun az login nécessaire.
+      - run: az bicep install
+      - run: az bicep build --file infra/main.bicep --stdout > /dev/null
+
+  deploy:
+    if: github.event_name == 'workflow_dispatch' && inputs.deploy
+    needs: [build, bicep]
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      AZURE_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
+      AZURE_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+      AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      AZURE_ENV_NAME: ${{ vars.AZURE_ENV_NAME }}
+      AZURE_LOCATION: ${{ vars.AZURE_LOCATION }}
+      DATAVERSE_URL: ${{ vars.DATAVERSE_URL }}
+      TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+      API_CLIENT_ID: ${{ vars.API_CLIENT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mcp/vertigo-maintenance/package-lock.json
+      - run: npx -y npm@11 ci
+      - uses: Azure/setup-azd@v2
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: azd auth (OIDC)
+        run: |
+          azd auth login \
+            --client-id "$AZURE_CLIENT_ID" \
+            --federated-credential-provider github \
+            --tenant-id "$AZURE_TENANT_ID"
+      - name: azd provision + deploy
+        run: azd up --no-prompt --environment "$AZURE_ENV_NAME"
