@@ -21,7 +21,8 @@ export const SETS = {
   stockLevel: "tchinnin_vtgmnt_stocklevels",
   workOrder: "tchinnin_vtgmnt_workorders",
   workOrderLine: "tchinnin_vtgmnt_workorderlines",
-  calendarDay: "tchinnin_vtgmnt_parkcalendardays",
+  // Pluriel généré par Dataverse pour « …day » : « …daies » (et non « …days »).
+  calendarDay: "tchinnin_vtgmnt_parkcalendardaies",
 } as const;
 
 export class NotFoundError extends Error {}
