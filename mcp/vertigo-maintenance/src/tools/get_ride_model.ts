@@ -20,7 +20,7 @@ export function clearModelCache() {
 }
 
 const input = z.object({
-  assetTypeId: z.string().uuid().describe("Id du type d'équipement (model.assetTypeId de open_ride_3d)"),
+  assetTypeId: z.guid().describe("Id du type d'équipement (model.assetTypeId de open_ride_3d)"),
   chunk: z.number().int().min(0).describe("Index du morceau, à partir de 0"),
 });
 
