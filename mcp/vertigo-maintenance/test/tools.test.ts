@@ -225,6 +225,16 @@ describe("create_work_order", () => {
   });
 });
 
+describe("validation des entrées", () => {
+  it("accepte les GUID Dataverse qui ne suivent pas la RFC 4122", () => {
+    const { tools } = setup();
+    const schema = (name: string) => tools.get(name)!.config.inputSchema as { safeParse: (v: unknown) => { success: boolean } };
+    expect(schema("get_ride_model").safeParse({ assetTypeId: TYPE, chunk: 0 }).success).toBe(true);
+    expect(schema("create_work_order").safeParse({ ride: "EQ-KRAKEN", partIds: [PARK, P_BAR4] }).success).toBe(true);
+    expect(schema("get_ride_model").safeParse({ assetTypeId: "pas-un-guid", chunk: 0 }).success).toBe(false);
+  });
+});
+
 describe("get_ride_model", () => {
   it("découpe le .glb en morceaux base64 et le garde en cache", async () => {
     const { call, calls } = setup(4);

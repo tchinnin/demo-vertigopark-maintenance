@@ -18,7 +18,7 @@ const localDateTime = z
 const input = z.object({
   ride: z.string().trim().min(1).describe("Attraction : code (EQ-06-004), id ou nom"),
   park: z.string().trim().min(1).optional().describe("Parc, si le nom de l'attraction est ambigu"),
-  partIds: z.array(z.string().uuid()).min(1).max(50).describe("Ids des pièces installées à remplacer (donnés par open_ride_3d)"),
+  partIds: z.array(z.guid()).min(1).max(50).describe("Ids des pièces installées à remplacer (donnés par open_ride_3d)"),
   title: z.string().trim().min(1).max(200).optional().describe("Titre de l'OT (par défaut « Remplacement de N pièce(s) usée(s) – <attraction> »)"),
   type: z.enum(["Preventive", "Corrective", "Regulatory"]).optional().describe("Type d'OT : Preventive (défaut), Corrective ou Regulatory"),
   priority: z.enum(["Low", "Normal", "High", "Urgent"]).optional()
