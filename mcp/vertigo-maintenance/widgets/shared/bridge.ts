@@ -23,7 +23,7 @@ export interface Bridge<T> {
 }
 
 export const applyTheme = (theme: string | undefined) => {
-  if (theme) document.documentElement.classList.toggle("light", theme === "light");
+  if (theme) document.documentElement.dataset.theme = theme === "light" ? "light" : "dark";
 };
 
 export function useHostBridge<T extends WidgetData>(name: string): Bridge<T> {

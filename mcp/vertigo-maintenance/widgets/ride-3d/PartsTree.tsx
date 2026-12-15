@@ -2,6 +2,7 @@
 import { useMemo, useState } from "react";
 import { WEAR_THRESHOLDS, type PartView } from "../../src/contracts";
 import { normalize } from "../../src/domain";
+import { Badge, Checkbox, Icon, Input } from "@tchinnin-demo-vertigo/ui";
 import { wearVar } from "./model";
 
 type Node = { key: string; label: string; depth: number; part?: PartView; children: Node[]; maxWear: number };
@@ -64,11 +65,8 @@ export function PartsTree({ rideName, parts, selectedId, onSelect, checked, onTo
   return (
     <div className="rt-tree-wrap">
       <div className="rt-tree-filters">
-        <input type="search" className="rt-input" placeholder="Filtrer les pièces…" value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Filtrer les pièces" />
-        <label className="rt-check">
-          <input type="checkbox" checked={wornOnly} onChange={(e) => setWornOnly(e.target.checked)} />
-          Usées (≥ {WEAR_THRESHOLDS.warn} %)
-        </label>
+        <Input type="search" icon="search" size="sm" placeholder="Filtrer les pièces…" value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Filtrer les pièces" />
+        <Checkbox checked={wornOnly} onChange={setWornOnly} label={`Usées (≥ ${WEAR_THRESHOLDS.warn} %)`} />
       </div>
       <div role="tree" aria-label="Arbre des pièces" className="rt-tree">
         {rows.map((n) => {
@@ -84,18 +82,17 @@ export function PartsTree({ rideName, parts, selectedId, onSelect, checked, onTo
               style={{ paddingLeft: 6 + n.depth * 14 }}
             >
               {p ? (
-                <input
-                  type="checkbox"
-                  className="rt-tcheck"
-                  checked={checked.has(p.id)}
-                  disabled={!!p.openWorkOrder}
-                  onChange={() => onToggle(p.id)}
-                  aria-label={`Inclure ${p.label} dans l'OT`}
-                  title={p.openWorkOrder ? `Déjà dans ${p.openWorkOrder.number}` : "Inclure dans l'OT"}
-                />
+                <span className="rt-tcheck" title={p.openWorkOrder ? `Déjà dans ${p.openWorkOrder.number}` : "Inclure dans l'OT"}>
+                  <Checkbox
+                    checked={checked.has(p.id)}
+                    disabled={!!p.openWorkOrder}
+                    onChange={() => onToggle(p.id)}
+                    ariaLabel={`Inclure ${p.label} dans l'OT`}
+                  />
+                </span>
               ) : (
                 <button type="button" className="rt-tchev" onClick={() => setOpen((s) => ({ ...s, [n.key]: !o }))} aria-label={o ? "Replier" : "Déplier"}>
-                  <svg viewBox="0 0 24 24" aria-hidden="true">{o ? <path d="m6 9 6 6 6-6" /> : <path d="m9 6 6 6-6 6" />}</svg>
+                  <Icon name={o ? "chevron-down" : "chevron-right"} size={16} />
                 </button>
               )}
               <button
@@ -105,7 +102,7 @@ export function PartsTree({ rideName, parts, selectedId, onSelect, checked, onTo
                 onClick={() => (p ? onSelect(p.id) : setOpen((s) => ({ ...s, [n.key]: !o })))}
               >
                 {n.label}
-                {p?.openWorkOrder && <span className="rt-chip rt-mono">{p.openWorkOrder.number}</span>}
+                {p?.openWorkOrder && <span className="rt-tbadge"><Badge tone="info" dot={false}>{p.openWorkOrder.number}</Badge></span>}
               </button>
               <span className="rt-num rt-twear" style={{ color: wearVar(n.maxWear) }}>
                 {p ? `${p.wear} %` : n.children.length ? `max ${n.maxWear} %` : ""}

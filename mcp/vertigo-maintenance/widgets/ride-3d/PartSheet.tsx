@@ -1,5 +1,6 @@
 /** Fiche de la pièce sélectionnée (maquette écran « equipement », panneau de droite). */
 import { WEAR_THRESHOLDS, type PartView } from "../../src/contracts";
+import { Badge } from "@tchinnin-demo-vertigo/ui";
 import { wearVar } from "./model";
 
 const nf = new Intl.NumberFormat("fr-FR");
@@ -22,9 +23,9 @@ export function PartSheet({ part, compact }: { part: PartView; compact?: boolean
         <div className="rt-muted rt-small">{part.treePath.split("/").join(" › ")}</div>
       </div>
       <div className="rt-row rt-gap8">
-        <span className="rt-chip rt-mono">{part.reference.code}</span>
-        <span className="rt-chip">{part.family}</span>
-        <span className="rt-chip">Criticité {part.criticality.toLowerCase()}</span>
+        <Badge tone="neutral" dot={false}><span className="rt-mono">{part.reference.code}</span></Badge>
+        <Badge tone="neutral" dot={false}>{part.family}</Badge>
+        <Badge tone="neutral" dot={false}>Criticité {part.criticality.toLowerCase()}</Badge>
       </div>
       <div>
         <div className="rt-row rt-gap8" style={{ alignItems: "baseline" }}>

@@ -1,6 +1,8 @@
 import { createRoot } from "react-dom/client";
-import "@shared/vertigo-tokens.css";
-import "@shared/fonts.css";
+// Design system Vertigo Park : variables (thèmes clair et sombre), polices (inlinées dans le HTML), composants.
+import "@tchinnin-demo-vertigo/tokens/tokens.css";
+import "@tchinnin-demo-vertigo/ui/styles.css";
+import "@shared/maintenance-tokens.css";
 import "./styles.css";
 import { useHostBridge } from "@shared/bridge";
 import type { RideView } from "../../src/contracts";

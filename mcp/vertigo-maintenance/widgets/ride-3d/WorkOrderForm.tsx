@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { PartView, RideView, WorkOrderPriority, WorkOrderType } from "../../src/contracts";
 import { addDays, estimatedHours, suggestSlot, suggestedPriority } from "../../src/domain";
+import { Banner, Button, Combobox, IconButton, Label, TextField } from "@tchinnin-demo-vertigo/ui";
 import { wearVar } from "./model";
 
 const eur = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" });
@@ -91,61 +92,61 @@ export function WorkOrderForm({ view, checked, onToggle, onSubmit, busy }: Props
               <span className="rt-dot" style={{ background: wearVar(p.wear) }} />
               <span className="rt-grow rt-ellipsis" title={p.label}>{p.label}</span>
               <span className="rt-num" style={{ color: wearVar(p.wear) }}>{p.wear} %</span>
-              <button type="button" className="rt-x" onClick={() => onToggle(p.id)} aria-label={`Retirer ${p.label}`}>×</button>
+              <IconButton icon="close" size="sm" label={`Retirer ${p.label}`} onClick={() => onToggle(p.id)} />
             </li>
           ))}
         </ul>
       )}
 
       {selected.length > 0 && (<>
-      <label className="rt-field">
-        <span>Titre</span>
-        <input className="rt-input" value={title ?? defaultTitle} maxLength={200} onChange={(e) => setTitle(e.target.value)} />
-      </label>
+      <TextField label="Titre" value={title ?? defaultTitle} maxLength={200} onChange={(e) => setTitle(e.target.value)} />
       <div className="rt-grid2">
-        <label className="rt-field">
-          <span>Type</span>
-          <select className="rt-input" value={type} onChange={(e) => setType(e.target.value as WorkOrderType)}>
-            {TYPES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-          </select>
-        </label>
-        <label className="rt-field">
-          <span>Priorité</span>
-          <select className="rt-input" value={effPriority} onChange={(e) => setPriority(e.target.value as WorkOrderPriority)}>
-            {PRIORITIES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-          </select>
-        </label>
-        <label className="rt-field">
-          <span>Début</span>
-          <input type="datetime-local" className="rt-input" value={effStart} onChange={(e) => setStart(e.target.value)} />
-        </label>
-        <label className="rt-field">
-          <span>Fin</span>
-          <input type="datetime-local" className="rt-input" value={effEnd} onChange={(e) => setEnd(e.target.value)} />
-        </label>
+        <Combobox
+          label="Type"
+          searchable={false}
+          value={type}
+          onChange={(v: string | null) => v && setType(v as WorkOrderType)}
+          options={TYPES.map(([value, label]) => ({ value, label }))}
+        />
+        <Combobox
+          label="Priorité"
+          searchable={false}
+          value={effPriority}
+          onChange={(v: string | null) => v && setPriority(v as WorkOrderPriority)}
+          options={PRIORITIES.map(([value, label]) => ({ value, label }))}
+        />
+        <TextField label="Début" type="datetime-local" value={effStart} invalid={invalid} onChange={(e) => setStart(e.target.value)} />
+        <TextField
+          label="Fin"
+          type="datetime-local"
+          value={effEnd}
+          invalid={invalid}
+          error={invalid ? "Doit être après le début" : undefined}
+          onChange={(e) => setEnd(e.target.value)}
+        />
       </div>
-      <p className={`rt-small ${overlaps ? "rt-warn" : "rt-ok"}`}>
-        {invalid
-          ? "La fin doit être après le début."
-          : overlaps
-            ? `Attention : le créneau chevauche l'ouverture du parc (${hhmm(day!.openingMinute!)}–${hhmm(day!.closingMinute!)}).`
+      {!invalid && (
+        <Banner tone={overlaps ? "warning" : "success"}>
+          {overlaps
+            ? `Le créneau chevauche l'ouverture du parc (${hhmm(day!.openingMinute!)}–${hhmm(day!.closingMinute!)}).`
             : day && !day.isOpen
               ? "Parc fermé ce jour-là : aucun impact visiteurs."
               : "Hors heures d'ouverture : aucun impact visiteurs."}
-      </p>
-      <label className="rt-field">
-        <span>Commentaire (facultatif)</span>
-        <textarea className="rt-input" rows={2} value={note} maxLength={3000} onChange={(e) => setNote(e.target.value)} />
-      </label>
+        </Banner>
+      )}
+      <div className="rt-field">
+        <Label htmlFor="rt-note" optional>Commentaire</Label>
+        <textarea id="rt-note" className="rt-textarea" rows={2} value={note} maxLength={3000} onChange={(e) => setNote(e.target.value)} />
+      </div>
       {(
         <p className="rt-muted rt-small">
           {selected.length} ligne{selected.length > 1 ? "s" : ""} « Remplacement » · durée estimée {String(hours).replace(".", ",")} h · pièces {eur.format(cost)}
           {outOfStock.length > 0 && <span className="rt-warn"> · {outOfStock.length} en rupture de stock</span>}
         </p>
       )}
-      <button type="button" className="rt-btn pri" disabled={busy || invalid} onClick={() => void submit()}>
-        {busy ? "Création…" : "Créer l'OT"}
-      </button>
+      <Button variant="primary" icon="plus" loading={busy} disabled={invalid} onClick={() => void submit()}>
+        {busy ? "Création…" : "Créer l'ordre de travail"}
+      </Button>
       </>)}
     </div>
   );
