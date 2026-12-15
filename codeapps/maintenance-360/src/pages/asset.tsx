@@ -3,7 +3,8 @@ import { useNavigate, useParams, useSearchParams } from "react-router-dom"
 import { PageHeader } from "@/components/shell/page-header"
 import { SidePanel } from "@/components/shell/side-panel"
 import { Dock } from "@/components/shell/dock"
-import { HistoryIcon, PlusIcon } from "@/components/shell/icons"
+import { Button } from "@tchinnin-demo-vertigo/ui"
+import { StatusBadge } from "@/components/shell/status-badge"
 import { useHierarchy, usePartFamilies, useWorkOrders } from "@/components/hierarchy/hierarchy.queries"
 import { useAssetTypeModel } from "@/components/ride-3d/asset-type-model.queries"
 import { RideScene } from "@/components/ride-3d/ride-scene"
@@ -15,7 +16,6 @@ import { OtLanes, WorkOrderLegend } from "@/components/gantt/ot-lanes"
 import { ganttPeriod } from "@/components/gantt/gantt.model"
 import { showWorkOrderCreated } from "@/components/work-order/work-order-toast"
 import { STATUS } from "@/lib/hierarchy"
-import { soft } from "@/lib/health"
 import { paths } from "@/lib/routes"
 import { useTheme } from "@/hooks/use-theme"
 
@@ -76,7 +76,7 @@ export default function AssetPage() {
           asset && status && (
             <>
               <span className="vm-mono vm-muted">{asset.code}</span>
-              <span className="vm-tag" style={{ background: soft(status[1]), color: status[1] }}><span className="vm-dot" style={{ background: status[1] }} />{status[0]}</span>
+              <StatusBadge status={asset.status} />
             </>
           )
         }
@@ -87,8 +87,8 @@ export default function AssetPage() {
         }
         actions={
           <>
-            <button type="button" className="vm-btn"><HistoryIcon />Historique</button>
-            <button type="button" className="vm-btn pri" disabled={!asset} onClick={() => asset && showWorkOrderCreated(asset.name)}><PlusIcon />Créer un ordre de travail</button>
+            <Button icon="clock">Historique</Button>
+            <Button variant="primary" icon="plus" disabled={!asset} onClick={() => asset && showWorkOrderCreated(asset.name)}>Créer un ordre de travail</Button>
           </>
         }
       />
@@ -110,7 +110,7 @@ export default function AssetPage() {
         legend={
           <>
             <WorkOrderLegend />
-            <button type="button" className="vm-btn ghost" onClick={() => navigate(paths.planning(parkId))}>Ouvrir le planning</button>
+            <Button variant="ghost" size="sm" onClick={() => navigate(paths.planning(parkId))}>Ouvrir le planning</Button>
           </>
         }
       >

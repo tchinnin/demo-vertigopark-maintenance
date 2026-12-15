@@ -1,3 +1,4 @@
+import { Badge, Button, Skeleton } from "@tchinnin-demo-vertigo/ui"
 import { wearColor } from "@/components/park-3d/park-3d.colors"
 import { showWorkOrderCreated } from "@/components/work-order/work-order-toast"
 import { wearAdvice } from "@/services/parts.fixtures"
@@ -23,7 +24,7 @@ export function PartSheet({ piece, assetName }: { piece: Piece; assetName: strin
           <div className="vm-disp vm-h3">{piece.libelle}</div>
           <div className="vm-muted vm-h3-sub">{assetName} › {piece.group} › {piece.familyLabel}</div>
         </div>
-        <div className="vm-row" style={{ gap: 8 }}><span className="vm-mono vm-chip">{piece.ref}</span><span className="vm-chip">Pièce d'usure</span></div>
+        <div className="vm-row" style={{ gap: 8 }}><Badge tone="neutral" dot={false}><span className="vm-mono">{piece.ref}</span></Badge><Badge tone="neutral" dot={false}>Pièce d'usure</Badge></div>
       </div>
       <div className="vm-sec">
         <div className="vm-row" style={{ alignItems: "baseline", gap: 8 }}><span className="vm-disp vm-num vm-ps-big" style={{ color: c }}>{piece.wear} %</span><span className="vm-muted">d'usure</span></div>
@@ -35,22 +36,22 @@ export function PartSheet({ piece, assetName }: { piece: Piece; assetName: strin
           <dt>Durée de vie</dt><dd className="vm-num">{piece.life ? `${nf.format(piece.life)} h` : "—"}</dd>
           <dt>Dernier remplacement</dt><dd className="vm-num">{piece.last}</dd>
           <dt>Stock disponible</dt><dd>{piece.stock}</dd>
-          <dt>Fournisseur</dt><dd><div className="vm-sk" style={{ width: "70%", marginTop: 6 }} /></dd>
-          <dt>Coût unitaire</dt><dd><div className="vm-sk" style={{ width: "40%", marginTop: 6 }} /></dd>
+          <dt>Fournisseur</dt><dd><Skeleton width="70%" style={{ marginTop: 4 }} /></dd>
+          <dt>Coût unitaire</dt><dd><Skeleton width="40%" style={{ marginTop: 4 }} /></dd>
         </dl>
       </div>
       <div className="vm-sec">
         <div className="vm-ovl">Courbe d'usure</div>
         <div className="vm-ps-curve">
           <svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
-            <polyline points={curvePoints(piece.wear)} fill="none" stroke="var(--muted)" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+            <polyline points={curvePoints(piece.wear)} fill="none" stroke="var(--ink-muted)" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
             <line x1="0" y1="6" x2="100" y2="6" stroke="var(--wear-4)" strokeDasharray="3 3" vectorEffect="non-scaling-stroke" />
           </svg>
         </div>
       </div>
       <div className="vm-row vm-actions">
-        <button type="button" className="vm-btn pri fill" onClick={() => showWorkOrderCreated(`Remplacement ${piece.libelle}`)}>Planifier le remplacement</button>
-        <button type="button" className="vm-btn">Commander</button>
+        <Button variant="primary" className="vm-btn-fill" onClick={() => showWorkOrderCreated(`Remplacement ${piece.libelle}`)}>Planifier le remplacement</Button>
+        <Button>Commander</Button>
       </div>
     </>
   )

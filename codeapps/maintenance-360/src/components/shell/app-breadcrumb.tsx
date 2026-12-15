@@ -3,7 +3,7 @@ import { MODULES, paths, type Screen } from "@/lib/routes"
 import type { HPark, KpiMap } from "@/lib/hierarchy"
 import { useAssetKpis } from "@/components/hierarchy/hierarchy.queries"
 import { BreadcrumbSwitcher, type Crumb } from "./breadcrumb-switcher"
-import { ChevronRightIcon } from "./icons"
+import { Icon } from "@tchinnin-demo-vertigo/ui"
 import { useShellContext, type ShellContext } from "./use-shell-context"
 
 /** Same screen, other park (mockup: `set({ park })` keeps the current screen). */
@@ -124,7 +124,7 @@ export function AppBreadcrumb() {
     <nav aria-label="Fil d'Ariane" className="vm-row vm-crumbs">
       {crumbs.map((crumb, index) => (
         <Fragment key={crumb.key}>
-          {index > 0 && <ChevronRightIcon className="vm-crumb-sep" />}
+          {index > 0 && <Icon name="chevron-right" size={14} className="vm-crumb-sep" />}
           <BreadcrumbSwitcher crumb={{ ...crumb, current: index === lastIndex }} />
         </Fragment>
       ))}

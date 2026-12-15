@@ -9,6 +9,8 @@ import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber"
 import { ContactShadows, Environment, Html, Lightformer, OrbitControls } from "@react-three/drei";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import { findPartObject, indexRideModel, partGoal, wearHex, WEAR_LEGEND, type CamGoal, type RideModelIndex } from "./model";
+import { SegmentedControl } from "@tchinnin-demo-vertigo/ui";
+import { ToolButton } from "./ToolButton";
 
 const SELECT_COLOR = new THREE.Color("#A592FF");
 const DIM_COLOR = new THREE.Color("#3A3F48");
@@ -256,10 +258,13 @@ export function RideScene({ scene, status, info, selected, onSelect, full, groun
       {status && <div className="rt-scene-state">{status}</div>}
 
       <div className="rt-float rt-tools">
-        <div className="rt-seg" role="group" aria-label="Mode de vue">
-          <button type="button" className={!exploded ? "on" : ""} aria-pressed={!exploded} onClick={() => setExploded(false)}>Vue normale</button>
-          <button type="button" className={exploded ? "on" : ""} aria-pressed={exploded} onClick={() => setExploded(true)}>Vue éclatée</button>
-        </div>
+        <SegmentedControl
+          label="Mode de vue"
+          size="sm"
+          value={exploded ? "eclatee" : "normale"}
+          onChange={(v) => setExploded(v === "eclatee")}
+          options={[{ value: "normale", label: "Vue normale" }, { value: "eclatee", label: "Vue éclatée" }]}
+        />
         {full && exploded && (
           <label className="rt-range">
             <span>Écartement</span>
@@ -267,13 +272,13 @@ export function RideScene({ scene, status, info, selected, onSelect, full, groun
           </label>
         )}
         {full && (
-          <button type="button" className={`rt-ibtn${isolate ? " on" : ""}`} aria-pressed={isolate} disabled={!selected} onClick={() => setIsolate((v) => !v)} title="Isoler la pièce sélectionnée">
+          <ToolButton label="Isoler la pièce sélectionnée" on={isolate} aria-pressed={isolate} disabled={!selected} onClick={() => setIsolate((v) => !v)}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M3 7V3h4M17 3h4v4M21 17v4h-4M7 21H3v-4" /></svg>
-          </button>
+          </ToolButton>
         )}
-        <button type="button" className="rt-ibtn" onClick={reframe} title="Recadrer" aria-label="Recadrer">
+        <ToolButton label="Recadrer" onClick={reframe}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" /></svg>
-        </button>
+        </ToolButton>
       </div>
 
       <div className="rt-float rt-legend">

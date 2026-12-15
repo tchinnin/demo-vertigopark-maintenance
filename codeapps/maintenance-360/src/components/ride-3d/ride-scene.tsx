@@ -3,8 +3,9 @@ import * as THREE from "three"
 import { Canvas, useThree } from "@react-three/fiber"
 import { OrbitControls } from "@react-three/drei"
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib"
-import { cn } from "@/lib/utils"
-import { CubeIcon, FrameIcon, RotateIcon } from "@/components/park-3d/park-3d.icons"
+import { IconButton, SegmentedControl } from "@tchinnin-demo-vertigo/ui"
+import { CubeIcon, FrameIcon } from "@/components/park-3d/park-3d.icons"
+import { ToolButton } from "@/components/shell/tool-button"
 import { WEAR_LEGEND } from "@/components/park-3d/park-3d.colors"
 import { partGoal, type RideModelIndex } from "./ride-model"
 import { Studio, Viewer, type CamGoal, type Wear } from "./ride-viewer"
@@ -116,11 +117,7 @@ export function RideScene({ scene, status, wear, selected, ground, onSelect, onR
       )}
 
       <div className="vm-float vm-row vm-rtools">
-        <div className="vm-seg" role="group" aria-label="Mode de vue">
-          {VIEWS.map(([k, label]) => (
-            <button key={k} type="button" className={cn(view === k && "on")} aria-pressed={view === k} onClick={() => setView(k)}>{label}</button>
-          ))}
-        </div>
+        <SegmentedControl label="Mode de vue" size="sm" value={view} onChange={(v) => setView(v as View)} options={VIEWS.map(([value, label]) => ({ value, label }))} />
         {view === "eclatee" && (
           <div className="vm-row vm-rtools-range">
             <span className="vm-muted">Écartement</span>
@@ -128,14 +125,14 @@ export function RideScene({ scene, status, wear, selected, ground, onSelect, onR
           </div>
         )}
         <div className="vm-rtools-sep" />
-        <button type="button" className={cn("vm-ibtn vm-ibtn-sm", isolate && "on")} aria-label="Isoler la pièce sélectionnée" aria-pressed={isolate} disabled={!selected} onClick={() => setIsolate((v) => !v)}>
+        <ToolButton label="Isoler la pièce sélectionnée" on={isolate} aria-pressed={isolate} disabled={!selected} onClick={() => setIsolate((v) => !v)}>
           <svg className="vm-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M3 7V3h4M17 3h4v4M21 17v4h-4M7 21H3v-4" /></svg>
-        </button>
-        <button type="button" className={cn("vm-ibtn vm-ibtn-sm", cut && "on")} aria-label="Plan de coupe" aria-pressed={cut} onClick={() => setCut((v) => !v)}>
+        </ToolButton>
+        <ToolButton label="Plan de coupe" on={cut} aria-pressed={cut} onClick={() => setCut((v) => !v)}>
           <svg className="vm-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M4 4h7M4 4v7M20 20h-7M20 20v-7" /></svg>
-        </button>
-        <button type="button" className="vm-ibtn vm-ibtn-sm" aria-label="Pivoter" onClick={pivot}><RotateIcon /></button>
-        <button type="button" className="vm-ibtn vm-ibtn-sm" aria-label="Recadrer" onClick={reframe}><FrameIcon /></button>
+        </ToolButton>
+        <IconButton icon="refresh" size="sm" label="Pivoter" onClick={pivot} />
+        <ToolButton label="Recadrer" onClick={reframe}><FrameIcon /></ToolButton>
       </div>
 
       <div className="vm-float vm-wear-legend">

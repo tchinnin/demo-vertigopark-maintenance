@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react"
-import { CollapseLeftIcon, CollapseRightIcon } from "./icons"
+import { IconButton } from "@tchinnin-demo-vertigo/ui"
 
 type Props = {
   side: "left" | "right"
@@ -20,8 +20,8 @@ type Props = {
 export function SidePanel({ side, title, count, width, padding = 14, children }: Props) {
   const [open, setOpen] = useState(true)
   const left = side === "left"
-  const FoldIcon = left ? CollapseLeftIcon : CollapseRightIcon
-  const UnfoldIcon = left ? CollapseRightIcon : CollapseLeftIcon
+  const foldIcon = left ? "chevron-left" : "chevron-right"
+  const unfoldIcon = left ? "chevron-right" : "chevron-left"
 
   return (
     <aside className="vm-side" style={{ width: open ? width : 40 }} aria-label={title}>
@@ -33,16 +33,12 @@ export function SidePanel({ side, title, count, width, padding = 14, children }:
           <h2>{title}</h2>
           {count !== undefined && <span className="vm-muted vm-num vm-pnl-h-meta">{count}</span>}
           <div className="vm-grow" />
-          <button type="button" className="vm-ibtn vm-ibtn-sm" aria-label={`Replier le panneau ${title}`} onClick={() => setOpen(false)}>
-            <FoldIcon />
-          </button>
+          <IconButton icon={foldIcon} size="sm" label={`Replier le panneau ${title}`} onClick={() => setOpen(false)} />
         </div>
         <div className="vm-pb" style={{ padding }}>{children}</div>
       </div>
       <div className="vm-strip" style={{ opacity: open ? 0 : 1, pointerEvents: open ? "none" : "auto" }}>
-        <button type="button" className="vm-ibtn vm-ibtn-sm" aria-label={`Déplier le panneau ${title}`} onClick={() => setOpen(true)}>
-          <UnfoldIcon />
-        </button>
+        <IconButton icon={unfoldIcon} size="sm" label={`Déplier le panneau ${title}`} onClick={() => setOpen(true)} />
         <span className="vm-vlabel">{title}</span>
       </div>
     </aside>

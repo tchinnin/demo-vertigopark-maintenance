@@ -14,7 +14,8 @@ Architecture reprise du serveur MCP NovaezhOps (dépôt `Novaezh/operations`, do
   `@modelcontextprotocol/ext-apps` pour le widget.
 - Azure App Service Linux (B1, Always On) via `azd` + Bicep, identité managée en identifiant fédéré (aucun secret).
 - Widget : React 19, three.js / react-three-fiber (code 3D porté de `codeapps/maintenance-360/src/components/ride-3d`),
-  tokens Vertigo Park (`uxui/guidelines.md`), compilé en un seul fichier HTML.
+  design system Vertigo Park (`@tchinnin-demo-vertigo/tokens`, `/ui` : tokens, polices, Button, Badge, Banner,
+  SegmentedControl, Checkbox, TextField, Combobox…), compilé en un seul fichier HTML.
 
 ```mermaid
 flowchart LR
@@ -54,6 +55,10 @@ Règles métier (`src/domain.ts`, testées dans `test/domain.test.ts`) :
 | Inline | Scène 3D (vue normale / éclatée, survol avec usure, clic = fiche courte), 5 pièces les plus usées, compteurs (critiques, à surveiller, OT ouverts), bouton « Planifier un remplacement » (plein écran) |
 | Plein écran | Arbre des pièces (chemin `tchinnin_treepath`, filtre texte, « usées seulement », cases à cocher), scène 3D (écartement, isoler, recadrer), fiche pièce (compteur, fin de vie, stock du parc, coût, délai), formulaire d'OT (pièces critiques cochées d'office, créneau hors ouverture proposé, alerte si chevauchement), OT ouverts |
 
+Interface : composants et tokens du design system Vertigo Park (packages `@tchinnin-demo-vertigo/*`, GitHub Packages),
+thème clair ou sombre d'après l'hôte (`data-theme` sur `<html>`). Restent propres au widget : la scène 3D, l'arbre
+des pièces, les barres d'usure et les tokens métier (`widgets/shared/maintenance-tokens.css`, copie de la Code App).
+
 Le widget n'a aucun accès réseau (CSP `connectDomains: []`) : le modèle 3D, stocké dans la colonne Fichier
 `tchinnin_modelfile` du type d'équipement, arrive par l'outil `get_ride_model` (morceaux de 256 Ko, cache mémoire
 côté serveur, droits de lecture vérifiés à chaque appel). Après une création d'OT, le widget prévient le modèle
@@ -70,6 +75,7 @@ npm run dev:widget   # http://localhost:5173/dev.html  (?mode=fullscreen, ?theme
 
 ```bash
 cd mcp/vertigo-maintenance
+export GITHUB_TOKEN=…         # jeton GitHub (classic) read:packages : design system sur GitHub Packages (.npmrc)
 npx -y npm@11 install        # npm 11 requis
 cp .env.example .env         # AUTH_MODE=local : jeton de `az login`, pas d'Entra
 az login --tenant chin-nin.tech
@@ -99,14 +105,15 @@ un vrai hôte, branchez l'URL sur un client qui gère les MCP Apps (Claude, VS C
 
 Variables : voir `.env.example`. Déploiement et étapes Entra : [infra/README.md](infra/README.md).
 La CI (`.github/workflows/mcp-server.yml`) vérifie typecheck, tests, build et Bicep ; le déploiement par la CI
-n'est lancé qu'à la main.
+n'est lancé qu'à la main. Elle lit le design system avec le secret `VERTIGO_PACKAGES_TOKEN` (jeton `read:packages`
+qui voit l'organisation `tchinnin-demo-vertigo`), le `GITHUB_TOKEN` du dépôt n'y ayant pas accès.
 
 ## Limites connues
 
 - Pas encore déployé ni testé contre Dataverse DEV avec un vrai jeton : les requêtes ont été vérifiées sur le
   schéma et les données DEV (SQL), le protocole MCP de bout en bout avec le serveur compilé.
 - Écriture d'OT : le `$batch` lie les lignes à l'OT par `$1` (Content-ID) ; à confirmer au premier essai réel.
-- Le widget pèse ~1,7 Mo (three.js, react-three-fiber, polices) ; le modèle 3D (~1 Mo) passe en 4 à 5 appels.
+- Le widget pèse ~1,8 Mo (three.js, react-three-fiber, polices et styles du design system) ; le modèle 3D (~1 Mo) passe en 4 à 5 appels.
 - Pas de métadonnées OAuth (RFC 9728) : Claude ou VS Code demandent un client OAuth Entra configuré à la main.
 - Pas de technicien ni de pièces de stock réservées sur l'OT : il est créé au statut « Créé », à compléter dans la
   Code App ou la Managed App.

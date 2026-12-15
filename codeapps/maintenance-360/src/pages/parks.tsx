@@ -2,14 +2,13 @@ import { useMemo, useState } from "react"
 import { useNavigate, useParams, useSearchParams } from "react-router-dom"
 import { PageHeader } from "@/components/shell/page-header"
 import { Dock } from "@/components/shell/dock"
-import { ArrowLeftIcon, ArrowRightIcon } from "@/components/shell/icons"
+import { Button, ErrorState, Spinner } from "@tchinnin-demo-vertigo/ui"
 import { useParkPlan } from "@/components/park-3d/park-plan.queries"
 import { ParkExplorer } from "@/components/park-3d/park-explorer"
 import { ParkSceneView } from "@/components/park-3d/park-scene-view"
 import { ParkDetailPanel } from "@/components/park-3d/park-detail-panel"
 import { matches, type AssetFilters } from "@/components/park-3d/park-3d.filters"
 import type { ParkSelection } from "@/components/park-3d/park-selection"
-import { CubeIcon } from "@/components/park-3d/park-3d.icons"
 import { HealthChip } from "@/components/health/health"
 import { useAssetKpis, useHierarchy, useWorkOrders } from "@/components/hierarchy/hierarchy.queries"
 import { OtGantt } from "@/components/gantt/ot-gantt"
@@ -117,9 +116,9 @@ export default function ParksPage() {
         }
         actions={
           <>
-            <button type="button" className="vm-btn" onClick={() => navigate(paths.group())}><ArrowLeftIcon />Tous les parcs</button>
+            <Button icon="chevron-left" onClick={() => navigate(paths.group())}>Tous les parcs</Button>
             {selAsset && (
-              <button type="button" className="vm-btn pri" onClick={() => handleOpen(selAsset.asset.code)}>Ouvrir {selAsset.asset.name}<ArrowRightIcon /></button>
+              <Button variant="primary" iconRight="chevron-right" onClick={() => handleOpen(selAsset.asset.code)}>Ouvrir {selAsset.asset.name}</Button>
             )}
           </>
         }
@@ -143,14 +142,18 @@ export default function ParksPage() {
           ) : (
             <section className="vm-scene" aria-label="Scène 3D du parc" aria-busy={!error}>
               <div className="vm-scene-state">
-                <CubeIcon />
                 {error ? (
-                  <>
-                    <span>Plan du parc indisponible : {error.message}</span>
-                    <button type="button" className="vm-btn" onClick={() => { void plan.refetch(); void hierarchy.refetch() }}>Réessayer</button>
-                  </>
+                  <ErrorState
+                    title="Plan du parc indisponible"
+                    description="Le plan 3D n'a pas pu être chargé depuis Dataverse."
+                    code={error.message}
+                    onRetry={() => { void plan.refetch(); void hierarchy.refetch() }}
+                  />
                 ) : (
-                  <span>Chargement du plan du parc…</span>
+                  <>
+                    <Spinner label="Chargement du plan du parc" />
+                    <span>Chargement du plan du parc…</span>
+                  </>
                 )}
               </div>
             </section>
@@ -164,7 +167,7 @@ export default function ParksPage() {
         legend={
           <>
             <WorkOrderLegend />
-            <button type="button" className="vm-btn ghost" onClick={() => navigate(paths.planning(parkCode))}>Ouvrir le planning</button>
+            <Button variant="ghost" size="sm" onClick={() => navigate(paths.planning(parkCode))}>Ouvrir le planning</Button>
           </>
         }
       >

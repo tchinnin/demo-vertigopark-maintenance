@@ -1,17 +1,18 @@
-import { Link } from "react-router-dom"
-import { PageHeader } from "@/components/shell/page-header"
+import { useNavigate } from "react-router-dom"
+import { Button, EmptyState } from "@tchinnin-demo-vertigo/ui"
 import { paths } from "@/lib/routes"
 
 /** Unknown URL (rendered inside the shell) and route error fallback. */
 export default function NotFoundPage() {
+  const navigate = useNavigate()
   return (
-    <PageHeader
-      title="Page introuvable"
-      subtitle={
-        <div className="vm-muted vm-sub">
-          Cette adresse ne correspond à aucun écran. <Link to={paths.group()}>Retour aux parcs</Link>
-        </div>
-      }
-    />
+    <div className="vm-page-state">
+      <EmptyState
+        icon="map"
+        title="Page introuvable"
+        description="Cette adresse ne correspond à aucun écran."
+        action={<Button onClick={() => navigate(paths.group())}>Retour aux parcs</Button>}
+      />
+    </div>
   )
 }

@@ -5,6 +5,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type * as THREE from "three";
 import { WEAR_THRESHOLDS, type RideView } from "../../src/contracts";
+import { Banner, Badge, Button, type Tone } from "@tchinnin-demo-vertigo/ui";
 import type { Bridge } from "@shared/bridge";
 import { loadRideModel, wearVar } from "./model";
 import { PartSheet } from "./PartSheet";
@@ -12,7 +13,8 @@ import { PartsTree } from "./PartsTree";
 import { RideScene, type MeshInfo } from "./Scene";
 import { WorkOrderForm, type WorkOrderInput } from "./WorkOrderForm";
 
-const STATUS_CLASS: Record<string, string> = { Ouvert: "open", "Fermé pour maintenance": "maint", "En panne": "down" };
+const STATUS_TONE: Record<string, Tone> = { Ouvert: "success", "Fermé pour maintenance": "info", "En panne": "danger" };
+const OT_CLASS: Record<string, string> = { Préventif: "prev", Correctif: "corr" };
 const fmtDateTime = (iso: string | null) =>
   iso ? new Intl.DateTimeFormat("fr-FR", { timeZone: "Europe/Paris", dateStyle: "short", timeStyle: "short" }).format(new Date(iso)) : "non planifié";
 
@@ -93,11 +95,11 @@ export function RideApp({ bridge }: { bridge: Bridge<RideView> }) {
     }
   };
 
-  if (!view) return <div className="rt-empty">Chargement de l'attraction…</div>;
+  if (!view) return <div className="vp-root rt-empty">Chargement de l'attraction…</div>;
   const { ride, parts } = view;
   const critical = parts.filter((p) => p.wear > WEAR_THRESHOLDS.critical).length;
   const warn = parts.filter((p) => p.wear >= WEAR_THRESHOLDS.warn && p.wear <= WEAR_THRESHOLDS.critical).length;
-  const ground = document.documentElement.classList.contains("light") ? "#E7E4EE" : "#1A1822";
+  const ground = document.documentElement.dataset.theme === "light" ? "#E7E4EE" : "#1A1822";
 
   const header = (
     <header className="rt-head">
@@ -107,11 +109,11 @@ export function RideApp({ bridge }: { bridge: Bridge<RideView> }) {
           {ride.name} <span className="rt-mono rt-muted rt-code">{ride.code}</span>
         </h1>
       </div>
-      <span className={`rt-status ${STATUS_CLASS[ride.status] ?? ""}`}><i />{ride.status}</span>
+      <Badge tone={STATUS_TONE[ride.status] ?? "neutral"}>{ride.status}</Badge>
       {bridge.canFullscreen && (
-        <button type="button" className="rt-btn" onClick={() => void bridge.requestDisplayMode(full ? "inline" : "fullscreen")}>
+        <Button onClick={() => void bridge.requestDisplayMode(full ? "inline" : "fullscreen")}>
           {full ? "Réduire" : "Plein écran"}
-        </button>
+        </Button>
       )}
     </header>
   );
@@ -119,11 +121,15 @@ export function RideApp({ bridge }: { bridge: Bridge<RideView> }) {
   const banner = (
     <>
       {view.created && (
-        <div className="rt-banner ok" role="status">
-          OT <span className="rt-mono">{view.created.number}</span> créé : {view.created.title} · {fmtDateTime(view.created.plannedStart)}
-        </div>
+        <Banner tone="success" title={`Ordre de travail ${view.created.number} créé`}>
+          {view.created.title} · {fmtDateTime(view.created.plannedStart)}
+        </Banner>
       )}
-      {error && <div className="rt-banner err" role="alert">{error}</div>}
+      {error && (
+        <Banner tone="danger" title="L'ordre de travail n'a pas été créé" onClose={() => setError(null)}>
+          {error}
+        </Banner>
+      )}
     </>
   );
 
@@ -142,7 +148,7 @@ export function RideApp({ bridge }: { bridge: Bridge<RideView> }) {
   if (!full) {
     const top = parts.slice(0, 5);
     return (
-      <div className="rt-app inline">
+      <div className="vp-root rt-app inline">
         {header}
         {banner}
         <div className="rt-inline">
@@ -151,7 +157,7 @@ export function RideApp({ bridge }: { bridge: Bridge<RideView> }) {
             {selected ? (
               <>
                 <PartSheet part={selected} compact />
-                <button type="button" className="rt-link" onClick={() => setSelectedId(null)}>← Pièces les plus usées</button>
+                <Button variant="ghost" size="sm" icon="chevron-left" className="rt-back" onClick={() => setSelectedId(null)}>Pièces les plus usées</Button>
               </>
             ) : (
               <>
@@ -174,9 +180,9 @@ export function RideApp({ bridge }: { bridge: Bridge<RideView> }) {
           <span><b className="rt-num">{view.workOrders.length}</b> OT ouvert{view.workOrders.length > 1 ? "s" : ""}</span>
           <span className="rt-grow" />
           {bridge.canFullscreen && (
-            <button type="button" className="rt-btn pri" onClick={() => void bridge.requestDisplayMode("fullscreen")}>
+            <Button variant="primary" icon="wrench" onClick={() => void bridge.requestDisplayMode("fullscreen")}>
               Planifier un remplacement
-            </button>
+            </Button>
           )}
         </footer>
       </div>
@@ -184,7 +190,7 @@ export function RideApp({ bridge }: { bridge: Bridge<RideView> }) {
   }
 
   return (
-    <div className="rt-app full">
+    <div className="vp-root rt-app full">
       {header}
       {banner}
       <div className="rt-full">
@@ -207,7 +213,7 @@ export function RideApp({ bridge }: { bridge: Bridge<RideView> }) {
                 <div key={w.id} className="rt-wo">
                   <div className="rt-row rt-gap8">
                     <span className="rt-mono">{w.number}</span>
-                    <span className={`rt-ot ${w.type === "Préventif" ? "prev" : w.type === "Correctif" ? "corr" : "regl"}`}>{w.type}</span>
+                    <span className={`rt-ot ${OT_CLASS[w.type] ?? "regl"}`}>{w.type}</span>
                     <span className="rt-muted rt-small">{w.status}</span>
                   </div>
                   <div className="rt-small rt-ellipsis" title={w.title}>{w.title}</div>

@@ -1,5 +1,8 @@
 import { useLayoutEffect, useMemo, useRef, useState, type PointerEvent } from "react"
 import { useNavigate } from "react-router-dom"
+import { IconButton } from "@tchinnin-demo-vertigo/ui"
+import { ToolButton } from "@/components/shell/tool-button"
+import { FrameIcon } from "@/components/park-3d/park-3d.icons"
 import { paths } from "@/lib/routes"
 import type { ParkHealth } from "@/lib/hierarchy"
 import { HealthChip, HealthDetail, HealthGlyph } from "@/components/health/health"
@@ -223,22 +226,16 @@ export function ParkMap({ parks, isPending, isError }: Props) {
         <div className="vm-float vm-map-legend">
           <span className="vm-ovl">Indicateur global</span>
           <div className="vm-row vm-map-legend-row">
-            <span className="vm-glyph" aria-hidden="true"><i style={{ background: "var(--muted)" }} /><i style={{ background: "var(--muted)" }} /><i style={{ background: "var(--muted)" }} /></span>
+            <span className="vm-glyph" aria-hidden="true"><i style={{ background: "var(--ink-muted)" }} /><i style={{ background: "var(--ink-muted)" }} /><i style={{ background: "var(--ink-muted)" }} /></span>
             Disponibilité · Usure · OT en retard
           </div>
           <div className="vm-muted vm-map-legend-note">La couleur est celle de l'indicateur le plus grave ; en cas d'égalité, toutes les valeurs concernées sont affichées.</div>
         </div>
 
         <div className="vm-float vm-map-zoom">
-          <button type="button" className="vm-ibtn vm-ibtn-sm" aria-label="Zoomer" disabled={view.zoom >= ZOOM_MAX} onClick={() => zoomBy(1.5)}>
-            <svg className="vm-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
-          </button>
-          <button type="button" className="vm-ibtn vm-ibtn-sm" aria-label="Dézoomer" disabled={view.zoom <= ZOOM_MIN} onClick={() => zoomBy(1 / 1.5)}>
-            <svg className="vm-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /></svg>
-          </button>
-          <button type="button" className="vm-ibtn vm-ibtn-sm" aria-label="Recentrer" onClick={() => setUserView(null)}>
-            <svg className="vm-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V3h4M17 3h4v4M21 17v4h-4M7 21H3v-4" /></svg>
-          </button>
+          <IconButton icon="plus" size="sm" label="Zoomer" disabled={view.zoom >= ZOOM_MAX} onClick={() => zoomBy(1.5)} />
+          <IconButton icon="minus" size="sm" label="Dézoomer" disabled={view.zoom <= ZOOM_MIN} onClick={() => zoomBy(1 / 1.5)} />
+          <ToolButton label="Recentrer" onClick={() => setUserView(null)}><FrameIcon /></ToolButton>
         </div>
       </div>
     </section>

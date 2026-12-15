@@ -14,4 +14,4 @@
 .vm .vm-ind.sm { height: 22px }
 .vm .vm-ind.slim { height: 22px; padding: 0 7px; font-weight: 500 }
 .vm .vm-levels { gap: 12px }
-.vm .vm-levels > span { gap: 6px; font-size: 12px; color: var(--muted) }
+.vm .vm-levels > span { gap: 6px; font-size: 12px; color: var(--ink-muted) }

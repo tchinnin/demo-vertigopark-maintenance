@@ -25,7 +25,7 @@
   --map-eleve: #F28C3B;
   --map-critique: #F0504A;
 }
-.light .vm-map-pnl {
+[data-theme="light"] .vm-map-pnl {
   --map-sea-0: #F3F5F9;
   --map-sea-1: #E2E7EF;
   --map-graticule: #D2D9E4;
@@ -74,9 +74,9 @@
 .vm-mk:hover, .vm-mk:focus-visible { z-index: 50 }
 /* Label on the left of the pin, for parks close to each other (Anvers / Rotterdam / Cologne). */
 .vm .vm-mk.left { flex-direction: row-reverse; transform: translate(calc(-100% + 7px), -50%) }
-.vm-mk .vm-mk-pin { width: 14px; height: 14px; border-radius: 999px; border: 2px solid var(--sunken); flex: none }
-.vm-mk .vm-mk-lab { display: inline-flex; align-items: center; gap: 7px; height: 24px; padding: 0 8px; border-radius: 6px; background: var(--raised); border: 1px solid var(--border); font-size: 12px; font-weight: 600; white-space: nowrap }
-.vm-mk .vm-mk-tt { position: absolute; width: 300px; padding: 14px; background: var(--raised); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow-pop); display: flex; flex-direction: column; gap: 10px; opacity: 0; pointer-events: none; transition: opacity 120ms var(--ease); text-align: left; cursor: default }
+.vm-mk .vm-mk-pin { width: 14px; height: 14px; border-radius: 999px; border: 2px solid var(--surface-sunken); flex: none }
+.vm-mk .vm-mk-lab { display: inline-flex; align-items: center; gap: 7px; height: 24px; padding: 0 8px; border-radius: 6px; background: var(--surface-raised); border: 1px solid var(--border); font-size: 12px; font-weight: 600; white-space: nowrap }
+.vm-mk .vm-mk-tt { position: absolute; width: 300px; padding: 14px; background: var(--surface-raised); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow-pop); display: flex; flex-direction: column; gap: 10px; opacity: 0; pointer-events: none; transition: opacity 120ms var(--ease); text-align: left; cursor: default }
 .vm-mk:hover .vm-mk-tt, .vm-mk:focus-visible .vm-mk-tt { opacity: 1 }
 .vm .vm-mk-tt-name { font-weight: 700; font-size: 13.5px }
 .vm .vm-mk-tt-meta { font-size: 12px; margin-left: auto }
@@ -85,7 +85,7 @@
 
 /* Legend — mockup `.float` "Indicateur global" (bottom-left, 14px) */
 .vm .vm-map-legend { z-index: 40; left: 14px; bottom: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px }
-.vm .vm-map-legend-row { gap: 10px; font-size: 12px; color: var(--muted) }
+.vm .vm-map-legend-row { gap: 10px; font-size: 12px; color: var(--ink-muted) }
 .vm .vm-map-legend-note { font-size: 12px; line-height: 16px; max-width: 300px }
 
 /* mockup: .float row style="right:14px;bottom:14px;padding:3px;gap:2px" */

@@ -5,8 +5,9 @@
  */
 import { useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
-import "@shared/vertigo-tokens.css";
-import "@shared/fonts.css";
+import "@tchinnin-demo-vertigo/tokens/tokens.css";
+import "@tchinnin-demo-vertigo/ui/styles.css";
+import "@shared/maintenance-tokens.css";
 import "./styles.css";
 import { applyTheme, type Bridge, type DisplayMode, type ToolCall } from "@shared/bridge";
 import type { PartView, RideModelChunk, RideView } from "../../src/contracts";
