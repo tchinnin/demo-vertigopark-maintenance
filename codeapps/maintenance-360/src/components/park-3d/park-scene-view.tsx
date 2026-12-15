@@ -5,7 +5,9 @@ import { cn } from "@/lib/utils"
 import { CameraRig, CAM_DIST, CAM_ELEV, CAM_TARGET } from "./camera-rig"
 import { OverlayProjector, type AnchorMap } from "./overlay-projector"
 import { PROJECTION_MONTHS, projectionLabel } from "./park-3d.colors"
-import { FrameIcon, MinusIcon, PlusIcon, RotateIcon } from "./park-3d.icons"
+import { Badge, Button, IconButton } from "@tchinnin-demo-vertigo/ui"
+import { ToolButton } from "@/components/shell/tool-button"
+import { FrameIcon } from "./park-3d.icons"
 import type { AssetHealth, ZoneHealth } from "@/lib/hierarchy"
 import { HealthGlyph, HealthLegend } from "@/components/health/health"
 import type { ParkSelection } from "./park-selection"
@@ -173,20 +175,20 @@ export function ParkSceneView({ plan, attractions, zones, months, selection, foc
         <HealthLegend />
       </div>
       <div className="vm-float vm-row vm-view">
-        <button type="button" className="vm-ibtn vm-ibtn-sm" aria-label="Pivoter la vue" onClick={() => setQuarter((q) => q + 1)}><RotateIcon /></button>
-        <button type="button" className="vm-ibtn vm-ibtn-sm" aria-label="Zoomer" onClick={() => setZoom((z) => Math.max(0.3, z / 1.35))}><PlusIcon /></button>
-        <button type="button" className="vm-ibtn vm-ibtn-sm" aria-label="Dézoomer" onClick={() => setZoom((z) => Math.min(1.4, z * 1.35))}><MinusIcon /></button>
-        <button type="button" className="vm-ibtn vm-ibtn-sm" aria-label="Recadrer" onClick={() => { setZoom(1); setQuarter((q) => q - (((q % 4) + 4) % 4)) }}><FrameIcon /></button>
+        <IconButton icon="refresh" size="sm" label="Pivoter la vue" onClick={() => setQuarter((q) => q + 1)} />
+        <IconButton icon="plus" size="sm" label="Zoomer" onClick={() => setZoom((z) => Math.max(0.3, z / 1.35))} />
+        <IconButton icon="minus" size="sm" label="Dézoomer" onClick={() => setZoom((z) => Math.min(1.4, z * 1.35))} />
+        <ToolButton label="Recadrer" onClick={() => { setZoom(1); setQuarter((q) => q - (((q % 4) + 4) % 4)) }}><FrameIcon /></ToolButton>
       </div>
       <div className="vm-float vm-proj">
         <div className="vm-row vm-proj-row">
           <span className="vm-ovl">Projection</span>
-          <span className="vm-tag vm-proj-tag">{projectionLabel(months)}</span>
+          <Badge tone={months === 0 ? "primary" : "warning"} dot={false}>{projectionLabel(months)}</Badge>
           <span className="vm-muted vm-mono vm-proj-date">{PROJECTION_MONTHS[months]}</span>
           <div className="vm-proj-range">
             <input type="range" min={0} max={12} step={1} value={months} onChange={(e) => onMonths(Number(e.target.value))} aria-label="Projection dans le temps, en mois" />
           </div>
-          <button type="button" className="vm-btn ghost" onClick={() => onMonths(0)}>Revenir à aujourd'hui</button>
+          <Button variant="ghost" size="sm" icon="calendar" disabled={months === 0} onClick={() => onMonths(0)}>Revenir à aujourd'hui</Button>
         </div>
         <div className="vm-proj-ticks">{TICKS.map((t) => <span key={t}>{t}</span>)}</div>
       </div>

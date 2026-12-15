@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { cn } from "@/lib/utils"
-import { ChevronDownIcon, ChevronRightIcon } from "@/components/shell/icons"
+import { Icon } from "@tchinnin-demo-vertigo/ui"
 import { wearColor } from "@/components/park-3d/park-3d.colors"
 import type { Piece, TreeNode } from "./ride-parts"
 
@@ -36,7 +36,7 @@ export function PartsTree({ tree, selected, onSelect }: Props) {
             style={{ paddingLeft: 8 + n.level * 14 }}
             onClick={() => (leaf ? onSelect(n.key) : setOpen((s) => ({ ...s, [n.key]: !o })))}
           >
-            <span className="vm-tree-chev">{!leaf && (o ? <ChevronDownIcon /> : <ChevronRightIcon />)}</span>
+            <span className="vm-tree-chev">{!leaf && <Icon name={o ? "chevron-down" : "chevron-right"} size={16} />}</span>
             <span className="vm-tree-label" style={{ fontWeight: leaf ? 400 : 600 }}>{n.label}</span>
             {n.piece && <span className="vm-num vm-tree-wear" style={{ color: wearColor(n.piece.wear) }}>{n.piece.wear} %</span>}
           </button>

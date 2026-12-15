@@ -2,7 +2,7 @@ import { useState, type CSSProperties } from "react"
 import type { HAsset, HZone } from "@/lib/hierarchy"
 import type { WorkOrder } from "@/services/kpi.service"
 import { cn } from "@/lib/utils"
-import { ChevronDownIcon } from "@/components/shell/icons"
+import { IconButton } from "@tchinnin-demo-vertigo/ui"
 import { ganttDays, nowPct, pct, typeSoft, WO_TYPE } from "./gantt.model"
 import "./gantt.css"
 
@@ -93,9 +93,7 @@ export function OtGantt({ zones, workOrders, foldAttractions, scopeLabel, onZone
           <div key={r.key} className={cn("vm-gr", r.kind)} style={{ height: st.h }}>
             <div className="vm-row vm-gr-label" style={{ paddingLeft: st.pad }}>
               {r.toggle && (
-                <button type="button" className="vm-ibtn vm-ibtn-sm" aria-label={`${r.open ? "Replier" : "Déplier"} ${r.label}`} aria-expanded={r.open} onClick={r.toggle}>
-                  <ChevronDownIcon style={{ transform: `rotate(${r.open ? 0 : -90}deg)` }} />
-                </button>
+                <IconButton icon={r.open ? "chevron-down" : "chevron-right"} size="sm" label={`${r.open ? "Replier" : "Déplier"} ${r.label}`} aria-expanded={r.open} onClick={r.toggle} />
               )}
               {r.kind === "t" && (
                 <>

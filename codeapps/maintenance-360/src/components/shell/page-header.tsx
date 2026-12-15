@@ -22,9 +22,9 @@ type Props = {
   variant?: Variant
 }
 
-/** Screen header — mockup "En-têtes d'écran" (h1 22/28 Bricolage 700, subtitle 13px muted). */
+/** Screen header — design system `title-1` (Bricolage 22/28), subtitle 13px muted. */
 export function PageHeader({ title, titleAside, subtitle, actions, children, variant = "default" }: Props) {
-  const heading = <h1 className="vm-disp vm-h1">{title}</h1>
+  const heading = <h1 className="title-1 vm-h1">{title}</h1>
 
   return (
     <div className={cn("vm-ph", `vm-ph-${variant}`)}>

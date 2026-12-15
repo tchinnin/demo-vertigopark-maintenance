@@ -1,6 +1,6 @@
 import { useRef, useState, type PointerEvent, type ReactNode } from "react"
 import { cn } from "@/lib/utils"
-import { ChevronDownIcon } from "./icons"
+import { IconButton } from "@tchinnin-demo-vertigo/ui"
 
 type Props = {
   title: string
@@ -51,9 +51,7 @@ export function Dock({ title, subtitle, legend, collapsible = true, children }: 
         <div className="vm-grow" />
         {legend}
         {collapsible && (
-          <button type="button" className="vm-ibtn vm-ibtn-sm" aria-label={`${isOpen ? "Replier" : "Déplier"} le dock`} aria-expanded={isOpen} onClick={() => setOpen((o) => !o)}>
-            <ChevronDownIcon style={{ transform: `rotate(${isOpen ? 0 : 180}deg)`, transition: "transform 200ms" }} />
-          </button>
+          <IconButton icon={isOpen ? "chevron-down" : "chevron-up"} size="sm" label={`${isOpen ? "Replier" : "Déplier"} le dock`} aria-expanded={isOpen} onClick={() => setOpen((o) => !o)} />
         )}
       </div>
       <div className="vm-dock-body">{children}</div>

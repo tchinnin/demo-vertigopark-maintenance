@@ -1,10 +1,10 @@
 import { STATUS, type AssetHealth, type ParkHealth, type ZoneHealth } from "@/lib/hierarchy"
-import { soft } from "@/lib/health"
 import { rng } from "@/lib/prng"
 import { HealthChip, HealthDetail } from "@/components/health/health"
 import { usePartFamilies } from "@/components/hierarchy/hierarchy.queries"
 import { SidePanel } from "@/components/shell/side-panel"
-import { ArrowRightIcon } from "@/components/shell/icons"
+import { Button } from "@tchinnin-demo-vertigo/ui"
+import { StatusBadge } from "@/components/shell/status-badge"
 import { showWorkOrderCreated } from "@/components/work-order/work-order-toast"
 import type { WorkOrder } from "@/services/kpi.service"
 import { projectionLabel, wearColor } from "./park-3d.colors"
@@ -106,14 +106,13 @@ function ZoneDetail({ z, ph, onSelect }: { z: ZoneHealth; ph: ParkHealth; onSele
           {z.attractions.map((a) => <AttractionRow key={a.asset.code} a={a} onClick={() => onSelect({ kind: "asset", asset: a.asset.code })} />)}
         </div>
       </div>
-      <button type="button" className="vm-btn block" style={{ marginTop: 16 }} onClick={() => onSelect({ kind: "park" })}>Revenir à tout le parc</button>
+      <Button className="vm-btn-block" style={{ marginTop: 16 }} onClick={() => onSelect({ kind: "park" })}>Revenir à tout le parc</Button>
     </>
   )
 }
 
 function AttractionDetail({ a, ph, months, workOrders, onOpen }: { a: AssetHealth; ph: ParkHealth; months: number; workOrders: ReadonlyArray<WorkOrder>; onOpen: (code: string) => void }) {
   const { data: families = [] } = usePartFamilies(a.asset)
-  const [st, stC] = STATUS[a.asset.status]
   const zoneName = ph.zones.find((z) => z.zone.code === a.asset.zone)?.zone.name ?? ""
   const next = workOrders[0]
   // TEMPORARY fixture until inspections are read from Dataverse (WorkOrder of type preventive, closed).
@@ -127,7 +126,7 @@ function AttractionDetail({ a, ph, months, workOrders, onOpen }: { a: AssetHealt
           <div className="vm-muted vm-h3-sub">{zoneName} · {ph.park.name}</div>
         </div>
         <div className="vm-row" style={{ gap: 6 }}>
-          <span className="vm-tag" style={{ background: soft(stC), color: stC }}><span className="vm-dot" style={{ background: stC }} />{st}</span>
+          <StatusBadge status={a.asset.status} />
         </div>
       </div>
       <div className="vm-sec">
@@ -153,8 +152,8 @@ function AttractionDetail({ a, ph, months, workOrders, onOpen }: { a: AssetHealt
         ))}
       </div>
       <div className="vm-row vm-actions">
-        <button type="button" className="vm-btn pri fill" onClick={() => onOpen(a.asset.code)}>Ouvrir l'attraction<ArrowRightIcon /></button>
-        <button type="button" className="vm-btn" onClick={() => showWorkOrderCreated(a.asset.name)}>Créer un OT</button>
+        <Button variant="primary" iconRight="chevron-right" className="vm-btn-fill" onClick={() => onOpen(a.asset.code)}>Ouvrir l'attraction</Button>
+        <Button onClick={() => showWorkOrderCreated(a.asset.name)}>Créer un OT</Button>
       </div>
     </>
   )

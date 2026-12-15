@@ -20,6 +20,8 @@
 
 - [x] Parcs path (2026-11-02, mockup version 1793640429): single rail entry "Parcs"; screens Parcs (Europe map, Top 10, parks dock), Parc (explorer, 3D scene, detail panel, Gantt dock), Attraction (3D model, parts tree, part sheet, planning dock); 3-bar global indicator; breadcrumb on Dataverse (shell.fixtures.ts removed). Build + lint green, pushed to DEV (pa app push, 2026-11-03, account theophile@chin-nin.tech)
 
+- [x] Vertigo Park design system (2026-12-15): `@tchinnin-demo-vertigo/tokens`, `/icons`, `/ui` 1.0.0 from GitHub Packages; AppShell + Menu + Button + DataGrid + toast…; shadcn/ui, Tailwind, Radix, sonner, @fontsource removed. Build + lint green, not pushed to DEV
+
 ## Data sources
 - Office 365 Users (`shared_office365users`, dev connection `0797fce6…` — token expired on 2026-10-14, re-authenticate it in make.powerapps.com) → `src/services/current-user.service.ts`
 - Dataverse `tchinnin_vtgmnt_park` → `src/services/parks.service.ts` → `components/group/parks.queries.ts`

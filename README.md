@@ -67,7 +67,7 @@ graph TD
 | VertigoPark Maintenance MCP | MCP server + MCP App widget (Node, Azure App Service) | [`mcp/vertigo-maintenance`](./mcp/vertigo-maintenance) | Tools `search_rides`, `open_ride_3d`, `create_work_order`; 3D ride widget (wear, parts tree, work order) — not deployed yet |
 | Vertigo Maintenance 360 | Power Apps Code App (React + Vite, `starter` template) | [`codeapps/maintenance-360`](./codeapps/maintenance-360) | Shell + Parcs path (Parcs › Parc › Attraction) with the 3-bar indicator; KPIs and work orders still on fixtures — [play in DEV](https://apps.powerapps.com/play/e/d6b0b2cd-588d-4cb1-b657-6a8ad7951d40/app/6d6b4a08-7ba6-4df8-aa04-0c26192c224f) |
 
-The UI must stay **identical** to the [mockups](https://claude.ai/artifact/WnMdsHkge4vSFr9Ho4SNzL); design tokens and rules: [`uxui/guidelines.md`](./uxui/guidelines.md).
+The apps use the **Vertigo Park design system** (packages `@tchinnin-demo-vertigo/tokens`, `/icons`, `/ui` on GitHub Packages, repo [tchinnin-demo-vertigo/packages-frontend](https://github.com/tchinnin-demo-vertigo/packages-frontend)); screens follow the [mockups](https://claude.ai/artifact/WnMdsHkge4vSFr9Ho4SNzL), the design system wins where they differ. Installing needs a `GITHUB_TOKEN` with `read:packages`.
 
 ## Global architecture
 
@@ -104,4 +104,4 @@ az login --tenant "$(grep TENANT_ID .env.dev | cut -d= -f2)"
 | `.github/workflows/mcp-server.yml` | CI of the MCP server (typecheck, tests, build, Bicep); manual deploy only |
 | `3d-models/` | 3D models of the asset types (`.glb`): procedural generator, validator, preview — outputs uploaded to Dataverse File columns, not bundled in the Code App |
 | `data/import/` | Data scripts (`prereq/prereq-assettype-models.py` uploads the `.glb` files) and `RUNLOG.md` |
-| `uxui/` | UX/UI guidelines (Vertigo Park tokens), official logo files (`uxui/assets/`), design-preview pointers |
+| `uxui/` | UX/UI guidelines and logo files kept for reference — the source of truth is now the design system packages |

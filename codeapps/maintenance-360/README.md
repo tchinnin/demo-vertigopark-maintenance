@@ -1,11 +1,35 @@
 # Vertigo Maintenance 360 — Code App
 
 Power Apps Code App (React 19 + Vite + TypeScript), scaffolded from Microsoft's `starter` template
-(shadcn/ui · Tailwind v4 · React Router · TanStack Query/Table), Zustand removed.
+(React Router · TanStack Query), Zustand removed. UI built on the **Vertigo Park design system**
+(`@tchinnin-demo-vertigo/tokens`, `/icons`, `/ui`), which replaced shadcn/ui, Tailwind, Radix, sonner and the
+`@fontsource` fonts.
 
 - Environment: DEV (`d6b0b2cd-588d-4cb1-b657-6a8ad7951d40`) — see `power.config.json`
-- Visual reference: [mockups artifact](https://claude.ai/artifact/WnMdsHkge4vSFr9Ho4SNzL) — the shell must stay **identical** to it
-- Design tokens: [`../../uxui/guidelines.md`](../../uxui/guidelines.md) → `src/styles/vertigo-tokens.css`
+- Design system: [tchinnin-demo-vertigo/packages-frontend](https://github.com/tchinnin-demo-vertigo/packages-frontend)
+  (GitHub Packages) — tokens, fonts, icons, logo and components; usage rules in its `docs/guidelines.md`
+- Visual reference for the screens: [mockups artifact](https://claude.ai/artifact/WnMdsHkge4vSFr9Ho4SNzL); where the
+  mockup and the design system differ, the design system wins (see "Design system" below)
+
+## Design system
+
+The packages are on GitHub Packages, which needs a token even to read: export `GITHUB_TOKEN` (classic token with
+`read:packages`) before `npm install`; `.npmrc` maps the `@tchinnin-demo-vertigo` scope to `npm.pkg.github.com`.
+
+| From the design system | Where |
+|---|---|
+| Tokens (colours, light/dark via `data-theme` on `<html>`), fonts, component styles | `src/index.css` imports `tokens.css` and `ui/styles.css` |
+| `AppShell` (SideNav ≥ 760 px, BottomNav below, logo "vertigo maintenance", user block) | `src/pages/_layout.tsx`, nav items in `src/components/shell/navigation.ts` |
+| `Menu` (breadcrumb switchers, account menu, explorer filters), `Button`, `IconButton`, `SegmentedControl`, `Input`, `Badge`, `Count`, `Skeleton` | shell, screens, panels |
+| `DataGrid` (all parks, sortable), `Toaster` / `toast` (work order created), `EmptyState` / `ErrorState` / `Spinner` | Parcs screen, layout, 404 / route error, 3D scene states |
+| `Icon` | everywhere; only 2 glyphs missing from the set stay local (`park-3d.icons.tsx`: frame, cube) |
+
+App-specific on purpose: `src/styles/maintenance-tokens.css` (wear scale, attraction status, work-order types),
+the 3-bar global indicator, the Europe map, the 3D scenes and the work-order Gantt (Zone › Attraction ›
+Intervention with folding, which the design system `Gantt` does not do). Visible changes from the mockup: the
+navigation comes from `SideNav` (white in light theme, `[` or the hamburger folds it, remembered), the top bar
+keeps the breadcrumb switchers, search, notifications and account menu; buttons, menus, badges and the parks
+table take the design system look.
 
 ## Commands
 
@@ -24,8 +48,8 @@ npx --no-install pa app push   # deploy to DEV
 | `src/router.tsx` | Routes (lazy pages, `handle.screen`), template basename block kept as is |
 | `src/lib/routes.ts` | Typed paths, screen keys, modules |
 | `src/pages/` | One page per screen: group, parks, asset, planning, work-orders, parts, technicians |
-| `src/components/shell/` | Shell: top bar, breadcrumb (+ switchers), account menu, rail, page header, mockup icons |
-| `src/components/shell/shell.css`, `panels.css` | Mockup CSS ported verbatim (same selector specificity): shell, then shared panels (side panels, dock, rows, buttons, 3D scene panel) |
+| `src/components/shell/` | Shell around the design system `AppShell`: navigation items, top bar, breadcrumb (+ switchers), account menu, page header, status badge, tool button |
+| `src/components/shell/shell.css`, `panels.css` | App layout on design system tokens: top bar, screen headers, shared panels (side panels, dock, rows, 3D scene panel) |
 | `src/components/shell/side-panel.tsx`, `dock.tsx` | Collapsible side panel (`.side` + `.strip`), resizable bottom dock (`.dock` + `.grip`) |
 | `src/lib/health.ts` | Global indicator: 3 KPIs (availability, wear, late work orders), 4 levels, aggregation attraction → zone → park |
 | `src/lib/hierarchy.ts` | Park › Zone › Equipment hierarchy (Dataverse) and its indicator tree |
@@ -36,7 +60,7 @@ npx --no-install pa app push   # deploy to DEV
 | `src/components/park-3d/` | Parc screen: explorer, 3D park scene, detail panel |
 | `src/components/ride-3d/` | Attraction screen: 3D viewer (shared with `/dev/model-preview`), parts tree, part sheet |
 | `src/components/gantt/` | Work-order Gantt (Zone › Attraction › Intervention) and per-type lanes |
-| `src/styles/vertigo-tokens.css` | Vertigo Park tokens (dark default, `.light`) |
+| `src/styles/maintenance-tokens.css` | App-only tokens on top of the design system (wear scale, attraction status, work-order types) |
 
 ## Routes
 
@@ -68,7 +92,7 @@ generated (next step).
 
 ## Fidelity checks
 
-The shell (top bar, rail, breadcrumb menus, account menu, screen headers) was compared pixel by
+Before the design system (history): the shell (top bar, rail, breadcrumb menus, account menu, screen headers) was compared pixel by
 pixel with the mockup rendered locally at 1920×1080 (dark theme): 0 differing pixels on the top
 bar and rail for the 7 screens; menus and headers differ only by sub-pixel anti-aliasing.
 

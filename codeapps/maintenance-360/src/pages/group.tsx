@@ -7,8 +7,9 @@ import { ParkMap } from "@/components/group/park-map"
 import { HealthChip, HealthLegend, IndicatorChip } from "@/components/health/health"
 import { useParksHealth } from "@/components/hierarchy/hierarchy.queries"
 import { bySeverity } from "@/lib/health"
+import type { ParkHealth } from "@/lib/hierarchy"
 import { paths } from "@/lib/routes"
-import { cn } from "@/lib/utils"
+import { Button, DataGrid, SegmentedControl, type DataGridColumn } from "@tchinnin-demo-vertigo/ui"
 import "@/components/group/group.css"
 
 /** Mockup `periods`. The indicator fixtures do not depend on the period yet. */
@@ -20,7 +21,19 @@ const PERIODS = [
 ] as const
 type Period = (typeof PERIODS)[number][0]
 
-const PARK_COLS = "minmax(0,1.3fr) minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) 110px 100px"
+type ParkRow = ParkHealth & { id: string }
+const indicator = (k: number) => (p: ParkRow) => <IndicatorChip ind={p.health.inds[k]!} />
+
+/** "Tous les parcs" — design system DataGrid, sortable, a click opens the park. */
+const PARK_COLUMNS: DataGridColumn<ParkRow>[] = [
+  { key: "name", header: "Parc", sortable: true, sortValue: (p) => p.park.name, render: (_, p) => <><span className="vm-tr-name">{p.park.name}</span> <span className="vm-muted vm-tr-meta">· {p.park.country}</span></> },
+  { key: "health", header: "Indicateur global", width: "22%", sortable: true, sortValue: (p) => -p.health.lv, render: (_, p) => <HealthChip health={p.health} /> },
+  { key: "dispo", header: "Disponibilité 30 j", sortable: true, sortValue: (p) => p.kpi.dispo, render: (_, p) => indicator(0)(p) },
+  { key: "wear", header: "Usure moyenne", sortable: true, sortValue: (p) => p.kpi.wear, render: (_, p) => indicator(1)(p) },
+  { key: "late", header: "OT en retard", sortable: true, sortValue: (p) => p.kpi.late, render: (_, p) => indicator(2)(p) },
+  { key: "assets", header: "Équipements", align: "right", width: 120, sortable: true, sortValue: (p) => p.park.assets.length, render: (_, p) => nf.format(p.park.assets.length) },
+  { key: "attractions", header: "Attractions", align: "right", width: 110, sortable: true, sortValue: (p) => p.attractions.length, render: (_, p) => p.attractions.length },
+]
 const nf = new Intl.NumberFormat("fr-FR")
 const hhmm = (t: number) => new Date(t).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })
 
@@ -54,11 +67,13 @@ export default function GroupPage() {
         actions={
           <>
             <div className="vm-row vm-ph-levels"><HealthLegend /></div>
-            <div className="vm-seg" role="group" aria-label="Période">
-              {PERIODS.map(([key, label]) => (
-                <button key={key} type="button" className={cn(period === key && "on")} aria-pressed={period === key} onClick={() => setPeriod(key)}>{label}</button>
-              ))}
-            </div>
+            <SegmentedControl
+              label="Période"
+              size="sm"
+              value={period}
+              onChange={(v) => setPeriod(v as Period)}
+              options={PERIODS.map(([value, label]) => ({ value, label }))}
+            />
           </>
         }
       />
@@ -85,26 +100,24 @@ export default function GroupPage() {
             ))}
           </div>
           {top10[0] && (
-            <button type="button" className="vm-btn block vm-risks-all" onClick={() => navigate(paths.parks(top10[0]!.park.code))}>
+            <Button className="vm-risks-all" onClick={() => navigate(paths.parks(top10[0]!.park.code))}>
               Voir tous les équipements à risque
-            </button>
+            </Button>
           )}
         </SidePanel>
       </div>
       <Dock title="Tous les parcs" subtitle={`${rows.length} parcs · triés par gravité · ${periodLabel}`}>
-        <div className="vm-th" style={{ gridTemplateColumns: PARK_COLS }}>
-          <span>Parc</span><span>Indicateur global</span><span>Disponibilité 30 j</span><span>Usure moyenne</span><span>OT en retard</span>
-          <span className="r">Équipements</span><span className="r">Attractions</span>
-        </div>
-        {rows.map((p) => (
-          <button key={p.park.code} type="button" className="vm-tr park" style={{ gridTemplateColumns: PARK_COLS }} onClick={() => navigate(paths.parks(p.park.code))}>
-            <span className="vm-cell"><span className="vm-tr-name">{p.park.name}</span> <span className="vm-muted vm-tr-meta">· {p.park.country}</span></span>
-            <span><HealthChip health={p.health} /></span>
-            {p.health.inds.map((ind) => <span key={ind.k}><IndicatorChip ind={ind} /></span>)}
-            <span className="vm-num r">{nf.format(p.park.assets.length)}</span>
-            <span className="vm-num r">{p.attractions.length}</span>
-          </button>
-        ))}
+        <DataGrid<ParkRow>
+          label="Tous les parcs"
+          columns={PARK_COLUMNS}
+          rows={rows.map((p) => ({ id: p.park.code, ...p }))}
+          rowKey="id"
+          loading={isPending}
+          error={isError ? { title: "Parcs indisponibles", description: "Les parcs n'ont pas pu être chargés depuis Dataverse." } : null}
+          onRowClick={(p) => navigate(paths.parks(p.park.code))}
+          maxHeight="100%"
+          footer={false}
+        />
       </Dock>
     </>
   )

@@ -1,0 +1,36 @@
+/*
+ * Tokens propres à Maintenance 360, en complément du design system Vertigo Park
+ * (@tchinnin-demo-vertigo/tokens : fonds, encres, primaire, accent, nav, statuts, ombres, polices).
+ * Ne contient que ce que le design system ne couvre pas : l'échelle d'usure des pièces (4 niveaux),
+ * les statuts d'attraction de la carte et des plans 3D, les types d'ordres de travail du Gantt.
+ * Thème : attribut data-theme sur <html>, comme le design system (sombre par défaut ici).
+ */
+
+:root,
+[data-theme="dark"] {
+  --wear-1: #4CC98A;
+  --wear-2: #F5D547;
+  --wear-3: #FF9A3D;
+  --wear-4: #FF5A5F;
+  --st-open: var(--success);
+  --st-maint: var(--info);
+  --st-down: #FF5A5F;
+  --ot-prev: #2DD4BF;
+  --ot-corr: #F472B6;
+  --ot-regl: #D6B98C;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+
+[data-theme="light"] {
+  --wear-1: #1E7F4F;
+  --wear-2: #A68A00;
+  --wear-3: #C25E00;
+  --wear-4: #C4321D;
+  --st-down: #C4321D;
+  --ot-prev: #0F8A7E;
+  --ot-corr: #B8327A;
+  --ot-regl: #8A6A35;
+}
+
+[data-theme="dark"] { color-scheme: dark }
+[data-theme="light"] { color-scheme: light }

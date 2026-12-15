@@ -1,8 +1,13 @@
 # Vertigo Park — UX/UI guidelines
 
+> **Superseded for implementation (2026-12-15).** The apps now consume the published design system packages
+> `@tchinnin-demo-vertigo/tokens`, `@tchinnin-demo-vertigo/icons` and `@tchinnin-demo-vertigo/ui`
+> ([tchinnin-demo-vertigo/packages-frontend](https://github.com/tchinnin-demo-vertigo/packages-frontend), rules in its
+> `docs/guidelines.md`). Use their tokens, components and icons; this page stays as the history of the mockup rules.
+> Where it disagrees with the design system (e.g. a rail that stays dark in light theme, rail width 220px), the design system wins.
+
 Source: design system **Vertigo Park** (`ds/vertigo-park/tokens.json`) of the Claude artifact
 [Vertigo Maintenance 360](https://claude.ai/artifact/WnMdsHkge4vSFr9Ho4SNzL) (mockups).
-Machine translation: `codeapps/maintenance-360/src/styles/vertigo-tokens.css`.
 
 ## Core rule: fidelity to the mockups
 
